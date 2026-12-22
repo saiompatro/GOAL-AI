@@ -2,6 +2,8 @@
 
 **Football analytics and machine learning platform** for European club football and international matches.
 
+**[Launch the live demo →](https://goal-ai-alpha.vercel.app)** · [Try match prediction](https://goal-ai-alpha.vercel.app/competitions/premier-league/matches)
+
 [![Tests](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB) ![Flask](https://img.shields.io/badge/Flask-3.1-000000) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 GOAL AI combines reproducible data pipelines, chronological model evaluation, and an interactive dashboard. Each competition has its own match predictor, player valuation model, and statistical scouting tools. The World Cup archive adds international team ratings, goal forecasts, scoreline distributions, and player analysis.
@@ -14,7 +16,7 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 
 [![GOAL AI competition workspace walkthrough](docs/media/goal-ai-demo.jpg)](docs/media/goal-ai-demo.mp4)
 
-[Watch the 24-second walkthrough](docs/media/goal-ai-demo.mp4). The recording shows an earlier model and data snapshot; the current application uses the refreshed metrics below.
+[Watch the 24-second walkthrough](docs/media/goal-ai-demo.mp4). The recording shows an earlier design and data snapshot. The [live demo](https://goal-ai-alpha.vercel.app) features the current dashboard and models.
 
 ## Features
 
@@ -23,6 +25,10 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 - **Player scouting** — standardised per-90 profiles, nearest-neighbour similarity, K-means playing-style groups, position filters and CSV export.
 - **Competition workspaces** — Premier League, La Liga, Champions League, Serie A, Bundesliga and Ligue 1, with separate model and data snapshots, form tables and upcoming fixtures.
 - **International football** — the complete 104-match 2026 World Cup archive, international Elo ratings, Poisson expected-goal models and historical team/player analysis.
+
+## Live demo
+
+The application is hosted on Vercel and automatically redeploys from `main`. Recruiters can explore every competition and the World Cup archive without cloning the repository or entering an API key. The public deployment uses versioned data snapshots for international predictions and exposes the same match, valuation, scouting and chart endpoints as the local workspace. Tournament data updates are run by the maintainer and published with the repository.
 
 ## Run locally
 

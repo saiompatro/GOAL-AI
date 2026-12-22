@@ -98,7 +98,7 @@ function hub() {
       <div class="hero-summary">${stat("Competitions", competitions.length, "European club football")}${stat("Club matches", "10,511", "Through December 2026")}${stat("Player valuations", "14,695", "Observed records")}${stat("International results", "50,093", "World Cup and international")}</div>
     </section>
     <div class="section-heading"><div><h2>Explore competitions</h2><p>Choose a league to explore its match data and models.</p></div></div>
-    <div class="competition-grid">${competitions.map((c) => `<a class="competition-card" href="${link(c.slug)}"><div class="card-top">${emblem(c)}${tag(c.region)}</div><h3>${esc(c.name)}</h3><p>Match prediction, player valuation and scouting</p><div class="card-foot"><span>Open workspace</span><span class="go" aria-hidden="true">→</span></div></a>`).join("")}</div>
+    <div class="competition-grid">${competitions.map((c) => `<a class="competition-card" href="${link(c.slug)}"><div class="card-top">${emblem(c)}${tag(c.region)}</div><h3>${esc(c.name)}</h3><div class="card-foot"><span>Open workspace</span><span class="go" aria-hidden="true">→</span></div></a>`).join("")}</div>
     <div class="hub-bottom"><span class="tool-icon" aria-hidden="true">◎</span><div><h3>International football</h3><p>Explore the complete 2026 World Cup archive and international match models.</p></div><a class="button secondary" href="/world-cup">World Cup 2026 →</a></div>`;
 }
 

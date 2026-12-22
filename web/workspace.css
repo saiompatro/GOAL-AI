@@ -83,7 +83,7 @@ footer { border-top: 1px solid var(--border); color: var(--muted); padding: 19px
 .competition-card:hover, .tool-card:hover { border-color: #9cb7ac; box-shadow: 0 2px 10px #172a2410; }
 .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .league-emblem { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 10px; border: 1px solid #d7e0e6; background: #f2f5f7; color: #354559; font-size: 15px; font-weight: 750; }
-.competition-card h3 { font-size: 18px; }
+.competition-card h3 { font-size: 18px; margin-bottom: 22px; }
 .competition-card p, .tool-card p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 7px 0 19px; }
 .card-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
 .card-foot .go { color: var(--accent); font-size: 18px; }

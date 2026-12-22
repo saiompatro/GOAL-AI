@@ -340,6 +340,16 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(result.status_code, 200)
         self.assertAlmostEqual(sum(result.json["prob"].values()), 1, places=2)
 
+    def test_public_demo_serves_archive_without_live_refresh(self):
+        with patch.dict(app.config, {"HOSTED_DEMO": True}):
+            status = self.client.get("/api/status")
+            self.assertFalse(status.json["refresh_enabled"])
+            self.assertEqual(self.client.post("/api/refresh").status_code, 403)
+            result = self.client.post("/api/predict", json={"home": "Spain", "away": "Argentina", "neutral": True})
+            self.assertEqual(result.status_code, 200)
+            self.assertTrue(result.json["live"]["snapshot_mode"])
+            self.assertAlmostEqual(sum(result.json["prob"].values()), 1, places=2)
+
     def test_import_validation_and_provenance(self):
         df, _ = db.players("la-liga")
         with tempfile.TemporaryDirectory() as temp:
