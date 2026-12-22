@@ -37,6 +37,19 @@ def registry():
     return jsonify([{"slug": slug, **c} for slug, c in db.COMPETITIONS.items()])
 
 
+@workspace.route("/api/workspaces/summary")
+def hub_summary():
+    """Counts from the installed datasets, including dynamically added leagues."""
+    matches, valuations = 0, 0
+    for slug in db.COMPETITIONS:
+        results, _ = db.matches(slug)
+        players, _ = db.players(slug)
+        matches += len(results)
+        valuations += len(players)
+    international = pd.read_csv(db.ROOT / "data/results.csv", usecols=["date"])
+    return jsonify(matches=matches, valuations=valuations, international=len(international))
+
+
 @workspace.route("/api/workspaces/<slug>")
 def overview(slug):
     c = db.config(slug)

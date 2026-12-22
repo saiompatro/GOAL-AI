@@ -1,0 +1,345 @@
+{
+  "kind": "historical",
+  "source": "MLS official Stats API + American Soccer Analysis (shots)",
+  "urls": [
+    "https://www.mlssoccer.com/schedule/scores",
+    "https://www.mlssoccer.com/stats/",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K5?match_date%5Bgte%5D=2021-01-01&match_date%5Blte%5D=2021-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K5/standings",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K6?match_date%5Bgte%5D=2022-01-01&match_date%5Blte%5D=2022-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K6/standings",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K7?match_date%5Bgte%5D=2023-01-01&match_date%5Blte%5D=2023-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K7?match_date%5Bgte%5D=2023-01-01&match_date%5Blte%5D=2023-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLNyNtYXRjaC1pZCNNTFMtTUFULTAwMDBESSIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDAwREkiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLNyNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDIzLTAyLTI2I21hdGNoLWlkTUxTLU1BVC0wMDAwREkifQ%3D%3D",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K7/standings",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K8?match_date%5Bgte%5D=2024-01-01&match_date%5Blte%5D=2024-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K8?match_date%5Bgte%5D=2024-01-01&match_date%5Blte%5D=2024-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOCNtYXRjaC1pZCNNTFMtTUFULTAwMDRQTCIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA0UEwiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOCNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI0LTAyLTI1I21hdGNoLWlkTUxTLU1BVC0wMDA0UEwifQ%3D%3D",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K8/standings",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K9?match_date%5Bgte%5D=2025-01-01&match_date%5Blte%5D=2025-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K9?match_date%5Bgte%5D=2025-01-01&match_date%5Blte%5D=2025-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOSNtYXRjaC1pZCNNTFMtTUFULTAwMDVVMSIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA1VTEiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOSNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI1LTAzLTAyI21hdGNoLWlkTUxTLU1BVC0wMDA1VTEifQ%3D%3D",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K9/standings",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001KA?match_date%5Bgte%5D=2026-01-01&match_date%5Blte%5D=2026-12-31&competition_id=MLS-COM-000001&per_page=1000",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001KA?match_date%5Bgte%5D=2026-01-01&match_date%5Blte%5D=2026-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLQSNtYXRjaC1pZCNNTFMtTUFULTAwMDlCUyIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA5QlMiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLQSNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI2LTAzLTAxI21hdGNoLWlkTUxTLU1BVC0wMDA5QlMifQ%3D%3D",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001KA/standings",
+    "https://app.americansocceranalysis.com/api/v1/__docs__/",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2021",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2021&stage_name=Regular+Season&split_by_games=true",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2022",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2022&stage_name=Regular+Season&split_by_games=true",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2023",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2023&stage_name=Regular+Season&split_by_games=true",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2024",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2024&stage_name=Regular+Season&split_by_games=true",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2025",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2025&stage_name=Regular+Season&split_by_games=true",
+    "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2026",
+    "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2026&stage_name=Regular+Season&split_by_games=true"
+  ],
+  "shot_source": {
+    "source": "American Soccer Analysis",
+    "url": "https://app.americansocceranalysis.com/api/v1/__docs__/",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Shot counts from American Soccer Analysis; joined to MLS match data. The ASA-derived shot fields (and their adaptations) are licensed under CC BY-SA 4.0."
+  },
+  "retrieved_at": "2026-12-22T02:22:57.340438+00:00",
+  "season_index_request": {
+    "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+    "sha256": "04fa4110574b908ded2377e4845f53ea16506a2063fb6620265da4d8f0bb3e4b",
+    "retrieved_at": "2026-12-22T02:22:46.946277+00:00"
+  },
+  "season_sources": {
+    "2021": "MLS official Stats API + American Soccer Analysis (shots)",
+    "2022": "MLS official Stats API + American Soccer Analysis (shots)",
+    "2023": "MLS official Stats API + American Soccer Analysis (shots)",
+    "2024": "MLS official Stats API + American Soccer Analysis (shots)",
+    "2025": "MLS official Stats API + American Soccer Analysis (shots)",
+    "2026": "MLS official Stats API + American Soccer Analysis (shots)"
+  },
+  "season_provenance": {
+    "2021": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001K5",
+      "completed_matches": 459,
+      "first_match": "2021-04-17",
+      "latest_match": "2021-11-07",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K5?match_date%5Bgte%5D=2021-01-01&match_date%5Blte%5D=2021-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "021f7759fdf73b420326bb9a610584ab6a5734cb2b3dd7e159fc5578f28bf2bd",
+          "retrieved_at": "2026-12-22T02:22:47.624693+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K5/standings",
+        "sha256": "822b49dbbf18a33adf68f95f6d9dc919a26698de54b76ae0a44b7d4038345fd5",
+        "retrieved_at": "2026-12-22T02:22:47.780357+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2021",
+          "sha256": "cf63d02fd16eafa0ce07ee1213f3d810f869ad4394cc967afa285b00cc45ba80",
+          "retrieved_at": "2026-12-22T02:22:48.146714+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2021&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "76f23949d1665ee84965d1045dda1683a01f70b6b43b3d13095a9e476a98c559",
+          "retrieved_at": "2026-12-22T02:22:48.672761+00:00"
+        },
+        "matches_with_observed_shots": 459,
+        "matches_without_shots": 0,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    },
+    "2022": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001K6",
+      "completed_matches": 476,
+      "first_match": "2022-02-26",
+      "latest_match": "2022-10-09",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K6?match_date%5Bgte%5D=2022-01-01&match_date%5Blte%5D=2022-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "959a4fd5dc454462c87c1915039cc9710a58d30a74f7e815ff1a45107d725c56",
+          "retrieved_at": "2026-12-22T02:22:48.828578+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K6/standings",
+        "sha256": "f6ac1988047e4217fa8b72df475fdde84387fd2c396f5d484e759f2b813472af",
+        "retrieved_at": "2026-12-22T02:22:49.029293+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2022",
+          "sha256": "2eb1d09f2ba99832daf93236253a65986e749fd5fb0f81846ed0af55a4f9e909",
+          "retrieved_at": "2026-12-22T02:22:49.621236+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2022&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "142a74a056bda98aba465ea03e28fa6f79584165052560c7c089d73c0fa7cdf3",
+          "retrieved_at": "2026-12-22T02:22:50.627917+00:00"
+        },
+        "matches_with_observed_shots": 476,
+        "matches_without_shots": 0,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    },
+    "2023": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001K7",
+      "completed_matches": 493,
+      "first_match": "2023-02-25",
+      "latest_match": "2023-10-22",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K7?match_date%5Bgte%5D=2023-01-01&match_date%5Blte%5D=2023-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "f11d7d6b60e1446390714bc0be53bbce8a44dd7e5f5739994da7d813bab38c85",
+          "retrieved_at": "2026-12-22T02:22:50.942054+00:00"
+        },
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K7?match_date%5Bgte%5D=2023-01-01&match_date%5Blte%5D=2023-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLNyNtYXRjaC1pZCNNTFMtTUFULTAwMDBESSIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDAwREkiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLNyNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDIzLTAyLTI2I21hdGNoLWlkTUxTLU1BVC0wMDAwREkifQ%3D%3D",
+          "sha256": "b04fb02834785f392963434ceb0be71db4bf3b3e09e19f4fd0c6465ce4d29e82",
+          "retrieved_at": "2026-12-22T02:22:51.044680+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K7/standings",
+        "sha256": "cbf3d692bb1a50372b0a05f8c65bf7081ac6ac5b076d4fa4cc29941c897dda9f",
+        "retrieved_at": "2026-12-22T02:22:51.191775+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2023",
+          "sha256": "4014962f5a5cfcf3b13698f9f55943a58cfa3148fdaedc7b8bf229aebf04cb03",
+          "retrieved_at": "2026-12-22T02:22:51.690246+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2023&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "b0919e428c6b9ad697bb34097c1301d3ebdcf37b01ef6dd4e7f3afac34b9baf8",
+          "retrieved_at": "2026-12-22T02:22:52.343569+00:00"
+        },
+        "matches_with_observed_shots": 486,
+        "matches_without_shots": 7,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    },
+    "2024": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001K8",
+      "completed_matches": 493,
+      "first_match": "2024-02-22",
+      "latest_match": "2024-10-20",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K8?match_date%5Bgte%5D=2024-01-01&match_date%5Blte%5D=2024-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "0e21a034e3311667a5c1c47115bf4102fa8cdc4ebf70ff1839ea718b94892ef4",
+          "retrieved_at": "2026-12-22T02:22:52.497947+00:00"
+        },
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K8?match_date%5Bgte%5D=2024-01-01&match_date%5Blte%5D=2024-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOCNtYXRjaC1pZCNNTFMtTUFULTAwMDRQTCIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA0UEwiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOCNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI0LTAyLTI1I21hdGNoLWlkTUxTLU1BVC0wMDA0UEwifQ%3D%3D",
+          "sha256": "e11cca8457d2ba59adf5552eedbc416e28218050e0bf94bc820b971984ed7f7d",
+          "retrieved_at": "2026-12-22T02:22:53.136392+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K8/standings",
+        "sha256": "338a860503aad6efe5fd2e083104295ffd2a0fa81e5503a015ab864b612c053f",
+        "retrieved_at": "2026-12-22T02:22:53.690743+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2024",
+          "sha256": "7c9ede9dcd7c4f6c705d0c33727cded33ffd373b861a3ade846caafd09227dca",
+          "retrieved_at": "2026-12-22T02:22:53.914809+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2024&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "51e4233c917d5d644e2e6d2785c771ee427cf094f21fa0536a1200686e91bbfd",
+          "retrieved_at": "2026-12-22T02:22:54.439420+00:00"
+        },
+        "matches_with_observed_shots": 492,
+        "matches_without_shots": 1,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    },
+    "2025": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001K9",
+      "completed_matches": 510,
+      "first_match": "2025-02-22",
+      "latest_match": "2025-10-19",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K9?match_date%5Bgte%5D=2025-01-01&match_date%5Blte%5D=2025-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "71e6d92c2b9b6fc6929f472b6686d936688f3abcc7dcd24ebc5fde6fa10e2e9b",
+          "retrieved_at": "2026-12-22T02:22:54.854310+00:00"
+        },
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001K9?match_date%5Bgte%5D=2025-01-01&match_date%5Blte%5D=2025-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOSNtYXRjaC1pZCNNTFMtTUFULTAwMDVVMSIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA1VTEiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLOSNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI1LTAzLTAyI21hdGNoLWlkTUxTLU1BVC0wMDA1VTEifQ%3D%3D",
+          "sha256": "0fdaa86ee48da933cb8190ec956b03a5cb1a06375377414dedba694b077b1c14",
+          "retrieved_at": "2026-12-22T02:22:55.107594+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001K9/standings",
+        "sha256": "19ec1df23424f11f97dfe884353a8846c3bf02d6ab13e9a011e239fa1217082f",
+        "retrieved_at": "2026-12-22T02:22:55.218246+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2025",
+          "sha256": "bceab0ef58a095c0edec8929f4e4838d54553b8f18e99adf46fc99106d7d4ca0",
+          "retrieved_at": "2026-12-22T02:22:55.633057+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2025&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "d4e7fe2918650bb539dbc7a2e3686fec16656b778cd06d1f0e8246f3abdabce9",
+          "retrieved_at": "2026-12-22T02:22:56.186481+00:00"
+        },
+        "matches_with_observed_shots": 510,
+        "matches_without_shots": 0,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    },
+    "2026": {
+      "source": "MLS official Stats API",
+      "season_id": "MLS-SEA-0001KA",
+      "completed_matches": 510,
+      "first_match": "2026-02-21",
+      "latest_match": "2026-11-08",
+      "schedule_requests": [
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001KA?match_date%5Bgte%5D=2026-01-01&match_date%5Blte%5D=2026-12-31&competition_id=MLS-COM-000001&per_page=1000",
+          "sha256": "f8106aaba9b978c34a8f6002a8407d37213ef00756571f1de2a85e3d22a12500",
+          "retrieved_at": "2026-12-22T02:22:56.390346+00:00"
+        },
+        {
+          "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0001KA?match_date%5Bgte%5D=2026-01-01&match_date%5Blte%5D=2026-12-31&competition_id=MLS-COM-000001&per_page=1000&page_token=eyJQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLQSNtYXRjaC1pZCNNTFMtTUFULTAwMDlCUyIsIlNrIjoic2NoZWR1bGUjbWF0Y2gtaWQjTUxTLU1BVC0wMDA5QlMiLCJHUzFQayI6InNjaGVkdWxlI3NlYXNvbiNNTFMtU0VBLTAwMDFLQSNjb21wZXRpdGlvbiNNTFMtQ09NLTAwMDAwMSIsIkdTMVNrIjoiZGF0ZSMyMDI2LTAzLTAxI21hdGNoLWlkTUxTLU1BVC0wMDA5QlMifQ%3D%3D",
+          "sha256": "a8844f53b38064127e2b325e2b3f3aeef9a4cb9ebff3cf4da2d79497829dd6a1",
+          "retrieved_at": "2026-12-22T02:22:56.625231+00:00"
+        }
+      ],
+      "standings_request": {
+        "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons/MLS-SEA-0001KA/standings",
+        "sha256": "1955739605ca89fb5225f4e30065f054053def4f44ffd80984f48ebb0ad6cff0",
+        "retrieved_at": "2026-12-22T02:22:56.713215+00:00"
+      },
+      "shot_provenance": {
+        "source": "American Soccer Analysis",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "team_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams",
+          "sha256": "0e353bf7eaeed41f6c08c07b4aeeb4c5b786d1e8dd7a6da5437c38a1de6fe14f",
+          "retrieved_at": "2026-12-22T02:22:47.124006+00:00"
+        },
+        "games_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/games?season_name=2026",
+          "sha256": "a139c0405db62577ebde5401060d49245490cf772cb6d8639a7182d9129c45dd",
+          "retrieved_at": "2026-12-22T02:22:56.948938+00:00"
+        },
+        "shots_request": {
+          "url": "https://app.americansocceranalysis.com/api/v1/mls/teams/xgoals?season_name=2026&stage_name=Regular+Season&split_by_games=true",
+          "sha256": "181a09d39823f51946437b6c75ff78a144e08de45f18418c61fb895c8505a5c2",
+          "retrieved_at": "2026-12-22T02:22:57.300899+00:00"
+        },
+        "matches_with_observed_shots": 506,
+        "matches_without_shots": 4,
+        "join_rule": "Both official club names (explicit aliases), UTC date and final score must match exactly and both ASA shooting lines must reconcile."
+      },
+      "validation": "Games played, wins, draws, losses, goals for and against agree with official standings for every club."
+    }
+  },
+  "latest_match": "2026-11-08",
+  "target": "Official MLS regular-season results in regulation time; MLS Cup Playoffs and other tournaments excluded.",
+  "note": "Season labels denote MLS calendar years through 2027 Sprint Season. Match dates use UTC kickoff dates. Club names and identifiers are those published by MLS. Observed shot counts from American Soccer Analysis are joined by exact UTC date, teams and score, with two-team counts reconciled. Unmatched shot counts remain empty. Every selected season is checked against official standings.",
+  "csv_sha256": "6090130c47796456658671212cc3770d2dc7bc1b56e90f7796b7af65940612f7"
+}

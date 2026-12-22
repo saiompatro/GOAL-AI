@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "source": "OpenFootball (scores only) + football-data.co.uk + open-matchday",
+  "source": "11footy + OpenFootball (scores only) + football-data.co.uk + open-matchday",
   "urls": [
     "https://www.football-data.co.uk/mmz4281/2122/SP1.csv",
     "https://www.football-data.co.uk/mmz4281/2223/SP1.csv",
@@ -8,23 +8,77 @@
     "https://www.football-data.co.uk/mmz4281/2425/SP1.csv",
     "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
     "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
-    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv"
+    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
+    "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/spain.la-liga.csv.zip",
+    "https://www.football-data.co.uk/mmz4281/2021/SP1.csv"
   ],
   "target": "90-minute result, excluding extra time and penalties",
   "season_sources": {
-    "2021-22": "football-data.co.uk",
-    "2022-23": "football-data.co.uk",
-    "2023-24": "football-data.co.uk",
-    "2024-25": "football-data.co.uk",
-    "2025-26": "football-data.co.uk",
-    "2026-27": "OpenFootball (scores only) + open-matchday"
+    "2021-22": "football-data.co.uk + 11footy",
+    "2022-23": "football-data.co.uk + 11footy",
+    "2023-24": "football-data.co.uk + 11footy",
+    "2024-25": "football-data.co.uk + 11footy",
+    "2025-26": "football-data.co.uk + 11footy",
+    "2026-27": "OpenFootball (scores only) + open-matchday + 11footy",
+    "2020-21": "11footy"
   },
   "latest_match": "2026-12-20",
-  "note": "Missing shot counts remain empty. Current Champions League results cover the league phase only.",
-  "retrieved_at": "2026-12-22T01:55:11.451629+00:00",
+  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty. Current Champions League results cover the league phase only.",
+  "retrieved_at": "2026-12-22T02:21:38.270598+00:00",
   "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
   "upstream_credit": [
     "https://fixturedownload.com",
     "https://www.openligadb.de"
-  ]
+  ],
+  "european_enrichment": {
+    "source": "11footy",
+    "source_url": "https://github.com/fm-devlab/11footy-dataset",
+    "release": "11footy-2026-11-10",
+    "archive_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/spain.la-liga.csv.zip",
+    "archive_sha256": "fec44a4ae8114758dbae3b8ab48ea3a935b4237fa49b76cb8416d304225ad190",
+    "checksum_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/SHA256SUMS",
+    "license": "CC BY-NC 4.0 (credit 11footy)",
+    "reference_2020_21_url": "https://www.football-data.co.uk/mmz4281/2021/SP1.csv",
+    "reference_sha256": "b4137db923101f464e8403c4973acbfaf7d71724ce93b4336fad580e894d9591",
+    "new_season": "2020-21",
+    "reference_verified_results": 380,
+    "new_matches": 380,
+    "filled_existing_cells_by_season": {
+      "home_shots": {},
+      "away_shots": {},
+      "home_possession": {
+        "2021-22": 376,
+        "2022-23": 351,
+        "2023-24": 379,
+        "2024-25": 376,
+        "2025-26": 380,
+        "2026-27": 119
+      },
+      "away_possession": {
+        "2021-22": 376,
+        "2022-23": 351,
+        "2023-24": 379,
+        "2024-25": 376,
+        "2025-26": 380,
+        "2026-27": 119
+      }
+    },
+    "new_match_stat_counts": {
+      "home_shots": 380,
+      "away_shots": 380,
+      "home_possession": 372,
+      "away_possession": 372
+    },
+    "verified_overlapping_matches": 2019,
+    "skipped_conflicting_scores": [],
+    "field_sources": {
+      "home_shots": "11footy official-report layer where available, otherwise live-feed layer",
+      "away_shots": "same as home_shots",
+      "home_possession": "11footy live-feed layer, percentage",
+      "away_possession": "same as home_possession"
+    },
+    "notes": "Existing populated scores and statistics are retained. All added 2020-21 results agree by fixture, date and regulation score with the reference. Existing match statistics are joined on exact fixture, date and score. Extra-time statistics and unrecorded/suspect fields remain empty.",
+    "license_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/LICENSE"
+  },
+  "csv_sha256": "00bc80d1b54b3cae493edf6da42893bcfe623d50c6a321db1fed525263377f38"
 }

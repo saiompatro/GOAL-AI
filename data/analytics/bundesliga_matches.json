@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "source": "football-data.co.uk + open-matchday",
+  "source": "11footy + football-data.co.uk + open-matchday",
   "urls": [
     "https://www.football-data.co.uk/mmz4281/2122/D1.csv",
     "https://www.football-data.co.uk/mmz4281/2223/D1.csv",
@@ -8,23 +8,77 @@
     "https://www.football-data.co.uk/mmz4281/2425/D1.csv",
     "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
     "https://github.com/oladeeayo/open-matchday/tree/master/data/GER_1_bundesliga",
-    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv"
+    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv",
+    "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/germany.bundesliga.csv.zip",
+    "https://www.football-data.co.uk/mmz4281/2021/D1.csv"
   ],
   "target": "90-minute result, excluding extra time and penalties",
   "season_sources": {
-    "2021-22": "football-data.co.uk",
-    "2022-23": "football-data.co.uk",
-    "2023-24": "football-data.co.uk",
-    "2024-25": "football-data.co.uk",
-    "2025-26": "football-data.co.uk",
-    "2026-27": "open-matchday"
+    "2021-22": "football-data.co.uk + 11footy",
+    "2022-23": "football-data.co.uk + 11footy",
+    "2023-24": "football-data.co.uk + 11footy",
+    "2024-25": "football-data.co.uk + 11footy",
+    "2025-26": "football-data.co.uk + 11footy",
+    "2026-27": "open-matchday + 11footy",
+    "2020-21": "11footy"
   },
   "latest_match": "2026-12-20",
   "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
-  "retrieved_at": "2026-12-22T01:55:12.036956+00:00",
+  "retrieved_at": "2026-12-22T02:21:41.440247+00:00",
   "upstream_credit": [
     "https://fixturedownload.com",
     "https://www.openligadb.de"
   ],
-  "note": "Missing shot counts remain empty. Current Champions League results cover the league phase only."
+  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty. Current Champions League results cover the league phase only.",
+  "european_enrichment": {
+    "source": "11footy",
+    "source_url": "https://github.com/fm-devlab/11footy-dataset",
+    "release": "11footy-2026-11-10",
+    "archive_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/germany.bundesliga.csv.zip",
+    "archive_sha256": "e22ea9b5e6ad57adf9c1f2a578dec0522430e4c23f219a10840812b2a6efb70f",
+    "checksum_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/SHA256SUMS",
+    "license": "CC BY-NC 4.0 (credit 11footy)",
+    "reference_2020_21_url": "https://www.football-data.co.uk/mmz4281/2021/D1.csv",
+    "reference_sha256": "48ec5d53d2452b6ebdbc07bd78a836d6a4686f99fc020439ee3292e685315e61",
+    "new_season": "2020-21",
+    "reference_verified_results": 306,
+    "new_matches": 306,
+    "filled_existing_cells_by_season": {
+      "home_shots": {},
+      "away_shots": {},
+      "home_possession": {
+        "2021-22": 271,
+        "2022-23": 300,
+        "2023-24": 305,
+        "2024-25": 303,
+        "2025-26": 306,
+        "2026-27": 81
+      },
+      "away_possession": {
+        "2021-22": 271,
+        "2022-23": 300,
+        "2023-24": 305,
+        "2024-25": 303,
+        "2025-26": 306,
+        "2026-27": 81
+      }
+    },
+    "new_match_stat_counts": {
+      "home_shots": 306,
+      "away_shots": 306,
+      "home_possession": 302,
+      "away_possession": 302
+    },
+    "verified_overlapping_matches": 1610,
+    "skipped_conflicting_scores": [],
+    "field_sources": {
+      "home_shots": "11footy official-report layer where available, otherwise live-feed layer",
+      "away_shots": "same as home_shots",
+      "home_possession": "11footy live-feed layer, percentage",
+      "away_possession": "same as home_possession"
+    },
+    "notes": "Existing populated scores and statistics are retained. All added 2020-21 results agree by fixture, date and regulation score with the reference. Existing match statistics are joined on exact fixture, date and score. Extra-time statistics and unrecorded/suspect fields remain empty.",
+    "license_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/LICENSE"
+  },
+  "csv_sha256": "028a5f09c810df33471dbf428d51bf7a78a9844d488f4ceb692be513674f64fb"
 }

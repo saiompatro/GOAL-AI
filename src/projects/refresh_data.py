@@ -5,6 +5,7 @@ Never turn missing provider statistics or transfer values into fabricated facts.
 """
 import argparse
 from datetime import datetime, timezone
+import hashlib
 from io import StringIO
 import json
 from pathlib import Path
@@ -25,6 +26,7 @@ def write_dataset(slug, kind, df, metadata):
     # Validate before touching existing data; replace each file atomically.
     temporary = path.with_suffix(".tmp")
     df.to_csv(temporary, index=False)
+    metadata["csv_sha256"] = hashlib.sha256(temporary.read_bytes()).hexdigest()
     temporary.replace(path)
     metadata["retrieved_at"] = datetime.now(timezone.utc).isoformat()
     temporary = path.with_suffix(".json.tmp")
@@ -35,6 +37,8 @@ def write_dataset(slug, kind, df, metadata):
 
 def parse_ucl(text, start_year):
     """Parse football.txt, taking regulation scores for extra-time/penalty games."""
+    from projects.ucl_score_corrections import regulation_score
+
     rows, date, stage = [], None, ""
     months = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
     for raw in text.splitlines():
@@ -65,6 +69,7 @@ def parse_ucl(text, start_year):
                        "Atalanta": "Atalanta BC", "Manchester United": "Manchester United FC",
                        "Dinamo Kiev": "FK Dynamo Kyiv"}
             return aliases.get(n.strip(), n.strip())
+        hs, aws = regulation_score(date, name(m[1]), name(m[2]), hs, aws)
         rows.append(dict(date=date, season=f"{start_year}-{str(start_year+1)[-2:]}",
                          home_team=name(m[1]), away_team=name(m[2]), home_score=hs, away_score=aws,
                          neutral=int(stage in ("Finals, Final", "Final"))))
@@ -83,6 +88,26 @@ def _existing_matches(slug):
     return pd.read_csv(path), json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
 
 
+def _retain_observed_stats(fresh, installed):
+    """Carry observed supplemental stats across feeds only for confirmed results."""
+    keys = ["date", "home_team", "away_team", "home_score", "away_score"]
+    stats = [col for col in ("home_shots", "away_shots", "home_possession", "away_possession")
+             if col in installed]
+    if fresh.empty or installed.empty or not stats:
+        return fresh, False
+    previous = installed.set_index(keys)[stats]
+    updated = fresh.set_index(keys)
+    supplements = previous.reindex(updated.index)
+    carried = False
+    for stat in stats:
+        if stat not in updated:
+            updated[stat] = np.nan
+        missing = updated[stat].isna() & supplements[stat].notna()
+        carried = carried or missing.any()
+        updated.loc[missing, stat] = supplements.loc[missing, stat]
+    return updated.reset_index(), carried
+
+
 def fetch_matches(slug, years):
     """Download completed matches season by season.
 
@@ -92,6 +117,9 @@ def fetch_matches(slug, years):
     open-matchday (Bundesliga), both with scores and shots, otherwise
     OpenFootball (scores without shots). Nothing is estimated to fill a gap.
     """
+    if slug == "mls":
+        from projects.mls_matches import refresh_matches
+        return refresh_matches(years)
     c = config(slug)
     existing, recorded = _existing_matches(slug)
     selected = {f"{year}-{str(year+1)[-2:]}" for year in years}
@@ -140,6 +168,11 @@ def fetch_matches(slug, years):
                 columns = ["date", "season", "home_team", "away_team", "home_score", "away_score", "neutral", "home_shots", "away_shots"]
                 df = df[[col for col in columns if col in df]]
                 sources[season] = "football-data.co.uk"
+        if len(existing):
+            df, carried = _retain_observed_stats(df, existing[existing.season == season])
+            if carried:
+                old = recorded.get("season_sources", {}).get(season, recorded.get("source", "installed dataset"))
+                sources[season] = " + ".join(dict.fromkeys([*sources[season].split(" + "), *old.split(" + ")]))
         frames.append(df)
         if url:
             urls.append(url)
@@ -152,13 +185,18 @@ def fetch_matches(slug, years):
     if len(df) < 100:
         raise ValueError("Too few completed matches to train and evaluate a model")
     used = sorted({part for label in sources.values() for part in label.split(" + ")})
-    metadata = {"kind": "historical", "source": " + ".join(used), "urls": list(dict.fromkeys(urls)), "target": "90-minute result, excluding extra time and penalties",
+    metadata = {**recorded, "kind": "historical", "source": " + ".join(used), "urls": list(dict.fromkeys(urls)), "target": "90-minute result, excluding extra time and penalties",
                 "season_sources": sources, "latest_match": str(df.date.max())}
     if any("OpenFootball" in s for s in used) and slug != "champions-league":
-        metadata["note"] = "Rows taken from OpenFootball have scores only; shots are empty for them and are not estimated."
+        metadata["note"] = "Match statistics are included only where a provider reported them. Missing shots and possession remain empty."
     if "open-matchday" in used:
         from projects import open_matchday
         metadata["terms"] = open_matchday.TERMS
+    if slug == "champions-league" and "2024-25" in sources:
+        from projects.ucl_score_corrections import correction_metadata
+        metadata["score_corrections"] = correction_metadata()
+        correction_urls = [entry["source_url"] for entry in metadata["score_corrections"]]
+        metadata["urls"] = list(dict.fromkeys([*metadata["urls"], *correction_urls]))
     write_dataset(slug, "matches", df, metadata)
 
 
@@ -238,6 +276,9 @@ def refresh_open_matchday(slug, year):
     Preserve previous seasons and existing observed shots when the new feed is sparse.
     Stop on conflicting scores before writing a snapshot.
     """
+    if slug == "mls":
+        from projects.mls_matches import refresh_matches
+        return refresh_matches([year])
     from projects import open_matchday
     existing, metadata = _existing_matches(slug)
     season = f"{year}-{str(year + 1)[-2:]}"
@@ -260,6 +301,7 @@ def refresh_open_matchday(slug, year):
     else:
         combined = fresh
     cols = ["date", "season", "home_team", "away_team", "home_score", "away_score", "neutral", "home_shots", "away_shots"]
+    cols += [col for col in combined if col not in cols]
     combined = combined.reindex(columns=cols).sort_values(["date", "home_team", "away_team"])
     for col in ("home_score", "away_score", "neutral", "home_shots", "away_shots"):
         combined[col] = combined[col].astype("Int64")
@@ -268,16 +310,19 @@ def refresh_open_matchday(slug, year):
     sources[season] = " + ".join(dict.fromkeys(filter(None, [*label.split(" + "), open_matchday.LABEL])))
     urls = list(dict.fromkeys([*metadata.get("urls", []), open_matchday.file_url(slug, year, "results")]))
     providers = sorted({part for label in sources.values() for part in label.split(" + ")})
+    note = "Missing shots and possession remain empty."
+    if slug == "champions-league":
+        note += " Current Champions League results cover the league phase only."
     metadata.update(kind="historical", source=" + ".join(providers), season_sources=sources, urls=urls,
                     latest_match=str(combined.date.max()), terms=open_matchday.TERMS,
                     target="90-minute result, excluding extra time and penalties",
                     upstream_credit=["https://fixturedownload.com", "https://www.openligadb.de"],
-                    note="Missing shot counts remain empty. Current Champions League results cover the league phase only.")
+                    note=note)
     write_dataset(slug, "matches", combined, metadata)
 
 
 def import_players(slug, path, source):
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, dtype={"season": str})
     numeric = ["age", "minutes", "goals", "assists"]
     required = ["player", "team", "season", "position", *numeric, "market_value_eur_m"]
     missing = set(required) - set(df)
@@ -291,8 +336,9 @@ def import_players(slug, path, source):
             raise ValueError(f"{col} must contain finite, nonnegative numbers")
     if not df.position.isin(["GK", "DF", "MF", "FW"]).all():
         raise ValueError("Positions must be GK, DF, MF, or FW")
-    if not df.season.astype(str).str.fullmatch(r"\d{4}-\d{2}").all():
-        raise ValueError("Seasons must use YYYY-YY format")
+    season_format = r"\d{4}(?:-\d{2})?" if slug == "mls" else r"\d{4}-\d{2}"
+    if not df.season.str.fullmatch(season_format).all():
+        raise ValueError("MLS seasons must use YYYY or YYYY-YY format" if slug == "mls" else "Seasons must use YYYY-YY format")
     if len(df) < 30 or df.season.nunique() < 2 or df.player.nunique() < 8:
         raise ValueError("Import at least 30 player-seasons across two seasons and eight players")
     latest = df.sort_values("season").groupby("player").tail(1)
@@ -307,6 +353,9 @@ def import_players(slug, path, source):
 
 def fetch_fixtures(slug, year):
     """Scheduled fixtures from football-data.org (needs a token), else from open-matchday where it covers the competition."""
+    if slug == "mls":
+        from projects.mls_matches import refresh_fixtures
+        return refresh_fixtures(year)
     from projects import open_matchday
     from projects.fetch_players import _token
     token = _token()

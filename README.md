@@ -1,6 +1,6 @@
 # GOAL AI
 
-**Football analytics and machine learning platform** for European club football and international matches.
+**Football analytics and machine learning platform** for European and North American club football and international matches.
 
 **[Launch the live demo →](https://goal-ai-alpha.vercel.app)** · [Try match prediction](https://goal-ai-alpha.vercel.app/competitions/premier-league/matches)
 
@@ -10,7 +10,7 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 
 | Club competitions | Historical club matches | International results | Player valuation records |
 | :---: | :---: | :---: | :---: |
-| 6 | 10,511 | 50,093 | 14,695 |
+| 7 | 15,403 | 50,093 | 17,068 |
 
 ## Demo
 
@@ -23,7 +23,7 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 - **Match predictions** — home win, draw, and away win probabilities, an audit of held-out matches, feature importance and a downloadable confusion matrix.
 - **Player valuation** — named-player estimates and custom scenarios from season statistics, alongside dated reference market values and evaluation plots.
 - **Player scouting** — standardised per-90 profiles, nearest-neighbour similarity, K-means playing-style groups, position filters and CSV export.
-- **Competition workspaces** — Premier League, La Liga, Champions League, Serie A, Bundesliga and Ligue 1, with separate model and data snapshots, form tables and upcoming fixtures.
+- **Competition workspaces** — Premier League, La Liga, Champions League, Serie A, Bundesliga, Ligue 1 and Major League Soccer (MLS), with separate model and data snapshots, form tables and upcoming fixtures.
 - **International football** — the complete 104-match 2026 World Cup archive, international Elo ratings, Poisson expected-goal models and historical team/player analysis.
 
 ## Live demo
@@ -53,18 +53,19 @@ The newest season is a held-out test set. Candidate selection uses an earlier va
 
 ### Match prediction
 
-Four candidates compete using validation log loss: a rolling-form random forest, Elo-enhanced logistic regression, Elo-enhanced random forest, and histogram gradient boosting. Elo and rolling match statistics are updated chronologically, with date-level buffering to prevent same-day score leakage. The selected method was **Elo + logistic regression** in every competition in the December 2026 evaluation.
+Four candidates compete using validation log loss: a rolling-form random forest, Elo-enhanced logistic regression, Elo-enhanced random forest, and histogram gradient boosting. Elo and rolling match statistics are updated chronologically, with date-level buffering to prevent same-day score leakage. The December 2026 evaluation selected **Elo + logistic regression** for six competitions and **Elo + random forest** for La Liga.
 
 | Competition | Test matches | Accuracy | Previous RF log loss | Selected log loss |
 | --- | ---: | ---: | ---: | ---: |
-| Premier League | 154 | 45.5% | 1.087 | **1.038** |
-| La Liga | 163 | 52.8% | 0.988 | **0.941** |
-| Champions League | 86 | 55.8% | 0.986 | **0.958** |
-| Serie A | 160 | 59.4% | 0.962 | **0.960** |
-| Bundesliga | 120 | 53.3% | 1.037 | **0.994** |
-| Ligue 1 | 123 | 52.0% | 1.042 | **0.996** |
+| Premier League | 154 | 46.8% | 1.059 | **1.030** |
+| La Liga | 163 | 55.2% | 0.969 | **0.957** |
+| Champions League | 86 | 55.8% | 0.990 | **0.966** |
+| Serie A | 160 | 58.1% | **0.943** | 0.948 |
+| Bundesliga | 120 | 55.8% | 0.991 | **0.972** |
+| Ligue 1 | 123 | 51.2% | 0.989 | **0.980** |
+| Major League Soccer | 510 | 48.6% | 1.054 | **1.047** |
 
-2026–27 in-progress season, evaluated on 806 matches with sufficient previous form. Lower log loss indicates better probabilistic predictions. The original rolling-form random forest is refitted and evaluated on the same split for comparison. Accuracy, prior-frequency baseline, multiclass Brier score and confusion matrices are in the [training report](models/workspaces/training_report.json).
+Evaluation uses the in-progress European 2026–27 season (806 matches with sufficient prior form) and the completed MLS 2026 regular season (510 matches). Lower log loss indicates better probabilistic predictions. The rolling-form random forest is refitted and evaluated on the same split for comparison. Candidate selection uses an earlier season, which is why Serie A's selected model can have a slightly higher test log loss. Accuracy, prior-frequency baseline, multiclass Brier score and confusion matrices are in the [training report](models/workspaces/training_report.json).
 
 ### Player valuation
 
@@ -78,6 +79,7 @@ Linear regression and regularized quadratic regression candidates are selected b
 | Serie A | 6.10 | **5.63** |
 | Bundesliga | 6.78 | **5.95** |
 | Ligue 1 | 5.84 | **5.23** |
+| Major League Soccer | 1.00 | **0.93** |
 
 Held-out player seasons differ by competition according to source coverage. Market valuations are inherently noisy estimates of value and the output should be interpreted in that context.
 
@@ -110,6 +112,8 @@ flowchart LR
 
 Match and fixture snapshots were refreshed **December 2026** using the attributed [open-matchday](https://github.com/oladeeayo/open-matchday) compilation, with domestic fixtures and scores through December 13–20 and Champions League league-phase results through December 9. Earlier domestic seasons retain the installed [Football-Data](https://www.football-data.co.uk/data.php) observations and the [OpenFootball](https://github.com/openfootball/football.json) score-only additions. The Premier League availability snapshot comes from [FPL-Elo-Insights](https://github.com/olbauday/FPL-Elo-Insights).
 
+- **European history:** [11footy](https://github.com/fm-devlab/11footy-dataset) adds 1,951 corroborated 2020–21 matches and 21,210 previously missing observed shot and possession fields across the six European competitions. Two Champions League regulation-time scores were verified from UEFA reports and corrected. See the [European data audit](docs/european-data-audit.md).
+- **MLS:** The [official league schedule](https://www.mlssoccer.com/schedule/scores) and [player stats](https://www.mlssoccer.com/stats/) supply 2,941 regular-season results (2021–2026), 198 confirmed 2027 Sprint Season fixtures, and 781 player scouting profiles for 2026. [American Soccer Analysis](https://app.americansocceranalysis.com/api/v1/__docs__/) supplies observed shot counts for 2,929 of those matches. The valuation dataset includes 2,373 player-seasons with verified identities and dated Transfermarkt-derived targets through 2025. See the [MLS player data audit](docs/mls-player-audit.md).
 - **International:** [martj42/international_results](https://github.com/martj42/international_results) (CC0), through November 17, 2026, including extra time and excluding shootout goals. See the [pinned source manifest](data/international_source.json).
 - **Valuation:** [Transfermarkt-derived player data](https://github.com/dcaribou/transfermarkt-datasets), through the 2025–26 season for four domestic leagues and 2024–25 for Ligue 1 and Champions League.
 - **Scouting:** 2024–25 FBref-derived Big Five profiles with seven observed performance measures; Champions League has basic goals/assists comparisons. See the [player data audit](docs/player-data-audit.md) for schemas, checksums, and coverage.
@@ -119,12 +123,20 @@ Every competition snapshot includes source information, retrieval date, and cove
 ## Rebuild and refresh
 
 ```bash
-# Refresh current-season European match snapshots and fixtures
+# Refresh current-season match snapshots and European fixtures
 python src/projects/refresh_data.py all --open-matchday --years 2026
 python src/projects/refresh_data.py all --fixtures --years 2026
 python src/projects/refresh_data.py premier-league --availability --years 2026
 
-# Retrain the 18 competition models
+# Refresh MLS results and the upcoming Sprint Season fixture schedule
+python src/projects/refresh_data.py mls --years 2021 2022 2023 2024 2025 2026
+python src/projects/refresh_data.py mls --fixtures --years 2027
+python src/projects/mls_players.py --download
+
+# Reproduce the corroborated European history/statistics enrichment
+python src/projects/enrich_european_matches.py all
+
+# Retrain the 21 competition models
 python src/projects/train_workspaces.py
 
 # Sync score-only domestic history and rebuild legacy club models
@@ -147,8 +159,8 @@ Snapshots are validated before replacement. Workspace model signatures include s
 python -m unittest discover -s tests -v
 ```
 
-The suite exercises all six competition workspaces, date-safe features, season holdouts, source validation, refresh preservation, named-player evaluation, probability totals, compatibility routes, scouting filters, and export endpoints. GitHub Actions runs the suite on pushes and pull requests.
+The suite exercises all seven competition workspaces, date-safe features, season holdouts, source validation, refresh preservation, named-player evaluation, probability totals, compatibility routes, scouting filters, and export endpoints. GitHub Actions runs the suite on pushes and pull requests.
 
 ## License
 
-The application code is licensed under the [MIT License](LICENSE). Data retains the terms of its respective publishers. The current-season [open-matchday compilation](https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md) is attributed for informational, non-commercial use; its upstream providers include [FixtureDownload](https://fixturedownload.com) and [OpenLigaDB](https://www.openligadb.de). GOAL AI is a research and portfolio project.
+The application code is licensed under the [MIT License](LICENSE). Data retains the terms of its respective publishers. The current-season [open-matchday compilation](https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md) is attributed for informational, non-commercial use. 11footy data is attributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), and American Soccer Analysis shot fields are attributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Official MLS data is publicly accessible, but an open redistribution license was not verified. Review the [MLS terms of service](https://www.mlssoccer.com/legal/terms-of-service) before public distribution. GOAL AI is a research and portfolio project.

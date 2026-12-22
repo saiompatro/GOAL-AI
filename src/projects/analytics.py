@@ -16,7 +16,7 @@ from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardSca
 from projects import competitions as db
 from projects import model_store
 from projects.match_modeling import build_match_features, matchup, train_match
-from projects.common import FEATURE_COLUMNS
+from projects.common import FEATURE_COLUMNS, STYLE_COLUMNS
 from projects.player_scouting import _name_cluster
 
 CLASSES = ["home_win", "draw", "away_win"]
@@ -113,7 +113,12 @@ def _scout_model(slug, revision):
     def label(center):
         if len(columns) == 2:
             return "Low attacking output" if max(center) < 0 else ("Goal contribution" if center[0] > center[1] else "Assist contribution")
-        return _name_cluster(center, [f"{c}_p90" for c in columns])
+        if set(STYLE_COLUMNS).issubset(columns):
+            return _name_cluster(center, [f"{c}_p90" for c in columns])
+        if max(center) < 0:
+            return "Low measured output"
+        strongest = columns[int(np.argmax(center))].replace("_", " ")
+        return f"High {strongest}"
     names = {i: label(center) for i, center in enumerate(cluster.cluster_centers_)}
     # Cluster IDs remain unique even when multiple groups share a dominant trait.
     names = {i: f"{name} · {i + 1}" for i, name in names.items()}

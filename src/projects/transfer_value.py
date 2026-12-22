@@ -16,8 +16,9 @@ CLI:
 """
 import os
 
-from projects.common import (FEATURE_COLUMNS, MODELS_DIR, load_players,
-                             latest_player_seasons)
+from projects.common import MODELS_DIR, load_players, latest_player_seasons
+
+FEATURE_COLUMNS = ["age", "minutes", "goals", "assists"]
 
 MODEL_PATH = os.path.join(MODELS_DIR, "transfer_value.joblib")
 
@@ -70,11 +71,7 @@ _bundle = None
 def _get():
     global _bundle
     if _bundle is None:
-        import joblib
-        if os.path.exists(MODEL_PATH):
-            _bundle = joblib.load(MODEL_PATH)
-        else:
-            _bundle = train(save=True)
+        _bundle = train(save=True)
     return _bundle
 
 

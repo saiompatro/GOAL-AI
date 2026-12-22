@@ -12,6 +12,7 @@ COMPETITIONS = {
     "serie-a": dict(key="serie_a", name="Serie A", region="Italy", code="SA", csv="I1", color="#79baff", short="SA"),
     "bundesliga": dict(key="bundesliga", name="Bundesliga", region="Germany", code="BL1", csv="D1", color="#ff8299", short="BL"),
     "ligue-1": dict(key="ligue_1", name="Ligue 1", region="France", code="FL1", csv="F1", color="#72dfcd", short="L1"),
+    "mls": dict(key="mls", name="Major League Soccer", region="United States & Canada", code="MLS", csv=None, color="#e0acff", short="MLS"),
 }
 
 def config(slug):
@@ -24,8 +25,9 @@ def _player_dataset(slug, kind):
     path = DATA / f"{config(slug)['key']}_{kind}.csv"
     meta = path.with_suffix(".json")
     if not path.exists() or not meta.exists():
-        raise ValueError("Observed player data is missing. Run src/projects/prepare_player_data.py --download.")
-    return pd.read_csv(path), json.loads(meta.read_text(encoding="utf-8"))
+        command = "mls_players.py" if slug == "mls" else "prepare_player_data.py"
+        raise ValueError(f"Observed player data is missing. Run src/projects/{command} --download.")
+    return pd.read_csv(path, dtype={"season": str}), json.loads(meta.read_text(encoding="utf-8"))
 
 
 def players(slug):
@@ -47,13 +49,13 @@ def matches(slug):
     c = config(slug)
     path = DATA / f"{c['key']}_matches.csv"
     if path.exists():
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, dtype={"season": str})
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
     else:
         path = ROOT / "data/club" / f"{c['key']}_results.csv"
         if not path.exists():
             raise ValueError("No match dataset installed for this competition. Run the data refresh command in README.md.")
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, dtype={"season": str})
         meta = {"source": "footballcsv / football-data.co.uk", "kind": "historical"}
     if slug == "champions-league":
         aliases = {"Atlético Madrid": "Club Atlético de Madrid", "Bayer Leverkusen": "Bayer 04 Leverkusen",

@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-22T01:57:03.246923+00:00",
+  "trained_at": "2026-12-22T02:24:40.415757+00:00",
   "competitions": {
     "premier-league": {
       "valuation": {
@@ -83,21 +83,21 @@
         }
       },
       "match": {
-        "accuracy": 0.455,
+        "accuracy": 0.468,
         "baseline": 0.429,
-        "log_loss": 1.038,
-        "brier": 0.627,
-        "prior_log_loss": 1.089,
-        "previous_model_log_loss": 1.087,
-        "previous_model_accuracy": 0.422,
+        "log_loss": 1.03,
+        "brier": 0.62,
+        "prior_log_loss": 1.091,
+        "previous_model_log_loss": 1.059,
+        "previous_model_accuracy": 0.429,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0572,
-          "Elo + logistic regression": 1.0258,
-          "Elo + random forest": 1.0366,
-          "Elo + histogram boosting": 1.0849
+          "Rolling-form random forest": 1.0522,
+          "Elo + logistic regression": 1.025,
+          "Elo + random forest": 1.0385,
+          "Elo + histogram boosting": 1.0616
         },
-        "n_train": 1849,
+        "n_train": 2224,
         "n_test": 154,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
@@ -105,19 +105,19 @@
         "method": "Elo + logistic regression",
         "confusion": [
           [
-            51,
-            0,
+            49,
+            2,
             15
           ],
           [
-            29,
+            28,
             0,
-            17
+            18
           ],
           [
-            23,
+            19,
             0,
-            19
+            23
           ]
         ]
       }
@@ -204,41 +204,41 @@
         }
       },
       "match": {
-        "accuracy": 0.528,
+        "accuracy": 0.552,
         "baseline": 0.405,
-        "log_loss": 0.941,
-        "brier": 0.556,
-        "prior_log_loss": 1.089,
-        "previous_model_log_loss": 0.988,
-        "previous_model_accuracy": 0.491,
+        "log_loss": 0.957,
+        "brier": 0.564,
+        "prior_log_loss": 1.088,
+        "previous_model_log_loss": 0.969,
+        "previous_model_accuracy": 0.528,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0018,
-          "Elo + logistic regression": 0.9856,
-          "Elo + random forest": 0.9897,
-          "Elo + histogram boosting": 1.0048
+          "Rolling-form random forest": 1.0033,
+          "Elo + logistic regression": 0.9989,
+          "Elo + random forest": 0.9859,
+          "Elo + histogram boosting": 1.0094
         },
-        "n_train": 1852,
+        "n_train": 2223,
         "n_test": 163,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-15",
-        "method": "Elo + logistic regression",
+        "method": "Elo + random forest",
         "confusion": [
           [
             55,
-            2,
-            9
+            3,
+            8
           ],
           [
-            27,
-            2,
+            24,
+            5,
             11
           ],
           [
-            25,
-            3,
-            29
+            26,
+            1,
+            30
           ]
         ]
       }
@@ -318,19 +318,19 @@
       "match": {
         "accuracy": 0.558,
         "baseline": 0.465,
-        "log_loss": 0.958,
-        "brier": 0.559,
-        "prior_log_loss": 1.031,
-        "previous_model_log_loss": 0.986,
-        "previous_model_accuracy": 0.512,
+        "log_loss": 0.966,
+        "brier": 0.572,
+        "prior_log_loss": 1.03,
+        "previous_model_log_loss": 0.99,
+        "previous_model_accuracy": 0.523,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0017,
-          "Elo + logistic regression": 0.983,
-          "Elo + random forest": 0.9851,
-          "Elo + histogram boosting": 1.1399
+          "Rolling-form random forest": 0.9776,
+          "Elo + logistic regression": 0.9602,
+          "Elo + random forest": 0.9678,
+          "Elo + histogram boosting": 1.1208
         },
-        "n_train": 602,
+        "n_train": 705,
         "n_test": 86,
         "test_season": "2026-27",
         "train_end": "2026-05-30",
@@ -343,9 +343,9 @@
             13
           ],
           [
-            9,
+            11,
             0,
-            6
+            4
           ],
           [
             10,
@@ -437,21 +437,21 @@
         }
       },
       "match": {
-        "accuracy": 0.594,
+        "accuracy": 0.581,
         "baseline": 0.463,
-        "log_loss": 0.96,
-        "brier": 0.56,
-        "prior_log_loss": 1.06,
-        "previous_model_log_loss": 0.962,
-        "previous_model_accuracy": 0.531,
+        "log_loss": 0.948,
+        "brier": 0.552,
+        "prior_log_loss": 1.059,
+        "previous_model_log_loss": 0.943,
+        "previous_model_accuracy": 0.569,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0358,
-          "Elo + logistic regression": 1.0053,
-          "Elo + random forest": 1.0285,
-          "Elo + histogram boosting": 1.054
+          "Rolling-form random forest": 1.0274,
+          "Elo + logistic regression": 1.0082,
+          "Elo + random forest": 1.0231,
+          "Elo + histogram boosting": 1.0835
         },
-        "n_train": 1849,
+        "n_train": 2222,
         "n_test": 160,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
@@ -460,18 +460,18 @@
         "confusion": [
           [
             57,
-            0,
-            17
+            1,
+            16
           ],
           [
-            14,
-            2,
+            15,
+            1,
             15
           ],
           [
-            19,
-            0,
-            36
+            18,
+            2,
+            35
           ]
         ]
       }
@@ -558,21 +558,21 @@
         }
       },
       "match": {
-        "accuracy": 0.533,
+        "accuracy": 0.558,
         "baseline": 0.508,
-        "log_loss": 0.994,
-        "brier": 0.591,
-        "prior_log_loss": 1.04,
-        "previous_model_log_loss": 1.037,
-        "previous_model_accuracy": 0.5,
+        "log_loss": 0.972,
+        "brier": 0.582,
+        "prior_log_loss": 1.041,
+        "previous_model_log_loss": 0.991,
+        "previous_model_accuracy": 0.508,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0113,
-          "Elo + logistic regression": 0.9633,
-          "Elo + random forest": 0.9809,
-          "Elo + histogram boosting": 0.9976
+          "Rolling-form random forest": 1.0082,
+          "Elo + logistic regression": 0.9802,
+          "Elo + random forest": 0.9884,
+          "Elo + histogram boosting": 0.9848
         },
-        "n_train": 1482,
+        "n_train": 1788,
         "n_test": 120,
         "test_season": "2026-27",
         "train_end": "2026-05-16",
@@ -580,19 +580,19 @@
         "method": "Elo + logistic regression",
         "confusion": [
           [
-            46,
-            1,
-            14
+            44,
+            4,
+            13
           ],
           [
-            16,
-            0,
-            10
+            12,
+            2,
+            12
           ],
           [
-            15,
+            12,
             0,
-            18
+            21
           ]
         ]
       }
@@ -680,21 +680,21 @@
         }
       },
       "match": {
-        "accuracy": 0.52,
+        "accuracy": 0.512,
         "baseline": 0.455,
-        "log_loss": 0.996,
-        "brier": 0.592,
-        "prior_log_loss": 1.05,
-        "previous_model_log_loss": 1.042,
-        "previous_model_accuracy": 0.488,
+        "log_loss": 0.98,
+        "brier": 0.582,
+        "prior_log_loss": 1.052,
+        "previous_model_log_loss": 0.989,
+        "previous_model_accuracy": 0.537,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0286,
-          "Elo + logistic regression": 0.9977,
-          "Elo + random forest": 1.0168,
-          "Elo + histogram boosting": 1.0482
+          "Rolling-form random forest": 1.0091,
+          "Elo + logistic regression": 0.9967,
+          "Elo + random forest": 1.0018,
+          "Elo + histogram boosting": 1.0174
         },
-        "n_train": 1632,
+        "n_train": 2008,
         "n_test": 123,
         "test_season": "2026-27",
         "train_end": "2026-05-17",
@@ -702,19 +702,513 @@
         "method": "Elo + logistic regression",
         "confusion": [
           [
-            40,
+            39,
             0,
-            16
+            17
           ],
           [
-            16,
+            15,
             0,
-            8
+            9
           ],
           [
             19,
             0,
             24
+          ]
+        ]
+      }
+    },
+    "mls": {
+      "valuation": {
+        "mae_eur_m": 0.93,
+        "r2": 0.552,
+        "n_train": 1774,
+        "n_test": 599,
+        "test_season": "2025",
+        "train_end": "2024",
+        "method": "Polynomial ridge (\u03b1=100)",
+        "previous_model_mae_eur_m": 1.0,
+        "validation_mae_eur_m": {
+          "Linear regression": 1.155,
+          "Polynomial ridge (\u03b1=10)": 1.102,
+          "Polynomial ridge (\u03b1=100)": 1.089,
+          "Polynomial ridge (\u03b1=500)": 1.091
+        },
+        "baseline_mae_eur_m": 1.37,
+        "features": [
+          "age",
+          "minutes",
+          "goals",
+          "assists",
+          "position"
+        ]
+      },
+      "valuation_source": {
+        "kind": "observed",
+        "source_url": "https://www.mlssoccer.com/stats/players/",
+        "competition_id": "MLS-COM-000001",
+        "season_index": {
+          "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+          "sha256": "04fa4110574b908ded2377e4845f53ea16506a2063fb6620265da4d8f0bb3e4b",
+          "bytes": 1453,
+          "collected_at": "2026-12-22T02:23:04.122404+00:00"
+        },
+        "season_sources": {
+          "2021": {
+            "season_id": "MLS-SEA-0001K5",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K5/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "3d93c3b3a529f4526cbfb91e3fd664415f9bc7aea59e0d149a6b9d341b472d6d",
+                "bytes": 4200559,
+                "collected_at": "2026-12-22T02:19:51.526509+00:00",
+                "rows": 817
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 817,
+              "matched_clubs": 27,
+              "goals_including_own_goals": 1281,
+              "normalized_minutes": 906909,
+              "match_rows": 459,
+              "full_match_minutes": 908820
+            },
+            "feature_cutoff": "2021-11-07",
+            "excluded_missing_or_ambiguous_profile": 49
+          },
+          "2022": {
+            "season_id": "MLS-SEA-0001K6",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K6/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "daea6d847d3a4a0d9789466c07608d6c75db4f60d357d9f455fc13efa4bb2253",
+                "bytes": 4165404,
+                "collected_at": "2026-12-22T02:19:51.512582+00:00",
+                "rows": 810
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 810,
+              "matched_clubs": 28,
+              "goals_including_own_goals": 1409,
+              "normalized_minutes": 940045,
+              "match_rows": 476,
+              "full_match_minutes": 942480
+            },
+            "feature_cutoff": "2022-10-09",
+            "excluded_missing_or_ambiguous_profile": 54
+          },
+          "2023": {
+            "season_id": "MLS-SEA-0001K7",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K7/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "632e0b2938fe9a91083a78f60782b17bf8a2dfba14e25ef257250ee0fa58f63b",
+                "bytes": 5835129,
+                "collected_at": "2026-12-22T02:19:51.487348+00:00",
+                "rows": 959
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 959,
+              "matched_clubs": 29,
+              "goals_including_own_goals": 1359,
+              "normalized_minutes": 975084,
+              "match_rows": 493,
+              "full_match_minutes": 976140
+            },
+            "feature_cutoff": "2023-10-22",
+            "excluded_missing_or_ambiguous_profile": 49
+          },
+          "2024": {
+            "season_id": "MLS-SEA-0001K8",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K8/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "a5ada446f1a27e712d95568c32a68651afcc7f15317601860f0a4669b8b0f88b",
+                "bytes": 5784670,
+                "collected_at": "2026-12-22T02:19:51.458732+00:00",
+                "rows": 948
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 948,
+              "matched_clubs": 29,
+              "goals_including_own_goals": 1552,
+              "normalized_minutes": 974483,
+              "match_rows": 493,
+              "full_match_minutes": 976140
+            },
+            "feature_cutoff": "2024-10-20",
+            "excluded_missing_or_ambiguous_profile": 87
+          },
+          "2025": {
+            "season_id": "MLS-SEA-0001K9",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K9/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "e23e5a184795032128c51fe5e4977c3d1f40c63eba2e7fbf4139d56607969460",
+                "bytes": 6183082,
+                "collected_at": "2026-12-22T02:19:51.722638+00:00",
+                "rows": 1013
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 1013,
+              "matched_clubs": 30,
+              "goals_including_own_goals": 1530,
+              "normalized_minutes": 1007650,
+              "match_rows": 510,
+              "full_match_minutes": 1009800
+            },
+            "feature_cutoff": "2025-10-19",
+            "excluded_missing_or_ambiguous_profile": 95
+          },
+          "2026": {
+            "season_id": "MLS-SEA-0001KA",
+            "requests": [
+              {
+                "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001KA/order/goals/desc?pageSize=1200&page=1",
+                "sha256": "744ec4aeb364004e1096c8e501ada9116d93e55b18964f334c81ca2fa1771668",
+                "bytes": 6427353,
+                "collected_at": "2026-12-22T02:19:51.758855+00:00",
+                "rows": 1053
+              }
+            ],
+            "coverage": {
+              "player_club_rows": 1053,
+              "matched_clubs": 30,
+              "goals_including_own_goals": 1657,
+              "normalized_minutes": 1007730,
+              "match_rows": 510,
+              "full_match_minutes": 1009800
+            },
+            "feature_cutoff": "2026-11-08",
+            "excluded_missing_or_ambiguous_profile": 98
+          }
+        },
+        "profiles": {
+          "url_template": "https://stats-api.mlssoccer.com/players/{player_id}",
+          "requested_ids": 1910,
+          "successful_ids": 1875,
+          "inventory_sha256": "ab7224e57cefa3648a2d17414d64764a91672f9f2111e58c3913bbc50a0cc20f",
+          "inventory_format": "Sorted player ID, space, response SHA-256, newline-separated; includes confirmed unavailable profiles",
+          "first_collected_at": "2026-12-22T02:20:49.544172+00:00",
+          "last_collected_at": "2026-12-22T02:23:40.343860+00:00"
+        },
+        "match_validation_source": "MLS official Stats API + American Soccer Analysis (shots)",
+        "match_validation_sha256": "6090130c47796456658671212cc3770d2dc7bc1b56e90f7796b7af65940612f7",
+        "stat_fields": {
+          "normalized_player_minutes": "minutes",
+          "goals": "goals",
+          "assists": "assists",
+          "shots_at_goal_sum": "shots",
+          "assists_shot_at_goal": "shot_assists",
+          "passes_successful_sum": "passes_completed",
+          "defensive_clearances": "clearances",
+          "tackling_games_air_won": "aerial_duels_won"
+        },
+        "data_sha256": "851c617752c29be8f7980ce96c5aaf73d960d80ab259e24eb86a1b4ed7912c3e",
+        "source": "Official MLS player statistics and profiles + Transfermarkt via dcaribou",
+        "valuation_source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "valuation_inputs": [
+          {
+            "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz",
+            "sha256": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403",
+            "bytes": 4389958
+          },
+          {
+            "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/player_valuations.csv.gz",
+            "sha256": "608e32e5ad2231074f3505c469ad727be66d7e6efda6af918afd85379439631d",
+            "bytes": 7197935
+          }
+        ],
+        "features": [
+          "age",
+          "minutes",
+          "goals",
+          "assists"
+        ],
+        "seasons": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "identity_matching": "Exact birth date, normalized official profile or season name, and observed Transfermarkt valuation club matching an MLS appearance club within season or 90 days thereafter. Ambiguous crosswalks excluded; both source IDs retained.",
+        "target": "First recorded market valuation within 90 days after final regular-season match, requiring a positive value",
+        "linkage_coverage": {
+          "2021": {
+            "observed_profiles": 679,
+            "linked_identities": 413,
+            "rows_with_dated_target": 405
+          },
+          "2022": {
+            "observed_profiles": 713,
+            "linked_identities": 444,
+            "rows_with_dated_target": 442
+          },
+          "2023": {
+            "observed_profiles": 777,
+            "linked_identities": 514,
+            "rows_with_dated_target": 440
+          },
+          "2024": {
+            "observed_profiles": 715,
+            "linked_identities": 489,
+            "rows_with_dated_target": 487
+          },
+          "2025": {
+            "observed_profiles": 755,
+            "linked_identities": 599,
+            "rows_with_dated_target": 599
+          },
+          "2026": {
+            "observed_profiles": 781,
+            "linked_identities": 633,
+            "rows_with_dated_target": 0
+          }
+        },
+        "valuation_last_source_date": "2026-06-12",
+        "note": "Observed MLS regular-season 2021\u20132025 player statistics and date-aligned market valuations. Values are estimates. Ages at regular-season cutoff, first assists only. Historical club shown is the club with most minutes. Player positions come from the primary-club profile; its history entries are not dated. Players without verified identities or dated targets are excluded.",
+        "csv_sha256": "851c617752c29be8f7980ce96c5aaf73d960d80ab259e24eb86a1b4ed7912c3e",
+        "retrieved_at": "2026-12-22T02:24:22.586160+00:00"
+      },
+      "scouting": {
+        "season": "2026",
+        "profiles": 570,
+        "features": [
+          "goals",
+          "assists",
+          "shots",
+          "shot_assists",
+          "passes_completed",
+          "clearances",
+          "aerial_duels_won"
+        ],
+        "source": {
+          "kind": "observed",
+          "source_url": "https://www.mlssoccer.com/stats/players/",
+          "competition_id": "MLS-COM-000001",
+          "season_index": {
+            "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+            "sha256": "04fa4110574b908ded2377e4845f53ea16506a2063fb6620265da4d8f0bb3e4b",
+            "bytes": 1453,
+            "collected_at": "2026-12-22T02:23:04.122404+00:00"
+          },
+          "season_sources": {
+            "2021": {
+              "season_id": "MLS-SEA-0001K5",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K5/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "3d93c3b3a529f4526cbfb91e3fd664415f9bc7aea59e0d149a6b9d341b472d6d",
+                  "bytes": 4200559,
+                  "collected_at": "2026-12-22T02:19:51.526509+00:00",
+                  "rows": 817
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 817,
+                "matched_clubs": 27,
+                "goals_including_own_goals": 1281,
+                "normalized_minutes": 906909,
+                "match_rows": 459,
+                "full_match_minutes": 908820
+              },
+              "feature_cutoff": "2021-11-07",
+              "excluded_missing_or_ambiguous_profile": 49
+            },
+            "2022": {
+              "season_id": "MLS-SEA-0001K6",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K6/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "daea6d847d3a4a0d9789466c07608d6c75db4f60d357d9f455fc13efa4bb2253",
+                  "bytes": 4165404,
+                  "collected_at": "2026-12-22T02:19:51.512582+00:00",
+                  "rows": 810
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 810,
+                "matched_clubs": 28,
+                "goals_including_own_goals": 1409,
+                "normalized_minutes": 940045,
+                "match_rows": 476,
+                "full_match_minutes": 942480
+              },
+              "feature_cutoff": "2022-10-09",
+              "excluded_missing_or_ambiguous_profile": 54
+            },
+            "2023": {
+              "season_id": "MLS-SEA-0001K7",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K7/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "632e0b2938fe9a91083a78f60782b17bf8a2dfba14e25ef257250ee0fa58f63b",
+                  "bytes": 5835129,
+                  "collected_at": "2026-12-22T02:19:51.487348+00:00",
+                  "rows": 959
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 959,
+                "matched_clubs": 29,
+                "goals_including_own_goals": 1359,
+                "normalized_minutes": 975084,
+                "match_rows": 493,
+                "full_match_minutes": 976140
+              },
+              "feature_cutoff": "2023-10-22",
+              "excluded_missing_or_ambiguous_profile": 49
+            },
+            "2024": {
+              "season_id": "MLS-SEA-0001K8",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K8/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "a5ada446f1a27e712d95568c32a68651afcc7f15317601860f0a4669b8b0f88b",
+                  "bytes": 5784670,
+                  "collected_at": "2026-12-22T02:19:51.458732+00:00",
+                  "rows": 948
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 948,
+                "matched_clubs": 29,
+                "goals_including_own_goals": 1552,
+                "normalized_minutes": 974483,
+                "match_rows": 493,
+                "full_match_minutes": 976140
+              },
+              "feature_cutoff": "2024-10-20",
+              "excluded_missing_or_ambiguous_profile": 87
+            },
+            "2025": {
+              "season_id": "MLS-SEA-0001K9",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K9/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "e23e5a184795032128c51fe5e4977c3d1f40c63eba2e7fbf4139d56607969460",
+                  "bytes": 6183082,
+                  "collected_at": "2026-12-22T02:19:51.722638+00:00",
+                  "rows": 1013
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 1013,
+                "matched_clubs": 30,
+                "goals_including_own_goals": 1530,
+                "normalized_minutes": 1007650,
+                "match_rows": 510,
+                "full_match_minutes": 1009800
+              },
+              "feature_cutoff": "2025-10-19",
+              "excluded_missing_or_ambiguous_profile": 95
+            },
+            "2026": {
+              "season_id": "MLS-SEA-0001KA",
+              "requests": [
+                {
+                  "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001KA/order/goals/desc?pageSize=1200&page=1",
+                  "sha256": "744ec4aeb364004e1096c8e501ada9116d93e55b18964f334c81ca2fa1771668",
+                  "bytes": 6427353,
+                  "collected_at": "2026-12-22T02:19:51.758855+00:00",
+                  "rows": 1053
+                }
+              ],
+              "coverage": {
+                "player_club_rows": 1053,
+                "matched_clubs": 30,
+                "goals_including_own_goals": 1657,
+                "normalized_minutes": 1007730,
+                "match_rows": 510,
+                "full_match_minutes": 1009800
+              },
+              "feature_cutoff": "2026-11-08",
+              "excluded_missing_or_ambiguous_profile": 98
+            }
+          },
+          "profiles": {
+            "url_template": "https://stats-api.mlssoccer.com/players/{player_id}",
+            "requested_ids": 1910,
+            "successful_ids": 1875,
+            "inventory_sha256": "ab7224e57cefa3648a2d17414d64764a91672f9f2111e58c3913bbc50a0cc20f",
+            "inventory_format": "Sorted player ID, space, response SHA-256, newline-separated; includes confirmed unavailable profiles",
+            "first_collected_at": "2026-12-22T02:20:49.544172+00:00",
+            "last_collected_at": "2026-12-22T02:23:40.343860+00:00"
+          },
+          "match_validation_source": "MLS official Stats API + American Soccer Analysis (shots)",
+          "match_validation_sha256": "6090130c47796456658671212cc3770d2dc7bc1b56e90f7796b7af65940612f7",
+          "stat_fields": {
+            "normalized_player_minutes": "minutes",
+            "goals": "goals",
+            "assists": "assists",
+            "shots_at_goal_sum": "shots",
+            "assists_shot_at_goal": "shot_assists",
+            "passes_successful_sum": "passes_completed",
+            "defensive_clearances": "clearances",
+            "tackling_games_air_won": "aerial_duels_won"
+          },
+          "data_sha256": "7f612f6d68e77923224ec1faa95120e4e580306d7b245a3867f316db00086b55",
+          "source": "Official MLS player statistics and player profiles",
+          "features": [
+            "goals",
+            "assists",
+            "shots",
+            "shot_assists",
+            "passes_completed",
+            "clearances",
+            "aerial_duels_won"
+          ],
+          "seasons": [
+            "2026"
+          ],
+          "scope": "advanced",
+          "note": "Observed MLS regular-season statistics. First assists, shot assists, completed passes, clearances and aerial duels won use the league's own definitions. Birth date and the unambiguous position for the primary MLS club are from official player profiles; profile history entries are not dated. Multiple clubs combined, primary club shown. Profiles with missing or ambiguous identity/position are excluded.",
+          "csv_sha256": "7f612f6d68e77923224ec1faa95120e4e580306d7b245a3867f316db00086b55",
+          "retrieved_at": "2026-12-22T02:24:22.589022+00:00"
+        }
+      },
+      "match": {
+        "accuracy": 0.486,
+        "baseline": 0.459,
+        "log_loss": 1.047,
+        "brier": 0.629,
+        "prior_log_loss": 1.064,
+        "previous_model_log_loss": 1.054,
+        "previous_model_accuracy": 0.461,
+        "validation_season": "2025",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0796,
+          "Elo + logistic regression": 1.0558,
+          "Elo + random forest": 1.0691,
+          "Elo + histogram boosting": 1.1059
+        },
+        "n_train": 2380,
+        "n_test": 510,
+        "test_season": "2026",
+        "train_end": "2025-10-19",
+        "test_start": "2026-02-21",
+        "method": "Elo + logistic regression",
+        "confusion": [
+          [
+            209,
+            0,
+            25
+          ],
+          [
+            115,
+            0,
+            15
+          ],
+          [
+            107,
+            0,
+            39
           ]
         ]
       }

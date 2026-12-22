@@ -37,7 +37,7 @@ LEAGUES = {
         "Manchester United FC": "Man United", "Newcastle United FC": "Newcastle",
         "Nottingham Forest FC": "Nott'm Forest", "Sheffield United FC": "Sheffield United",
         "Southampton FC": "Southampton", "Sunderland AFC": "Sunderland",
-        "Tottenham Hotspur FC": "Tottenham", "West Ham United FC": "West Ham",
+        "Tottenham Hotspur FC": "Tottenham", "West Ham United FC": "West Ham", "West Bromwich Albion FC": "West Brom",
         "Wolverhampton Wanderers FC": "Wolves", "Watford FC": "Watford", "Norwich City FC": "Norwich",
     }),
     "bundesliga": ("de.1", {
@@ -54,8 +54,8 @@ LEAGUES = {
     }),
     "serie-a": ("it.1", {
         "AC Milan": "Milan", "AC Monza": "Monza", "AC Pisa 1909": "Pisa", "ACF Fiorentina": "Fiorentina",
-        "AS Roma": "Roma", "Atalanta BC": "Atalanta", "Bologna FC 1909": "Bologna", "Cagliari Calcio": "Cagliari",
-        "Como 1907": "Como", "Empoli FC": "Empoli", "FC Internazionale Milano": "Inter",
+        "AS Roma": "Roma", "Atalanta BC": "Atalanta", "Benevento Calcio": "Benevento", "Bologna FC 1909": "Bologna", "Cagliari Calcio": "Cagliari",
+        "Como 1907": "Como", "Empoli FC": "Empoli", "FC Crotone": "Crotone", "FC Internazionale Milano": "Inter",
         "Frosinone Calcio": "Frosinone", "Genoa CFC": "Genoa", "Hellas Verona FC": "Verona",
         "Juventus FC": "Juventus", "Parma Calcio 1913": "Parma", "SS Lazio": "Lazio", "SSC Napoli": "Napoli",
         "Spezia Calcio": "Spezia", "Torino FC": "Torino", "UC Sampdoria": "Sampdoria", "US Cremonese": "Cremonese",

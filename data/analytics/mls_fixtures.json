@@ -1,0 +1,2802 @@
+{
+  "source": "MLS official Stats API",
+  "url": "https://www.mlssoccer.com/schedule/scores",
+  "source_url": "https://www.mlssoccer.com/schedule/scores",
+  "urls": [
+    "https://www.mlssoccer.com/schedule/scores",
+    "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+    "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0002KB?match_date%5Bgte%5D=2027-01-01&match_date%5Blte%5D=2027-12-31&competition_id=MLS-COM-000001&per_page=1000"
+  ],
+  "retrieved_at": "2026-12-22T02:22:57.466088+00:00",
+  "season": "2027",
+  "season_id": "MLS-SEA-0002KB",
+  "season_index_request": {
+    "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+    "sha256": "04fa4110574b908ded2377e4845f53ea16506a2063fb6620265da4d8f0bb3e4b",
+    "retrieved_at": "2026-12-22T02:22:57.384372+00:00"
+  },
+  "schedule_requests": [
+    {
+      "url": "https://stats-api.mlssoccer.com/matches/seasons/MLS-SEA-0002KB?match_date%5Bgte%5D=2027-01-01&match_date%5Blte%5D=2027-12-31&competition_id=MLS-COM-000001&per_page=1000",
+      "sha256": "eca36005e5d652431408f3f33c42c29657391d964e233e2c8ee410d62595d440",
+      "retrieved_at": "2026-12-22T02:22:57.462747+00:00"
+    }
+  ],
+  "source_schedule_rows": 210,
+  "unconfirmed_schedule_rows": 12,
+  "note": "Only official regular-season schedule entries explicitly marked scheduled and with future UTC kickoff times are included. Entries whose kickoff is unconfirmed by MLS are omitted.",
+  "matches": [
+    {
+      "id": "MLS-MAT-000AHW",
+      "utcDate": "2027-02-20T01:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AHX",
+      "utcDate": "2027-02-20T18:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AHY",
+      "utcDate": "2027-02-20T20:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AHZ",
+      "utcDate": "2027-02-20T22:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI0",
+      "utcDate": "2027-02-21T00:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI1",
+      "utcDate": "2027-02-21T00:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI2",
+      "utcDate": "2027-02-21T00:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI3",
+      "utcDate": "2027-02-21T01:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI4",
+      "utcDate": "2027-02-21T01:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI5",
+      "utcDate": "2027-02-21T03:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI6",
+      "utcDate": "2027-02-21T18:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI7",
+      "utcDate": "2027-02-21T20:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI8",
+      "utcDate": "2027-02-21T22:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AI9",
+      "utcDate": "2027-02-22T00:00:00Z",
+      "matchday": 1,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIC",
+      "utcDate": "2027-02-27T18:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AID",
+      "utcDate": "2027-02-27T19:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIE",
+      "utcDate": "2027-02-27T19:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIB",
+      "utcDate": "2027-02-27T20:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIF",
+      "utcDate": "2027-02-27T20:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIG",
+      "utcDate": "2027-02-27T20:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AII",
+      "utcDate": "2027-02-27T21:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIJ",
+      "utcDate": "2027-02-27T21:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIK",
+      "utcDate": "2027-02-27T21:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIA",
+      "utcDate": "2027-02-27T23:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIH",
+      "utcDate": "2027-02-28T01:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIM",
+      "utcDate": "2027-02-28T01:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIL",
+      "utcDate": "2027-02-28T03:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIN",
+      "utcDate": "2027-02-28T20:00:00Z",
+      "matchday": 2,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIP",
+      "utcDate": "2027-03-04T00:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIQ",
+      "utcDate": "2027-03-04T00:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIR",
+      "utcDate": "2027-03-04T00:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIS",
+      "utcDate": "2027-03-04T00:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIT",
+      "utcDate": "2027-03-04T01:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIU",
+      "utcDate": "2027-03-04T01:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIV",
+      "utcDate": "2027-03-04T01:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIW",
+      "utcDate": "2027-03-04T01:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIX",
+      "utcDate": "2027-03-04T03:00:00Z",
+      "matchday": 3,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ1",
+      "utcDate": "2027-03-06T19:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ2",
+      "utcDate": "2027-03-06T20:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ3",
+      "utcDate": "2027-03-06T20:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIZ",
+      "utcDate": "2027-03-06T21:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ7",
+      "utcDate": "2027-03-06T21:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ0",
+      "utcDate": "2027-03-06T23:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ4",
+      "utcDate": "2027-03-07T01:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ5",
+      "utcDate": "2027-03-07T01:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ6",
+      "utcDate": "2027-03-07T01:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ8",
+      "utcDate": "2027-03-07T03:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJ9",
+      "utcDate": "2027-03-07T03:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJA",
+      "utcDate": "2027-03-07T03:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJC",
+      "utcDate": "2027-03-07T19:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIY",
+      "utcDate": "2027-03-11T03:00:00Z",
+      "matchday": 4,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJE",
+      "utcDate": "2027-03-13T18:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJG",
+      "utcDate": "2027-03-13T20:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJJ",
+      "utcDate": "2027-03-13T20:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJL",
+      "utcDate": "2027-03-13T20:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJF",
+      "utcDate": "2027-03-13T22:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJD",
+      "utcDate": "2027-03-14T00:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJH",
+      "utcDate": "2027-03-14T00:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJI",
+      "utcDate": "2027-03-14T00:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJO",
+      "utcDate": "2027-03-14T00:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJK",
+      "utcDate": "2027-03-14T01:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJM",
+      "utcDate": "2027-03-14T01:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJQ",
+      "utcDate": "2027-03-14T02:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJN",
+      "utcDate": "2027-03-14T03:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJP",
+      "utcDate": "2027-03-14T03:00:00Z",
+      "matchday": 5,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AIO",
+      "utcDate": "2027-03-17T23:00:00Z",
+      "matchday": 6,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJR",
+      "utcDate": "2027-03-17T23:00:00Z",
+      "matchday": 6,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJS",
+      "utcDate": "2027-03-18T02:00:00Z",
+      "matchday": 6,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJT",
+      "utcDate": "2027-03-18T02:00:00Z",
+      "matchday": 6,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK1",
+      "utcDate": "2027-03-20T17:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJU",
+      "utcDate": "2027-03-20T19:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJV",
+      "utcDate": "2027-03-20T21:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJW",
+      "utcDate": "2027-03-20T23:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJX",
+      "utcDate": "2027-03-20T23:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJY",
+      "utcDate": "2027-03-20T23:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK0",
+      "utcDate": "2027-03-20T23:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK2",
+      "utcDate": "2027-03-21T00:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK3",
+      "utcDate": "2027-03-21T00:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK4",
+      "utcDate": "2027-03-21T01:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK5",
+      "utcDate": "2027-03-21T02:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK6",
+      "utcDate": "2027-03-21T02:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK7",
+      "utcDate": "2027-03-21T02:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AJZ",
+      "utcDate": "2027-03-21T20:00:00Z",
+      "matchday": 7,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKH",
+      "utcDate": "2027-03-27T19:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKI",
+      "utcDate": "2027-03-27T19:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK9",
+      "utcDate": "2027-03-27T21:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AK8",
+      "utcDate": "2027-03-27T23:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKA",
+      "utcDate": "2027-03-27T23:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKB",
+      "utcDate": "2027-03-27T23:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKC",
+      "utcDate": "2027-03-27T23:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKD",
+      "utcDate": "2027-03-27T23:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKE",
+      "utcDate": "2027-03-28T00:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKF",
+      "utcDate": "2027-03-28T00:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKG",
+      "utcDate": "2027-03-28T00:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKJ",
+      "utcDate": "2027-03-28T00:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKK",
+      "utcDate": "2027-03-28T01:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKL",
+      "utcDate": "2027-03-28T02:00:00Z",
+      "matchday": 8,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKM",
+      "utcDate": "2027-03-31T23:00:00Z",
+      "matchday": 9,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKY",
+      "utcDate": "2027-04-04T00:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKZ",
+      "utcDate": "2027-04-04T00:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL0",
+      "utcDate": "2027-04-04T00:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL1",
+      "utcDate": "2027-04-04T02:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL2",
+      "utcDate": "2027-04-04T02:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL3",
+      "utcDate": "2027-04-04T02:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL4",
+      "utcDate": "2027-04-04T02:00:00Z",
+      "matchday": 10,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKN",
+      "utcDate": "2027-04-07T23:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL6",
+      "utcDate": "2027-04-07T23:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL7",
+      "utcDate": "2027-04-07T23:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL8",
+      "utcDate": "2027-04-07T23:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AL9",
+      "utcDate": "2027-04-08T00:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALA",
+      "utcDate": "2027-04-08T00:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AKR",
+      "utcDate": "2027-04-08T01:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALB",
+      "utcDate": "2027-04-08T01:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALC",
+      "utcDate": "2027-04-08T01:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALD",
+      "utcDate": "2027-04-08T02:00:00Z",
+      "matchday": 11,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALH",
+      "utcDate": "2027-04-10T19:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALI",
+      "utcDate": "2027-04-10T19:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALO",
+      "utcDate": "2027-04-10T21:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALE",
+      "utcDate": "2027-04-10T23:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALF",
+      "utcDate": "2027-04-10T23:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALG",
+      "utcDate": "2027-04-10T23:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALN",
+      "utcDate": "2027-04-10T23:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALJ",
+      "utcDate": "2027-04-11T00:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALK",
+      "utcDate": "2027-04-11T00:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALL",
+      "utcDate": "2027-04-11T00:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALP",
+      "utcDate": "2027-04-11T01:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALM",
+      "utcDate": "2027-04-11T02:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALR",
+      "utcDate": "2027-04-11T02:00:00Z",
+      "matchday": 12,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALS",
+      "utcDate": "2027-04-17T19:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALW",
+      "utcDate": "2027-04-17T19:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALY",
+      "utcDate": "2027-04-17T21:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALT",
+      "utcDate": "2027-04-17T23:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALU",
+      "utcDate": "2027-04-17T23:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALV",
+      "utcDate": "2027-04-17T23:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALX",
+      "utcDate": "2027-04-17T23:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ALZ",
+      "utcDate": "2027-04-18T00:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM0",
+      "utcDate": "2027-04-18T00:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM3",
+      "utcDate": "2027-04-18T00:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM1",
+      "utcDate": "2027-04-18T01:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM2",
+      "utcDate": "2027-04-18T02:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM4",
+      "utcDate": "2027-04-18T02:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM5",
+      "utcDate": "2027-04-19T01:00:00Z",
+      "matchday": 13,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM6",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM7",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM8",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AM9",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMA",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMB",
+      "utcDate": "2027-04-21T23:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMC",
+      "utcDate": "2027-04-22T00:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMD",
+      "utcDate": "2027-04-22T00:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AME",
+      "utcDate": "2027-04-22T00:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMF",
+      "utcDate": "2027-04-22T00:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMG",
+      "utcDate": "2027-04-22T02:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMH",
+      "utcDate": "2027-04-22T02:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMI",
+      "utcDate": "2027-04-22T02:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMJ",
+      "utcDate": "2027-04-22T02:00:00Z",
+      "matchday": 14,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMM",
+      "utcDate": "2027-04-24T19:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMP",
+      "utcDate": "2027-04-24T19:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMK",
+      "utcDate": "2027-04-24T21:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AML",
+      "utcDate": "2027-04-24T23:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMN",
+      "utcDate": "2027-04-24T23:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMO",
+      "utcDate": "2027-04-24T23:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMQ",
+      "utcDate": "2027-04-25T00:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMR",
+      "utcDate": "2027-04-25T00:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMS",
+      "utcDate": "2027-04-25T00:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMT",
+      "utcDate": "2027-04-25T01:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMU",
+      "utcDate": "2027-04-25T01:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMV",
+      "utcDate": "2027-04-25T02:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMW",
+      "utcDate": "2027-04-25T02:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMX",
+      "utcDate": "2027-04-25T02:00:00Z",
+      "matchday": 15,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMZ",
+      "utcDate": "2027-05-01T19:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000D",
+        "name": "D.C. United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AMY",
+      "utcDate": "2027-05-01T21:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANA",
+      "utcDate": "2027-05-01T21:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN1",
+      "utcDate": "2027-05-01T23:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN2",
+      "utcDate": "2027-05-01T23:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANB",
+      "utcDate": "2027-05-01T23:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN0",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN3",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN4",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN5",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN6",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN7",
+      "utcDate": "2027-05-02T00:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000K",
+        "name": "Sporting Kansas City"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN8",
+      "utcDate": "2027-05-02T02:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AN9",
+      "utcDate": "2027-05-02T02:00:00Z",
+      "matchday": 16,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANC",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000A",
+        "name": "Atlanta United"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000002",
+        "name": "Philadelphia Union"
+      }
+    },
+    {
+      "id": "MLS-MAT-000AND",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000I",
+        "name": "Charlotte FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000O",
+        "name": "Orlando City"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANE",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000006",
+        "name": "CF Montréal"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000007",
+        "name": "FC Cincinnati"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANF",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000N",
+        "name": "New England Revolution"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000E",
+        "name": "Columbus Crew"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANG",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000009",
+        "name": "Nashville SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000F",
+        "name": "Chicago Fire FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANH",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-000004",
+        "name": "New York City Football Club"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000B",
+        "name": "Red Bull New York"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANI",
+      "utcDate": "2027-05-08T21:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000M",
+        "name": "Toronto FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000008",
+        "name": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANJ",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000J",
+        "name": "Colorado Rapids"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000065",
+        "name": "San Diego FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANK",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000G",
+        "name": "LA Galaxy"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000003",
+        "name": "Austin FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANL",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000L",
+        "name": "Minnesota United FC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000005",
+        "name": "FC Dallas"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANM",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000P",
+        "name": "Portland Timbers"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-000001",
+        "name": "Los Angeles Football Club"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANN",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000R",
+        "name": "Real Salt Lake"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000H",
+        "name": "Houston Dynamo FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANO",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00000Q",
+        "name": "San Jose Earthquakes"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000C",
+        "name": "Vancouver Whitecaps FC"
+      }
+    },
+    {
+      "id": "MLS-MAT-000ANP",
+      "utcDate": "2027-05-09T00:00:00Z",
+      "matchday": 17,
+      "status": "SCHEDULED",
+      "homeTeam": {
+        "id": "MLS-CLU-00001L",
+        "name": "St. Louis CITY SC"
+      },
+      "awayTeam": {
+        "id": "MLS-CLU-00000S",
+        "name": "Seattle Sounders FC"
+      }
+    }
+  ]
+}

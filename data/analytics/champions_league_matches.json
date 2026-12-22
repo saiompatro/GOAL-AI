@@ -1,23 +1,28 @@
 {
   "kind": "historical",
-  "source": "OpenFootball + open-matchday",
+  "source": "11footy + OpenFootball + UEFA official match report + open-matchday",
   "urls": [
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2021-22/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2022-23/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2023-24/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2024-25/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt",
-    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/results_2627.csv"
+    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/results_2627.csv",
+    "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/european-cups.champions-league.csv.zip",
+    "https://raw.githubusercontent.com/openfootball/champions-league/master/2020-21/cl.txt",
+    "https://www.uefa.com/newsfiles/UCL/2025/2044483_FR.pdf",
+    "https://www.uefa.com/newsfiles/UCL/2025/2044859_TS.pdf"
   ],
   "target": "90-minute result, excluding extra time and penalties",
-  "retrieved_at": "2026-12-22T01:55:11.628678+00:00",
+  "retrieved_at": "2026-12-22T02:23:14.913142+00:00",
   "season_sources": {
-    "2021-22": "OpenFootball",
-    "2022-23": "OpenFootball",
-    "2023-24": "OpenFootball",
-    "2024-25": "OpenFootball",
-    "2025-26": "OpenFootball",
-    "2026-27": "open-matchday"
+    "2021-22": "OpenFootball + 11footy",
+    "2022-23": "OpenFootball + 11footy",
+    "2023-24": "OpenFootball + 11footy",
+    "2024-25": "OpenFootball + 11footy + UEFA official match report",
+    "2025-26": "OpenFootball + 11footy",
+    "2026-27": "open-matchday + 11footy",
+    "2020-21": "11footy"
   },
   "latest_match": "2026-12-09",
   "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
@@ -25,5 +30,102 @@
     "https://fixturedownload.com",
     "https://www.openligadb.de"
   ],
-  "note": "Missing shot counts remain empty. Current Champions League results cover the league phase only."
+  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty. Current Champions League results cover the league phase only.",
+  "european_enrichment": {
+    "source": "11footy",
+    "source_url": "https://github.com/fm-devlab/11footy-dataset",
+    "release": "11footy-2026-11-10",
+    "archive_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/european-cups.champions-league.csv.zip",
+    "archive_sha256": "a811390286d590ef1ff3643861b441d9f70519f82a76f69b65a296419b6b3355",
+    "checksum_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/SHA256SUMS",
+    "license": "CC BY-NC 4.0 (credit 11footy)",
+    "reference_2020_21_url": "https://raw.githubusercontent.com/openfootball/champions-league/master/2020-21/cl.txt",
+    "reference_sha256": "9d94e40aa2fe2e98cbe5eedcffb7b9223daaaf3acf682411f4965f92a65d666e",
+    "new_season": "2020-21",
+    "reference_verified_results": 125,
+    "new_matches": 125,
+    "filled_existing_cells_by_season": {
+      "home_shots": {
+        "2021-22": 120,
+        "2022-23": 123,
+        "2023-24": 121,
+        "2024-25": 185,
+        "2025-26": 186,
+        "2026-27": 4
+      },
+      "away_shots": {
+        "2021-22": 120,
+        "2022-23": 123,
+        "2023-24": 121,
+        "2024-25": 185,
+        "2025-26": 186,
+        "2026-27": 4
+      },
+      "home_possession": {
+        "2021-22": 120,
+        "2022-23": 123,
+        "2023-24": 121,
+        "2024-25": 185,
+        "2025-26": 186,
+        "2026-27": 72
+      },
+      "away_possession": {
+        "2021-22": 120,
+        "2022-23": 123,
+        "2023-24": 121,
+        "2024-25": 185,
+        "2025-26": 186,
+        "2026-27": 72
+      }
+    },
+    "new_match_stat_counts": {
+      "home_shots": 123,
+      "away_shots": 123,
+      "home_possession": 123,
+      "away_possession": 123
+    },
+    "verified_overlapping_matches": 950,
+    "skipped_conflicting_scores": [],
+    "field_sources": {
+      "home_shots": "11footy official-report layer where available, otherwise live-feed layer",
+      "away_shots": "same as home_shots",
+      "home_possession": "11footy live-feed layer, percentage",
+      "away_possession": "same as home_possession"
+    },
+    "notes": "Existing populated facts are retained except UEFA-verified 90-minute score corrections. All added 2020-21 results agree by fixture, date and regulation score with the reference. Existing match statistics are joined on exact fixture, date and score. Extra-time statistics and unrecorded/suspect fields remain empty.",
+    "license_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/LICENSE"
+  },
+  "score_corrections": [
+    {
+      "date": "2025-02-19",
+      "home_team": "PSV",
+      "away_team": "Juventus FC",
+      "source": "UEFA official match report",
+      "published_score": [
+        3,
+        1
+      ],
+      "regulation_score": [
+        2,
+        1
+      ],
+      "source_url": "https://www.uefa.com/newsfiles/UCL/2025/2044483_FR.pdf"
+    },
+    {
+      "date": "2025-05-06",
+      "home_team": "FC Internazionale Milano",
+      "away_team": "FC Barcelona",
+      "source": "UEFA official match report",
+      "published_score": [
+        4,
+        3
+      ],
+      "regulation_score": [
+        3,
+        3
+      ],
+      "source_url": "https://www.uefa.com/newsfiles/UCL/2025/2044859_TS.pdf"
+    }
+  ],
+  "csv_sha256": "6c7b178b3796b16dbce0826f691de6ef848cb71900d30bb42eb5b14e560c4166"
 }

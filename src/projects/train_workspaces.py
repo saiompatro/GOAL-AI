@@ -1,4 +1,4 @@
-"""Retrain, evaluate and persist all six competition workspaces.
+"""Retrain, evaluate and persist all registered competition workspaces.
 
 Run: python src/projects/train_workspaces.py
 """

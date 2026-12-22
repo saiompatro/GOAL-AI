@@ -1,0 +1,782 @@
+mls_player_id,player,team,season,position,age,minutes,goals,assists,shots,shot_assists,passes_completed,clearances,aerial_duels_won
+MLS-OBJ-0000GT,Aaron Long,Los Angeles Football Club,2026,DF,34,1283,0,0,6,3,849,25,17
+MLS-OBJ-0000KA,Aarón Herrera,D.C. United,2026,DF,29,385,0,0,7,3,101,6,2
+MLS-OBJ-000FHQ,Abdoulaye Doucouré,Charlotte FC,2026,MF,33,36,1,0,1,0,30,0,0
+MLS-OBJ-0001EW,Abdul Shakur Mohammed,Nashville SC,2026,FW,23,631,4,1,15,6,195,1,7
+MLS-OBJ-0001AO,Adam Beaudry,Colorado Rapids,2026,GK,20,180,0,0,0,0,52,0,0
+MLS-OBJ-0003GS,Adri Mehmeti,Red Bull New York,2026,MF,17,2587,2,4,16,31,1526,23,29
+MLS-OBJ-000CLL,Adrian Gill,Atlanta United,2026,MF,20,361,0,0,2,0,183,1,2
+MLS-OBJ-000C60,Adrián Marín,Orlando City,2026,DF,29,1309,0,3,1,9,584,14,24
+MLS-OBJ-0008C3,Agustin Resch,Houston Dynamo FC,2026,DF,24,2045,1,0,9,6,1059,38,36
+MLS-OBJ-000CTI,Agustín Anello,Philadelphia Union,2026,MF,24,487,1,1,19,11,122,1,8
+MLS-OBJ-000CHY,Agustín Bouzat,Houston Dynamo FC,2026,MF,32,1761,2,1,22,17,585,7,9
+MLS-OBJ-000582,Agustín Ojeda,New York City Football Club,2026,FW,22,2687,5,10,37,49,739,9,11
+MLS-OBJ-00082B,Ahmed Qasem,Nashville SC,2026,FW,23,1046,2,1,16,4,244,2,3
+MLS-OBJ-0005K2,Aiden Hezarkhani,Real Salt Lake,2026,FW,19,1112,3,0,22,14,233,4,15
+MLS-OBJ-000AKJ,Aiden O'Neill,New York City Football Club,2026,DF,28,1491,0,1,12,9,861,13,14
+MLS-OBJ-0000MF,Albert Rusnák,Seattle Sounders FC,2026,MF,32,2590,5,13,63,91,1194,6,2
+MLS-OBJ-0000ZS,Alec Smir,Minnesota United FC,2026,GK,27,45,0,0,0,1,6,0,0
+MLS-OBJ-00081M,Alejandro Alvarado,San Diego FC,2026,MF,23,931,1,1,16,12,713,6,5
+MLS-OBJ-0000IR,Alejandro Bedoya,Philadelphia Union,2026,MF,39,266,0,2,6,6,75,0,18
+MLS-OBJ-000FEQ,Alejandro Piedrahita,Toronto FC,2026,MF,24,78,0,0,1,1,8,0,0
+MLS-OBJ-000FCV,Aleksa Cvetković,Vancouver Whitecaps FC,2026,MF,21,533,2,1,8,2,229,1,2
+MLS-OBJ-00083C,Aleksandr Guboglo,CF Montréal,2026,DF,19,63,0,0,0,0,11,0,1
+MLS-OBJ-000CHK,Alex Bonetig,Portland Timbers,2026,DF,24,650,1,0,2,0,330,10,1
+MLS-OBJ-0000NS,Alex Bono,D.C. United,2026,GK,32,180,0,0,0,0,26,0,0
+MLS-OBJ-00081J,Alex Harris,Colorado Rapids,2026,FW,21,171,0,0,5,2,36,0,5
+MLS-OBJ-0007U1,Alex Mighten,San Diego FC,2026,FW,24,629,0,2,8,7,156,2,1
+MLS-OBJ-0000EH,Alex Muyl,Nashville SC,2026,MF,31,921,0,1,7,7,221,2,4
+MLS-OBJ-0000MG,Alex Roldan,Seattle Sounders FC,2026,DF,30,1903,0,0,10,16,1326,23,28
+MLS-OBJ-000D2A,Alexander Aravena,Portland Timbers,2026,FW,24,567,2,0,25,5,215,0,2
+MLS-OBJ-000BVR,Alexander Shaw,Inter Miami CF,2026,MF,18,103,1,0,2,2,63,1,1
+MLS-OBJ-00056W,Alexandros Katranis,Real Salt Lake,2026,DF,28,732,0,0,6,7,203,6,4
+MLS-OBJ-0000PX,Alexandru Mățan,St. Louis CITY SC,2026,MF,27,759,0,6,11,18,317,2,0
+MLS-OBJ-0007SK,Alexey Miranchuk,Atlanta United,2026,MF,31,2601,7,7,56,58,976,6,8
+MLS-OBJ-000C62,Alexis Manyoma,Colorado Rapids,2026,MF,23,234,1,0,4,1,85,0,1
+MLS-OBJ-0007AD,Alexis Sánchez,CF Montréal,2026,FW,37,898,0,0,11,20,385,1,1
+MLS-OBJ-000CIZ,Allan Saint-Maximin,Charlotte FC,2026,FW,29,1081,2,4,37,24,284,0,2
+MLS-OBJ-0001E0,Alonso Coello,Toronto FC,2026,MF,27,2093,0,4,17,57,1100,15,31
+MLS-OBJ-0003E6,Alonso Martínez,New York City Football Club,2026,FW,28,257,1,0,12,1,40,0,0
+MLS-OBJ-00007R,Alvas Powell,FC Cincinnati,2026,DF,32,274,0,1,1,4,99,4,7
+MLS-OBJ-000583,Amahl Pellegrino,San Diego FC,2026,FW,36,1062,3,1,26,15,264,3,4
+MLS-OBJ-00000R,Amar Sejdić,Columbus Crew,2026,MF,29,181,0,0,3,3,111,2,2
+MLS-OBJ-000FEK,Anass Zaroury,Columbus Crew,2026,MF,26,631,3,1,27,7,211,3,1
+MLS-OBJ-00081N,Anders Dreyer,San Diego FC,2026,MF,28,2886,15,11,101,93,1268,10,0
+MLS-OBJ-0000KZ,Anderson Julio,FC Dallas,2026,FW,30,95,0,0,6,0,4,3,1
+MLS-OBJ-0000IF,Andre Blake,Philadelphia Union,2026,GK,35,2835,0,0,0,1,556,3,7
+MLS-OBJ-000F35,Andre Dozzell,D.C. United,2026,MF,27,1673,1,0,17,13,656,4,9
+MLS-OBJ-000FEB,Andreas Hanche-Olsen,Chicago Fire FC,2026,DF,29,406,0,0,2,1,286,2,12
+MLS-OBJ-0007UH,Andrei Chirila,FC Cincinnati,2026,DF,18,673,1,1,6,5,473,9,16
+MLS-OBJ-0000EY,Andrew Farrell,New England Revolution,2026,DF,34,90,0,0,0,0,61,1,0
+MLS-OBJ-00000D,Andrew Gutman,Chicago Fire FC,2026,DF,30,1780,1,4,15,23,628,33,34
+MLS-OBJ-000194,Andrew Rick,Philadelphia Union,2026,GK,20,225,0,0,0,0,36,1,0
+MLS-OBJ-0000M2,Andrew Thomas,Seattle Sounders FC,2026,GK,28,3060,0,0,0,1,634,4,11
+MLS-OBJ-000AX4,André Franco,Chicago Fire FC,2026,MF,28,30,0,0,3,0,16,0,0
+MLS-OBJ-000CX5,André Gomes,Columbus Crew,2026,MF,33,1557,1,0,13,11,1089,9,6
+MLS-OBJ-000FDL,André Luiz,Sporting Kansas City,2026,FW,24,954,8,3,49,9,198,2,0
+MLS-OBJ-0000P2,Andrés Cubas,Vancouver Whitecaps FC,2026,MF,30,2043,0,2,15,19,1130,4,4
+MLS-OBJ-0007SL,Andrés Herrera,Columbus Crew,2026,DF,28,1086,0,1,15,8,427,6,11
+MLS-OBJ-0000I0,Andrés Perea,New York City Football Club,2026,MF,25,1748,4,1,25,16,607,12,22
+MLS-OBJ-00006Q,Andy Nájar,Nashville SC,2026,DF,33,2144,3,7,18,36,1194,21,21
+MLS-OBJ-000EBN,Angus Gunn,San Jose Earthquakes,2026,GK,30,1440,0,0,0,0,348,2,2
+MLS-OBJ-0006LX,Anisse Saidi,San Diego FC,2026,FW,18,20,0,1,1,1,4,0,0
+MLS-OBJ-00004Z,Anthony Markanich,Minnesota United FC,2026,DF,26,2771,9,3,55,38,795,15,76
+MLS-OBJ-0005ID,Antino Lopez,Seattle Sounders FC,2026,DF,24,731,0,0,3,4,383,15,7
+MLS-OBJ-000AZL,Antoine Griezmann,Orlando City,2026,FW,35,1600,14,7,55,39,670,7,11
+MLS-OBJ-000CEG,Anton Salétros,Chicago Fire FC,2026,MF,30,2432,2,2,35,36,1346,11,14
+MLS-OBJ-00088F,Antone Bossenberry,Toronto FC,2026,MF,18,32,0,0,0,0,18,0,0
+MLS-OBJ-0003EI,Antony,Portland Timbers,2026,FW,25,1560,3,2,40,25,549,1,5
+MLS-OBJ-0000HP,Antônio Carlos,Houston Dynamo FC,2026,DF,33,1671,0,0,13,4,874,29,43
+MLS-OBJ-000FEA,Anzor Mekvabishvili,Chicago Fire FC,2026,MF,25,245,1,0,5,6,151,2,0
+MLS-OBJ-0000EI,Aníbal Godoy,San Diego FC,2026,MF,36,1807,1,1,5,9,1775,11,12
+MLS-OBJ-000C6E,Archie Goodwin,Charlotte FC,2026,FW,22,419,3,0,10,3,37,5,8
+MLS-OBJ-0007XF,Ariath Piol,Real Salt Lake,2026,FW,22,277,1,0,8,1,48,2,10
+MLS-OBJ-000FDD,Armindo Sieb,Los Angeles Football Club,2026,FW,23,648,1,0,28,10,177,0,5
+MLS-OBJ-00024N,Aron John,Charlotte FC,2026,MF,20,1,0,0,0,0,7,0,0
+MLS-OBJ-00081L,Artem Smoliakov,Los Angeles Football Club,2026,DF,23,176,0,0,2,1,78,1,1
+MLS-OBJ-00005Z,Artur,Houston Dynamo FC,2026,MF,30,2113,0,1,18,12,1490,15,12
+MLS-OBJ-0001K3,Ashley Westwood,Charlotte FC,2026,MF,36,2616,3,6,18,45,1543,14,4
+MLS-OBJ-000C5T,Ayoub Jabbari,FC Cincinnati,2026,FW,26,665,3,2,20,6,121,2,46
+MLS-OBJ-000D28,Ayoub Lajhar,FC Cincinnati,2026,DF,22,19,0,0,0,0,10,0,0
+MLS-OBJ-000841,Baye Coulibaly,Charlotte FC,2026,MF,20,5,0,0,0,0,0,0,0
+MLS-OBJ-0005M0,Beau Leroux,San Jose Earthquakes,2026,MF,23,2499,4,7,52,38,932,8,28
+MLS-OBJ-00003H,Ben Bender,Philadelphia Union,2026,MF,25,638,1,1,9,12,192,6,10
+MLS-OBJ-0001J9,Ben Lundt,St. Louis CITY SC,2026,GK,31,540,0,0,0,0,103,1,0
+MLS-OBJ-0007A7,Benjamín Kuscevic,Toronto FC,2026,DF,30,1579,0,0,12,3,697,25,24
+MLS-OBJ-0007WG,Besard Sabovic,Austin FC,2026,MF,28,1610,0,1,8,12,766,10,8
+MLS-OBJ-000825,Blake Gillingham,Houston Dynamo FC,2026,GK,24,105,0,0,0,0,35,0,0
+MLS-OBJ-0000KN,Bode Hidalgo,CF Montréal,2026,DF,24,254,0,0,1,1,116,3,2
+MLS-OBJ-0000DT,Bongokuhle Hlongwane,Minnesota United FC,2026,FW,26,1000,0,1,10,13,262,3,7
+MLS-OBJ-000015,Brad Stuver,Austin FC,2026,GK,35,2610,0,0,0,2,691,2,6
+MLS-OBJ-0000KR,Braian Ojeda,Orlando City,2026,MF,26,1929,2,2,19,17,876,8,9
+MLS-OBJ-000F39,Brais Méndez,Columbus Crew,2026,MF,29,1012,6,2,39,26,474,0,1
+MLS-OBJ-0000IZ,Brandan Craig,CF Montréal,2026,DF,22,1048,0,0,8,1,589,21,16
+MLS-OBJ-0000F2,Brandon Bye,Portland Timbers,2026,DF,30,1698,1,3,16,18,711,18,50
+MLS-OBJ-00008X,Brandon Servania,D.C. United,2026,MF,27,2291,0,0,33,17,546,13,8
+MLS-OBJ-00008C,Brandon Vázquez,Austin FC,2026,FW,28,1357,3,1,48,6,179,6,35
+MLS-OBJ-00003G,Brandt Bronico,Charlotte FC,2026,MF,31,1003,1,0,4,9,385,7,6
+MLS-OBJ-0007V9,Brayan Ceballos,New England Revolution,2026,DF,25,1025,2,0,4,4,489,14,23
+MLS-OBJ-0001KI,Brayan Vera,CF Montréal,2026,DF,27,2308,1,0,27,4,1137,57,35
+MLS-OBJ-000ELX,Breel Embolo,Atlanta United,2026,FW,29,1038,4,1,31,12,176,5,21
+MLS-OBJ-00006O,Brendan Hines-Ike,Austin FC,2026,DF,31,1750,2,0,8,3,991,41,25
+MLS-OBJ-0005M6,Brendan McSorley,St. Louis CITY SC,2026,FW,24,173,1,0,9,3,36,1,2
+MLS-OBJ-0000EK,Brian Anunga,FC Cincinnati,2026,MF,30,719,0,0,3,4,377,5,2
+MLS-OBJ-0007XT,Brian Schwake,Nashville SC,2026,GK,25,2970,0,0,0,1,797,6,10
+MLS-OBJ-0000PC,Brian White,Vancouver Whitecaps FC,2026,FW,30,2580,20,2,99,31,330,7,53
+MLS-OBJ-00009Y,Brooklyn Raines,New England Revolution,2026,MF,21,2620,1,0,11,21,1411,21,10
+MLS-OBJ-00000A,Brooks Lennon,Columbus Crew,2026,DF,29,662,1,1,5,10,214,6,6
+MLS-OBJ-000CQI,Bruno Caicedo,Vancouver Whitecaps FC,2026,FW,21,1050,6,6,44,18,227,0,5
+MLS-OBJ-000820,Bruno Damiani,Philadelphia Union,2026,FW,24,2595,13,3,75,35,482,15,106
+MLS-OBJ-000059,Bryan Acosta,Nashville SC,2026,MF,32,731,3,1,8,8,441,11,5
+MLS-OBJ-000CCM,Bryan Ramírez,FC Cincinnati,2026,FW,26,2064,2,3,31,38,876,9,11
+MLS-OBJ-000CX6,Bryan Zamblé,San Diego FC,2026,FW,18,283,2,0,10,3,60,0,0
+MLS-OBJ-000EJS,Bénie Traoré,New York City Football Club,2026,FW,23,877,2,1,14,14,162,2,3
+MLS-OBJ-0001FI,CJ Fodrey,Austin FC,2026,FW,22,297,0,0,6,1,49,3,11
+MLS-OBJ-0001IJ,CJ dos Santos,San Diego FC,2026,GK,26,1250,0,0,0,0,315,2,1
+MLS-OBJ-000861,Cabral Carter,Los Angeles Football Club,2026,GK,22,240,0,0,0,0,44,0,0
+MLS-OBJ-0000LX,Cade Cowell,Red Bull New York,2026,FW,23,2134,4,7,67,52,478,7,6
+MLS-OBJ-0000H3,Caden Clark,Seattle Sounders FC,2026,MF,23,240,1,0,5,3,91,0,3
+MLS-OBJ-00085D,Caleb Swann,FC Dallas,2026,MF,19,7,0,0,0,0,4,1,0
+MLS-OBJ-00008A,Calvin Harris,Sporting Kansas City,2026,FW,26,2360,4,4,58,24,408,9,16
+MLS-OBJ-0000HA,Cameron Harper,Red Bull New York,2026,FW,24,429,1,2,8,12,97,1,1
+MLS-OBJ-000DAY,Capita Capemba,Sporting Kansas City,2026,FW,24,1424,2,1,29,12,209,9,6
+MLS-OBJ-0000FA,Carles Gil,New England Revolution,2026,MF,33,3009,13,7,63,97,1956,3,0
+MLS-OBJ-000F5N,Carlo Holse,St. Louis CITY SC,2026,MF,27,747,6,2,27,21,299,1,4
+MLS-OBJ-000EYO,Casemiro,Inter Miami CF,2026,MF,34,1588,3,1,13,11,1273,27,32
+MLS-OBJ-0006LY,Cavan Sullivan,Philadelphia Union,2026,MF,17,1828,9,6,66,42,494,4,15
+MLS-OBJ-0007WA,Cayman Togashi,Atlanta United,2026,FW,33,101,0,0,2,2,28,0,0
+MLS-OBJ-0007I9,Cedric Teuchert,St. Louis CITY SC,2026,FW,29,299,0,1,12,12,78,0,1
+MLS-OBJ-00024D,Cesar Abadia-Reda,Inter Miami CF,2026,DF,20,45,0,0,0,1,28,0,1
+MLS-OBJ-00084X,Cesar Ruvalcaba,Columbus Crew,2026,DF,25,333,0,0,2,0,242,7,7
+MLS-OBJ-000CUR,Charles-Emile Brunet,St. Louis CITY SC,2026,MF,22,125,0,0,0,0,90,1,0
+MLS-OBJ-0005LK,Chase Adams,Columbus Crew,2026,FW,18,173,1,0,5,0,24,0,2
+MLS-OBJ-000CS0,Cheikh Sabaly,Vancouver Whitecaps FC,2026,FW,27,1063,3,2,24,20,277,2,3
+MLS-OBJ-000FEP,Cherrion Valerius,Minnesota United FC,2026,DF,21,627,1,1,6,3,231,3,4
+MLS-OBJ-00003W,Chris Brady,Chicago Fire FC,2026,GK,22,2880,0,0,0,0,767,4,5
+MLS-OBJ-000071,Chris Durkin,St. Louis CITY SC,2026,MF,26,2499,2,3,17,23,1255,16,41
+MLS-OBJ-00004G,Chris Mueller,Chicago Fire FC,2026,FW,30,93,0,0,1,2,17,2,3
+MLS-OBJ-000BXI,Christian Cappis,FC Dallas,2026,MF,27,1933,1,1,14,21,777,10,19
+MLS-OBJ-0000UJ,Christian Ramírez,Austin FC,2026,FW,35,1525,9,2,34,13,205,3,17
+MLS-OBJ-0005HI,Christopher Cupps,Chicago Fire FC,2026,DF,18,42,0,0,0,0,29,0,1
+MLS-OBJ-0000AB,Christopher McVey,San Diego FC,2026,DF,29,2057,1,0,11,5,2162,16,30
+MLS-OBJ-0001JR,Christopher Rindov,LA Galaxy,2026,MF,25,1,0,0,0,0,1,0,0
+MLS-OBJ-0002IE,Cielo Tschantret,Sporting Kansas City,2026,MF,20,51,0,0,0,0,19,0,0
+MLS-OBJ-000272,Clay Holstad,FC Dallas,2026,MF,26,16,0,0,0,1,3,0,2
+MLS-OBJ-00014V,Cody Baker,New England Revolution,2026,DF,22,224,0,0,4,0,114,4,1
+MLS-OBJ-0000WY,Cole Bassett,Portland Timbers,2026,MF,25,2015,3,6,48,36,1139,7,14
+MLS-OBJ-0005LF,Colin Guske,Orlando City,2026,MF,19,558,0,0,5,3,281,3,1
+MLS-OBJ-0005B1,Conner Antley,D.C. United,2026,DF,31,31,0,0,1,1,9,2,3
+MLS-OBJ-0001F0,Connor Ronan,Colorado Rapids,2026,MF,28,198,0,0,2,5,146,1,1
+MLS-OBJ-0007WF,Conrad Wallem,St. Louis CITY SC,2026,MF,26,2402,1,5,29,43,912,14,33
+MLS-OBJ-00023H,Cooper Sanchez,Atlanta United,2026,MF,18,1886,1,1,20,17,768,3,16
+MLS-OBJ-0000LJ,Cristian Espinoza,Nashville SC,2026,FW,31,2252,4,13,39,80,654,4,3
+MLS-OBJ-0000MD,Cristian Roldan,Seattle Sounders FC,2026,MF,31,2130,5,2,39,15,1473,14,35
+MLS-OBJ-0002N4,Cristiano Oliveira,New England Revolution,2026,MF,18,5,0,0,0,0,2,0,0
+MLS-OBJ-0001I2,Célio Pompeu,St. Louis CITY SC,2026,MF,26,113,0,0,4,1,32,0,1
+MLS-OBJ-0001ET,Dagur Thórhallsson,San Diego FC,2026,DF,26,1221,1,0,12,18,524,12,16
+MLS-OBJ-000016,Damian Las,Austin FC,2026,GK,24,450,0,0,0,0,106,1,0
+MLS-OBJ-000BIS,Damion Downs,St. Louis CITY SC,2026,FW,22,127,0,0,9,1,30,2,6
+MLS-OBJ-00001I,Dani Pereira,CF Montréal,2026,MF,26,1049,0,1,11,12,621,5,3
+MLS-OBJ-0001IF,Daniel,San Jose Earthquakes,2026,GK,32,2155,0,0,0,0,510,2,5
+MLS-OBJ-0000H5,Daniel Edelman,St. Louis CITY SC,2026,MF,23,2520,5,3,20,27,1168,19,27
+MLS-OBJ-000FEJ,Daniel Job,FC Dallas,2026,MF,21,345,0,1,8,9,104,0,1
+MLS-OBJ-0000E4,Daniel Lovitz,Nashville SC,2026,DF,35,1786,0,1,7,13,779,16,20
+MLS-OBJ-0001KJ,Daniel Munie,San Jose Earthquakes,2026,DF,26,2745,5,2,16,9,1488,34,45
+MLS-OBJ-0006M2,Daniel Pinter,Inter Miami CF,2026,FW,19,476,1,0,7,3,126,2,6
+MLS-OBJ-00003N,Daniel Ríos,CF Montréal,2026,FW,31,1173,7,1,29,11,258,6,8
+MLS-OBJ-0007SX,Danley Jean Jacques,Philadelphia Union,2026,MF,26,2574,4,3,33,25,937,8,17
+MLS-OBJ-0000L1,Danny Musovski,Seattle Sounders FC,2026,FW,30,1049,2,0,27,8,123,4,22
+MLS-OBJ-000CQJ,Dante Polvara,St. Louis CITY SC,2026,MF,26,2787,1,0,19,9,1594,31,51
+MLS-OBJ-0000XG,Dante Sealy,Colorado Rapids,2026,FW,23,1414,0,3,39,20,359,4,8
+MLS-OBJ-000ADA,Darius Johnson,San Jose Earthquakes,2026,FW,26,93,0,0,2,1,18,0,0
+MLS-OBJ-00005H,Darren Yapi,Colorado Rapids,2026,FW,21,1587,5,2,38,19,264,6,21
+MLS-OBJ-0000Y9,Daryl Dike,Orlando City,2026,FW,26,520,2,1,12,5,71,4,24
+MLS-OBJ-0000E5,Dave Romney,San Jose Earthquakes,2026,DF,33,1396,2,0,7,4,678,26,33
+MLS-OBJ-0000JP,David Ayala,Inter Miami CF,2026,MF,24,827,0,0,3,3,619,0,6
+MLS-OBJ-00057W,David Brekalo,Orlando City,2026,DF,27,2288,2,0,15,4,1226,55,43
+MLS-OBJ-00082E,David Da Costa,Portland Timbers,2026,MF,25,2494,7,9,33,59,1200,4,2
+MLS-OBJ-000E43,David Douděra,FC Cincinnati,2026,MF,28,406,1,0,3,5,124,1,2
+MLS-OBJ-00057Z,David Martínez (MLS-OBJ-00057Z),Los Angeles Football Club,2026,FW,20,956,6,0,27,16,277,0,3
+MLS-OBJ-000FEG,David Mimbang,San Diego FC,2026,MF,18,90,0,0,2,0,82,0,0
+MLS-OBJ-00024K,David Poreba,Chicago Fire FC,2026,MF,23,72,0,1,0,3,26,0,1
+MLS-OBJ-0001AS,David Ruíz,Inter Miami CF,2026,MF,22,286,0,0,2,4,136,2,4
+MLS-OBJ-0007KI,David Schnegg,Charlotte FC,2026,DF,28,1398,2,4,10,16,567,19,26
+MLS-OBJ-0001AD,David Vazquez,San Diego FC,2026,MF,20,987,3,1,22,10,351,0,9
+MLS-OBJ-0007KS,Dawid Bugaj,CF Montréal,2026,DF,22,2009,0,0,16,9,593,22,19
+MLS-OBJ-0000D2,Dayne St. Clair,Inter Miami CF,2026,GK,29,2520,0,0,0,1,748,2,5
+MLS-OBJ-0000A9,DeAndre Yedlin,Real Salt Lake,2026,DF,33,1609,0,1,7,12,679,20,11
+MLS-OBJ-0000F4,DeJuan Jones,San Jose Earthquakes,2026,DF,29,362,0,0,1,3,145,2,6
+MLS-OBJ-0000OD,Deandre Kerr,Toronto FC,2026,FW,23,449,0,0,9,3,47,2,19
+MLS-OBJ-0000C1,Dejan Joveljić,Sporting Kansas City,2026,FW,27,2713,13,1,69,22,478,7,25
+MLS-OBJ-0000CX,Denis Bouanga,Los Angeles Football Club,2026,FW,31,2740,18,5,102,56,684,7,17
+MLS-OBJ-000871,Dennis Nelich,Red Bull New York,2026,FW,18,91,0,0,1,1,24,0,0
+MLS-OBJ-000065,Derrick Etienne Jr.,Toronto FC,2026,MF,29,1228,4,1,20,17,227,3,9
+MLS-OBJ-000C77,Diadié Samassékou,Houston Dynamo FC,2026,DF,30,1224,0,0,3,5,471,5,7
+MLS-OBJ-000DBS,Diego Borges,Sporting Kansas City,2026,DF,21,205,0,0,1,0,93,2,7
+MLS-OBJ-0000JM,Diego Chará,Portland Timbers,2026,MF,40,1474,0,0,2,12,839,6,5
+MLS-OBJ-00001L,Diego Fagúndez,New England Revolution,2026,MF,31,239,0,1,2,7,135,2,1
+MLS-OBJ-0000KO,Diego Luna,Real Salt Lake,2026,MF,23,1232,5,3,35,44,637,2,0
+MLS-OBJ-00016B,Diego Rossi,Columbus Crew,2026,FW,28,1263,6,1,39,16,463,0,2
+MLS-OBJ-000901,Dje D’Avilla,Chicago Fire FC,2026,MF,23,2168,1,0,16,11,1299,8,12
+MLS-OBJ-0005D2,Djibril Diani,Charlotte FC,2026,MF,28,1650,0,2,9,11,715,10,23
+MLS-OBJ-00002F,Djordje Mihailovic,Toronto FC,2026,MF,27,1344,3,6,26,35,377,3,4
+MLS-OBJ-000C6W,Dominik Fitz,Minnesota United FC,2026,MF,27,7,0,0,0,0,3,0,0
+MLS-OBJ-0007T5,Dominik Marczuk,Real Salt Lake,2026,MF,23,924,2,0,25,3,257,1,6
+MLS-OBJ-000CL4,Donavan Phillip,Colorado Rapids,2026,FW,21,663,3,0,17,8,145,4,17
+MLS-OBJ-000C6T,Dor Turgeman,New England Revolution,2026,FW,23,2711,12,6,76,24,357,13,31
+MLS-OBJ-0000A7,Drake Callender,Minnesota United FC,2026,GK,29,3015,0,0,0,1,478,3,4
+MLS-OBJ-0001AY,Drew Baiera,New York City Football Club,2026,DF,19,21,0,0,0,0,10,0,0
+MLS-OBJ-00089F,Duane Holmes,Houston Dynamo FC,2026,MF,32,664,0,0,6,8,203,11,7
+MLS-OBJ-0001EV,Duncan McGuire,Houston Dynamo FC,2026,FW,25,1074,3,1,16,14,184,6,21
+MLS-OBJ-0006MG,Duran Ferree,San Diego FC,2026,GK,20,1269,0,0,1,0,510,1,4
+MLS-OBJ-0007I6,Dylan Chambost,Columbus Crew,2026,MF,29,1785,0,7,22,35,1435,11,15
+MLS-OBJ-0000GR,Dylan Nealis,Red Bull New York,2026,DF,28,2476,0,0,10,14,1401,20,73
+MLS-OBJ-0000IP,Dániel Gazdag,Columbus Crew,2026,MF,30,1539,6,0,26,12,619,2,2
+MLS-OBJ-0000NK,Dániel Sallói,Toronto FC,2026,FW,30,2655,9,7,56,33,513,8,9
+MLS-OBJ-0000EU,Earl Edwards Jr.,San Jose Earthquakes,2026,GK,34,294,0,0,0,0,47,0,0
+MLS-OBJ-0000CA,Eddie Segura,Los Angeles Football Club,2026,DF,29,2319,1,0,15,15,1360,26,32
+MLS-OBJ-0000W7,Eduard Atuesta,Orlando City,2026,MF,29,1715,0,3,11,18,963,8,7
+MLS-OBJ-0001J7,Eduard Löwen,San Jose Earthquakes,2026,MF,29,1616,4,4,43,24,863,4,11
+MLS-OBJ-0007XU,Edvard Tagseth,Nashville SC,2026,MF,25,1712,1,0,4,22,1008,4,10
+MLS-OBJ-00008U,Edwin Cerrillo,LA Galaxy,2026,MF,26,1275,0,0,8,9,823,14,10
+MLS-OBJ-0000YA,Efraín Morales,CF Montréal,2026,DF,22,1574,0,2,11,7,881,30,43
+MLS-OBJ-000EGF,Elias Achouri,San Diego FC,2026,MF,27,784,2,0,20,8,258,0,3
+MLS-OBJ-000DSS,Elias Saad,Nashville SC,2026,FW,26,1054,1,3,29,20,321,1,5
+MLS-OBJ-0006R6,Elijah Wynder,LA Galaxy,2026,MF,23,1067,0,0,10,9,472,5,17
+MLS-OBJ-000CRG,Elías Báez,Atlanta United,2026,DF,22,2638,1,5,27,33,1099,27,47
+MLS-OBJ-0002AK,Emeka Eneli,Real Salt Lake,2026,MF,27,26,0,0,0,0,15,0,0
+MLS-OBJ-000CM1,Emilio,Toronto FC,2026,FW,21,640,4,1,24,9,131,5,14
+MLS-OBJ-000EIE,Emir Karić,Sporting Kansas City,2026,DF,29,1621,0,2,4,24,899,15,15
+MLS-OBJ-00077Y,Emiro Garces,LA Galaxy,2026,DF,25,1227,0,1,2,4,803,21,14
+MLS-OBJ-00081B,Emmanuel Latte Lath,Atlanta United,2026,FW,27,907,2,1,24,5,130,5,20
+MLS-OBJ-00082C,Emmanuel Sabbi,Vancouver Whitecaps FC,2026,FW,28,1404,4,4,46,24,284,1,7
+MLS-OBJ-000BVX,Ender Echenique,FC Cincinnati,2026,FW,22,1706,1,5,28,36,527,7,4
+MLS-OBJ-000BVP,Enea Mihaj,Atlanta United,2026,DF,28,1574,0,0,9,2,1091,29,29
+MLS-OBJ-000F53,Eric Bailly,Columbus Crew,2026,DF,32,214,0,0,0,0,103,5,3
+MLS-OBJ-0007K0,Eric Izoita,Portland Timbers,2026,MF,19,416,1,3,11,6,139,1,3
+MLS-OBJ-0002N5,Eric Klein,New England Revolution,2026,MF,19,20,0,0,0,0,13,1,1
+MLS-OBJ-00080N,Eric Maxim Choupo-Moting,Red Bull New York,2026,FW,37,552,5,1,23,10,128,2,10
+MLS-OBJ-0000E7,Eric Miller,Portland Timbers,2026,DF,33,435,0,0,1,0,176,8,4
+MLS-OBJ-0002EH,Erik Sviatchenko,Houston Dynamo FC,2026,DF,35,620,1,0,4,2,223,7,14
+MLS-OBJ-0000ND,Erik Thommy,LA Galaxy,2026,FW,32,1123,2,1,30,21,507,2,1
+MLS-OBJ-000784,Ethan Horvath,Red Bull New York,2026,GK,31,3060,0,0,0,0,660,3,7
+MLS-OBJ-00007P,Evan Louro,FC Cincinnati,2026,GK,30,360,0,0,0,0,87,0,0
+MLS-OBJ-0001IC,Evander,FC Cincinnati,2026,MF,28,2479,14,13,109,90,1035,4,5
+MLS-OBJ-000CGK,Ezekiel Alladoh,Philadelphia Union,2026,FW,21,884,1,1,20,16,175,3,37
+MLS-OBJ-0007KJ,Ezequiel Ponce,Houston Dynamo FC,2026,FW,29,1116,0,1,25,8,207,3,11
+MLS-OBJ-00004I,Fabian Herbers,CF Montréal,2026,MF,33,906,1,0,8,19,362,3,7
+MLS-OBJ-000CH7,Facundo Mura,Inter Miami CF,2026,DF,27,1354,0,0,5,8,626,9,3
+MLS-OBJ-0000HZ,Facundo Torres,Austin FC,2026,FW,26,2545,4,7,40,74,989,4,19
+MLS-OBJ-00009O,Fafà Picault,Atlanta United,2026,FW,35,805,4,1,13,8,222,6,30
+MLS-OBJ-000BW5,Fallou Fall,St. Louis CITY SC,2026,DF,22,920,1,0,6,2,574,17,32
+MLS-OBJ-00085P,Felipe Andrade,Houston Dynamo FC,2026,DF,24,1916,1,0,17,3,669,23,35
+MLS-OBJ-0000JU,Felipe Mora,Portland Timbers,2026,FW,33,443,4,0,12,4,95,3,2
+MLS-OBJ-000ACW,Finn Sundstrom,Philadelphia Union,2026,DF,19,52,0,0,0,0,9,0,2
+MLS-OBJ-0007S4,Finn Surman,Portland Timbers,2026,DF,23,2482,1,1,9,4,1506,70,43
+MLS-OBJ-0001FB,Franco Negri,Houston Dynamo FC,2026,DF,31,1261,1,0,10,7,472,20,13
+MLS-OBJ-0000GW,Frankie Amaya,CF Montréal,2026,MF,26,8,0,0,0,0,13,1,0
+MLS-OBJ-000F26,Fricio Caicedo,Inter Miami CF,2026,DF,18,431,0,0,1,1,235,2,0
+MLS-OBJ-00056P,Gabriel Pec,LA Galaxy,2026,FW,25,1215,5,4,58,22,419,1,2
+MLS-OBJ-0003ED,Gabriel Pirani,San Diego FC,2026,MF,24,1341,4,0,26,14,494,1,0
+MLS-OBJ-00082Z,Gage Guerra,Portland Timbers,2026,FW,23,383,1,2,8,3,34,2,7
+MLS-OBJ-00072R,Gavin Turner,D.C. United,2026,FW,19,43,0,0,1,1,9,0,0
+MLS-OBJ-000CRF,Geiner Martínez,Philadelphia Union,2026,DF,23,458,0,0,2,1,129,7,3
+MLS-OBJ-0001DU,Georgi Minoungou,Colorado Rapids,2026,FW,24,1825,1,6,37,34,346,6,13
+MLS-OBJ-0002TA,Germán Berterame,Inter Miami CF,2026,FW,27,2391,10,8,62,40,490,12,42
+MLS-OBJ-00081V,Gilberto Flores,FC Cincinnati,2026,DF,23,302,0,0,1,0,140,10,18
+MLS-OBJ-000B6B,Giuliano Galoppo,Atlanta United,2026,MF,27,736,2,0,23,3,231,2,6
+MLS-OBJ-0007XQ,Gonzalo Luján,Inter Miami CF,2026,DF,25,1690,1,0,4,6,962,12,21
+MLS-OBJ-000B7U,Gonzalo Tapia,Columbus Crew,2026,FW,24,581,6,2,24,6,83,1,9
+MLS-OBJ-000284,Griffin Dillon,Real Salt Lake,2026,MF,23,375,0,0,5,7,143,2,1
+MLS-OBJ-00009U,Griffin Dorsey,Orlando City,2026,DF,27,1700,3,1,20,16,466,15,13
+MLS-OBJ-0000Q7,Griffin Yow,New England Revolution,2026,FW,24,882,1,0,20,13,231,4,5
+MLS-OBJ-000CI0,Guilherme,Houston Dynamo FC,2026,MF,31,2649,16,8,94,73,1113,8,22
+MLS-OBJ-000534,Guilherme Biro,Austin FC,2026,DF,26,2250,3,2,19,15,1215,35,57
+MLS-OBJ-000BXH,Gustav Berggren,Red Bull New York,2026,MF,29,413,0,2,12,5,148,0,10
+MLS-OBJ-000CHL,Hamzat Ojediran,Colorado Rapids,2026,MF,22,2045,1,0,23,9,1289,6,14
+MLS-OBJ-0003CP,Harbor Miller,LA Galaxy,2026,DF,19,1977,0,3,24,23,614,20,17
+MLS-OBJ-000C5W,Harry Toffolo,Charlotte FC,2026,DF,31,1517,1,3,10,10,639,10,21
+MLS-OBJ-000CPU,Harvey Sarajian,Orlando City,2026,FW,21,255,2,1,6,4,75,0,6
+MLS-OBJ-0007ZM,Hennadii Synchuk,CF Montréal,2026,MF,20,1488,2,1,58,22,364,1,11
+MLS-OBJ-0000F0,Henry Kessler,Charlotte FC,2026,DF,28,1620,2,0,11,0,958,45,31
+MLS-OBJ-000540,Hosei Kijima,D.C. United,2026,MF,24,305,0,1,7,7,50,1,4
+MLS-OBJ-00057Y,Hugo Cuypers,Chicago Fire FC,2026,FW,29,989,13,0,47,10,163,11,27
+MLS-OBJ-000581,Hugo Lloris,Los Angeles Football Club,2026,GK,39,2610,0,0,0,4,423,2,4
+MLS-OBJ-000BW4,Hugo Picard,Columbus Crew,2026,MF,23,861,2,2,21,11,329,3,4
+MLS-OBJ-00009Q,Héctor Herrera,Houston Dynamo FC,2026,MF,36,1769,3,0,21,24,1354,6,11
+MLS-OBJ-000BFS,Iago Teodoro da Silva Nogueira,Orlando City,2026,DF,21,1649,0,1,17,3,995,38,54
+MLS-OBJ-0000AF,Ian Fray,Inter Miami CF,2026,DF,24,1644,2,3,12,10,678,9,14
+MLS-OBJ-0002ON,Ian Harkes,San Jose Earthquakes,2026,MF,31,1176,0,0,16,8,568,12,9
+MLS-OBJ-0005M9,Ian James,Sporting Kansas City,2026,DF,18,1015,0,0,5,4,397,10,10
+MLS-OBJ-00007Z,Ian Murphy,San Diego FC,2026,DF,26,796,0,0,0,0,525,13,10
+MLS-OBJ-00081P,Ian Pilcher,San Diego FC,2026,DF,23,347,0,0,0,0,259,8,1
+MLS-OBJ-0007ZO,Ian Smith,Portland Timbers,2026,DF,24,749,0,1,8,10,400,10,25
+MLS-OBJ-0002IW,Ibrahim Aliyu,Houston Dynamo FC,2026,FW,24,831,2,0,13,10,177,3,3
+MLS-OBJ-000FEN,Ibrahim Sadiq,Colorado Rapids,2026,MF,26,34,0,0,1,2,15,0,0
+MLS-OBJ-0007TI,Idan Toklomati,Charlotte FC,2026,FW,22,2509,15,5,56,28,322,8,59
+MLS-OBJ-00058A,Igor Jesus,Los Angeles Football Club,2026,DF,23,363,0,0,4,3,225,2,1
+MLS-OBJ-000816,Ilay Feingold,New England Revolution,2026,DF,22,1222,1,2,13,19,615,17,11
+MLS-OBJ-0000CI,Ilie Sánchez,Austin FC,2026,MF,35,1600,1,0,10,2,897,18,24
+MLS-OBJ-0000AP,Indiana Vassilev,Philadelphia Union,2026,MF,25,2173,4,6,30,25,578,2,9
+MLS-OBJ-0000OL,Isaac Boehmer,Vancouver Whitecaps FC,2026,GK,24,113,0,0,0,0,37,0,1
+MLS-OBJ-000062,Isaiah Parente,LA Galaxy,2026,MF,26,286,0,0,1,2,176,1,2
+MLS-OBJ-000C70,Iván Jaime,CF Montréal,2026,MF,26,831,1,1,29,16,181,0,5
+MLS-OBJ-0001JG,J.C. Ngando,Vancouver Whitecaps FC,2026,MF,26,112,0,0,3,0,63,0,0
+MLS-OBJ-0000II,Jack Elliott,Chicago Fire FC,2026,DF,31,2447,0,2,21,10,1592,57,73
+MLS-OBJ-00041R,Jack Harrison,New England Revolution,2026,MF,29,549,0,3,13,18,216,2,1
+MLS-OBJ-000143,Jack Jasinski,San Jose Earthquakes,2026,DF,22,1124,3,0,15,7,363,17,17
+MLS-OBJ-0000E6,Jack Maher,Nashville SC,2026,DF,27,812,0,0,4,0,588,22,20
+MLS-OBJ-0000IT,Jack McGlynn,Houston Dynamo FC,2026,MF,23,1373,2,5,19,49,904,8,2
+MLS-OBJ-0000LL,Jack Skahan,San Jose Earthquakes,2026,MF,28,704,2,2,12,9,147,3,3
+MLS-OBJ-000158,Jackson Gilman,Toronto FC,2026,DF,22,1056,0,0,8,1,424,9,17
+MLS-OBJ-000075,Jackson Hopkins,D.C. United,2026,MF,22,1978,2,1,37,22,382,7,19
+MLS-OBJ-0000M7,Jackson Ragen,Seattle Sounders FC,2026,DF,28,2236,0,0,16,6,1885,48,53
+MLS-OBJ-00018P,Jackson Travis,Colorado Rapids,2026,DF,22,894,0,1,2,3,394,3,8
+MLS-OBJ-0000LK,Jackson Yueill,New England Revolution,2026,MF,29,873,0,2,6,10,365,8,2
+MLS-OBJ-0002H2,Jacob Bartlett,Sporting Kansas City,2026,MF,21,1421,2,0,4,5,614,15,7
+MLS-OBJ-00053K,Jacob Murrell,D.C. United,2026,FW,22,67,0,1,0,2,8,2,1
+MLS-OBJ-0000EM,Jacob Shaffelburg,Los Angeles Football Club,2026,FW,26,955,0,4,11,21,168,1,7
+MLS-OBJ-0000O8,Jahkeele Marshall-Rutty,Red Bull New York,2026,DF,22,1757,1,0,14,14,985,13,14
+MLS-OBJ-0000NB,Jake Davis,Sporting Kansas City,2026,MF,24,1927,0,2,13,19,801,22,9
+MLS-OBJ-0000IJ,Jakob Glesnes,LA Galaxy,2026,DF,32,1994,0,0,10,4,1234,50,32
+MLS-OBJ-0000BI,Jalen Neal,CF Montréal,2026,DF,23,1452,0,0,1,1,808,35,20
+MLS-OBJ-0003E9,Jamal Thiaré,Columbus Crew,2026,FW,33,442,2,0,14,6,52,2,13
+MLS-OBJ-0000L5,James Marcinkowski,LA Galaxy,2026,GK,29,2498,0,0,0,0,589,5,4
+MLS-OBJ-000021,James Pantemis,Portland Timbers,2026,GK,29,3060,0,0,0,1,746,8,12
+MLS-OBJ-00081Y,Jansen Miller,Sporting Kansas City,2026,DF,24,1400,1,0,10,1,618,36,30
+MLS-OBJ-000CI1,Japhet Sery Larsen,Philadelphia Union,2026,DF,26,952,1,0,2,1,290,11,9
+MLS-OBJ-00001N,Jared Stroud,D.C. United,2026,MF,30,757,1,0,12,9,150,5,1
+MLS-OBJ-0005HQ,Jason Shokalook,Real Salt Lake,2026,FW,24,131,0,0,3,1,23,2,2
+MLS-OBJ-0000HG,Javier Otero,Orlando City,2026,GK,23,161,0,0,0,0,24,0,0
+MLS-OBJ-00000M,Jay Fortune,Atlanta United,2026,MF,23,806,3,0,17,14,308,3,4
+MLS-OBJ-0005GF,Jayden Hibbert,Atlanta United,2026,GK,22,90,0,0,0,0,10,0,0
+MLS-OBJ-0000OB,Jayden Nelson,Austin FC,2026,FW,24,550,2,0,9,6,148,1,4
+MLS-OBJ-0001JP,Jayden Reid,Sporting Kansas City,2026,DF,25,1125,0,0,8,4,401,8,12
+MLS-OBJ-0000KH,Jaziel Orozco,St. Louis CITY SC,2026,DF,22,1430,0,0,3,5,942,13,20
+MLS-OBJ-0007RO,Jefferson Diaz,Minnesota United FC,2026,DF,25,2451,0,1,23,18,1322,24,58
+MLS-OBJ-0007XS,Jeisson Palacios,Nashville SC,2026,DF,32,2328,1,1,17,7,1764,31,63
+MLS-OBJ-0002FO,Jeong Sang-bin,St. Louis CITY SC,2026,FW,24,1238,3,2,22,25,373,2,7
+MLS-OBJ-0007HS,Jeppe Tverskov,San Diego FC,2026,MF,33,2017,0,3,9,28,2148,14,23
+MLS-OBJ-0000LT,Jeremy Ebobisse,Los Angeles Football Club,2026,FW,29,473,0,0,6,0,77,1,2
+MLS-OBJ-0000IO,Jeremy Rafanello,Philadelphia Union,2026,MF,26,208,0,0,3,7,93,1,3
+MLS-OBJ-0000IU,Jesús Bueno,Philadelphia Union,2026,MF,27,952,1,1,13,8,427,5,8
+MLS-OBJ-000093,Jesús Ferreira,Seattle Sounders FC,2026,FW,25,1452,2,5,29,44,599,5,1
+MLS-OBJ-000814,Jimer Fory,Portland Timbers,2026,DF,24,2450,0,4,7,20,1274,21,45
+MLS-OBJ-00008G,Jimmy Maurer,Houston Dynamo FC,2026,GK,38,45,0,0,0,0,6,0,0
+MLS-OBJ-0007FH,Joao Ortiz,Portland Timbers,2026,MF,30,979,0,1,9,6,521,5,3
+MLS-OBJ-0007T7,Joaquín Pereyra,Minnesota United FC,2026,MF,27,2513,5,12,54,76,1137,2,16
+MLS-OBJ-000CUX,Joaquín Valiente,FC Dallas,2026,MF,25,2157,3,9,28,49,678,3,1
+MLS-OBJ-0000DZ,Joe Willis,Nashville SC,2026,GK,38,90,0,0,0,0,25,0,0
+MLS-OBJ-000026,Joel Waterman,Chicago Fire FC,2026,DF,30,1913,1,0,3,9,1475,24,18
+MLS-OBJ-000FED,Johan Gómez,Chicago Fire FC,2026,MF,25,446,1,0,6,4,105,3,5
+MLS-OBJ-00007S,John Nelson,LA Galaxy,2026,DF,28,1897,0,0,4,6,735,24,16
+MLS-OBJ-0000MW,John Pulskamp,Sporting Kansas City,2026,GK,25,810,0,0,0,0,192,2,2
+MLS-OBJ-0006W5,Johnny Selemani,Vancouver Whitecaps FC,2026,FW,18,5,0,0,0,0,4,0,0
+MLS-OBJ-0000F3,Jon Bell,Austin FC,2026,DF,29,1302,2,1,8,5,624,24,19
+MLS-OBJ-00001B,Jon Gallagher,Austin FC,2026,DF,30,2641,0,2,21,25,749,21,10
+MLS-OBJ-0000B6,Jonathan Bond,Houston Dynamo FC,2026,GK,33,2910,0,0,0,1,775,4,8
+MLS-OBJ-0000DG,Jonathan González,San Jose Earthquakes,2026,MF,27,237,0,0,1,0,93,1,1
+MLS-OBJ-0000O3,Jonathan Osorio,Toronto FC,2026,MF,34,2141,1,4,16,20,1028,10,9
+MLS-OBJ-0001B2,Jonathan Shore,New York City Football Club,2026,MF,19,796,1,0,12,6,368,3,9
+MLS-OBJ-0000PP,Jonathan Sirois,FC Dallas,2026,GK,25,1061,0,0,0,0,198,3,5
+MLS-OBJ-0007XC,Joran Gerbet,Orlando City,2026,MF,25,595,0,1,1,4,451,5,7
+MLS-OBJ-00073D,Jordan Farr,D.C. United,2026,GK,32,90,0,0,0,0,20,0,0
+MLS-OBJ-0000MQ,Jordan Morris,Seattle Sounders FC,2026,FW,32,1421,3,4,38,27,241,3,34
+MLS-OBJ-00083M,Jorge Alastuey,Austin FC,2026,MF,23,1025,1,0,18,15,425,3,5
+MLS-OBJ-0002V2,Jorge Ruvalcaba,Red Bull New York,2026,FW,25,2242,8,1,74,30,563,7,3
+MLS-OBJ-00000X,Josef Martínez,Columbus Crew,2026,FW,33,619,1,1,16,8,72,1,3
+MLS-OBJ-0005D9,Joseph Paintsil,LA Galaxy,2026,FW,28,1908,7,3,46,25,448,0,2
+MLS-OBJ-0000DH,Joseph Rosales,Austin FC,2026,MF,26,2315,1,4,35,23,849,3,18
+MLS-OBJ-0000MN,Josh Atencio,Colorado Rapids,2026,MF,24,1822,1,1,9,15,1003,7,12
+MLS-OBJ-0000E9,Josh Bauer,Nashville SC,2026,DF,28,522,0,0,4,3,261,5,14
+MLS-OBJ-00054F,Josh Cohen,Chicago Fire FC,2026,GK,34,180,0,0,0,0,53,0,1
+MLS-OBJ-00078F,Josh Sargent,Toronto FC,2026,FW,26,2140,10,4,67,24,311,16,66
+MLS-OBJ-0007S1,Josh Torquato,FC Dallas,2026,DF,19,90,0,0,1,0,22,0,0
+MLS-OBJ-000BQI,Joshua Wynder,New England Revolution,2026,DF,21,675,1,0,6,2,429,20,18
+MLS-OBJ-0002UR,José Caicedo,Portland Timbers,2026,MF,24,1325,0,0,14,13,865,16,16
+MLS-OBJ-0000CK,José Cifuentes,Toronto FC,2026,MF,27,796,1,1,12,6,266,2,6
+MLS-OBJ-0000IQ,José Martínez (MLS-OBJ-0000IQ),FC Cincinnati,2026,MF,32,4,0,0,0,1,17,0,0
+MLS-OBJ-000818,Jovan Lukic,Philadelphia Union,2026,MF,24,2459,0,2,12,31,989,11,18
+MLS-OBJ-0001J2,João Klauss,LA Galaxy,2026,FW,29,1217,10,0,45,14,196,8,27
+MLS-OBJ-0007VO,João Peglow,D.C. United,2026,FW,24,2581,1,5,52,53,818,2,21
+MLS-OBJ-000BY5,Juan Berrocal,Atlanta United,2026,DF,27,732,0,0,7,3,475,10,22
+MLS-OBJ-000CLO,Juan José Arias,Real Salt Lake,2026,DF,22,544,0,0,1,0,342,6,5
+MLS-OBJ-00035G,Juan Manuel Sanabria,Real Salt Lake,2026,DF,26,2332,2,6,32,56,971,20,26
+MLS-OBJ-0003EK,Juan Mina,Red Bull New York,2026,DF,22,182,0,0,4,1,121,2,1
+MLS-OBJ-0000JG,Juan Mosquera,Portland Timbers,2026,DF,24,69,1,1,2,1,31,1,1
+MLS-OBJ-00089N,Judah Siqueira,New England Revolution,2026,FW,17,45,0,0,1,1,38,0,1
+MLS-OBJ-0005KT,Jude Terry,Los Angeles Football Club,2026,MF,18,338,2,1,6,5,189,5,1
+MLS-OBJ-0001K6,Jules-Anthony Vilsaint,Toronto FC,2026,FW,23,116,0,0,5,0,19,2,3
+MLS-OBJ-000DBO,Julian Bazan,Red Bull New York,2026,DF,20,1556,0,0,13,9,990,16,45
+MLS-OBJ-0000OR,Julian Gressel,Minnesota United FC,2026,MF,32,55,0,0,0,2,22,0,0
+MLS-OBJ-0002JQ,Julian Hall,Red Bull New York,2026,FW,18,2823,13,3,81,26,495,3,19
+MLS-OBJ-0002EI,Julián Aude,LA Galaxy,2026,DF,23,1158,0,0,0,6,633,15,10
+MLS-OBJ-000FEL,Julián Malatini,FC Cincinnati,2026,DF,25,81,0,0,0,0,42,3,3
+MLS-OBJ-0000K8,Justen Glad,Real Salt Lake,2026,DF,29,1184,0,1,7,3,754,18,32
+MLS-OBJ-0000Y6,Justin Che,Red Bull New York,2026,DF,22,1549,0,0,11,7,1086,29,23
+MLS-OBJ-0005LE,Justin Ellis,Orlando City,2026,FW,19,1502,1,10,33,37,504,5,8
+MLS-OBJ-0000GC,Justin Haak,LA Galaxy,2026,MF,25,2798,2,1,20,12,1553,31,48
+MLS-OBJ-0007BV,Júnior Alonso,Atlanta United,2026,DF,33,1586,0,0,6,9,1048,24,31
+MLS-OBJ-000CNJ,Kai Trewin,New York City Football Club,2026,DF,25,1256,0,0,8,6,829,21,12
+MLS-OBJ-0000IN,Kai Wagner,Philadelphia Union,2026,DF,29,1710,0,4,12,50,677,16,28
+MLS-OBJ-00083F,Kaick,FC Dallas,2026,MF,20,2481,5,2,33,25,996,9,17
+MLS-OBJ-0005IC,Kalani Kossa-Rienzi,Seattle Sounders FC,2026,DF,24,2046,3,0,20,24,947,17,4
+MLS-OBJ-000022,Kamal Miller,Portland Timbers,2026,DF,29,1996,1,0,3,3,1351,29,38
+MLS-OBJ-0000GB,Keaton Parks,New York City Football Club,2026,MF,29,1179,2,0,14,9,582,11,33
+MLS-OBJ-0003R7,Kee-hee Kim,Seattle Sounders FC,2026,DF,37,447,0,0,2,0,227,5,7
+MLS-OBJ-0001IW,Keegan Hughes,New England Revolution,2026,DF,26,82,0,0,0,0,35,2,1
+MLS-OBJ-00004T,Keegan Rosenberry,Colorado Rapids,2026,DF,32,742,1,1,6,12,341,6,10
+MLS-OBJ-000CH2,Keisuke Kurokawa,D.C. United,2026,DF,29,3048,0,5,8,37,906,14,13
+MLS-OBJ-0007RM,Kelvin Yeboah,Minnesota United FC,2026,FW,26,2526,18,4,85,25,394,2,39
+MLS-OBJ-0005JH,Kenji Mboma Dem,FC Cincinnati,2026,FW,24,1603,6,1,46,20,547,7,20
+MLS-OBJ-0007JX,Kenny Nielsen,Los Angeles Football Club,2026,DF,24,242,0,0,0,1,163,4,3
+MLS-OBJ-00003Q,Kerwin Vargas,Charlotte FC,2026,FW,24,998,3,4,22,11,287,5,10
+MLS-OBJ-000BVU,Kevin Gbamblé,Columbus Crew,2026,FW,19,22,0,0,0,0,1,0,4
+MLS-OBJ-0006WO,Kevin Kelsy,Portland Timbers,2026,FW,22,1243,9,2,45,17,231,3,41
+MLS-OBJ-00086G,Kieran Chandler,Minnesota United FC,2026,DF,21,9,0,0,0,0,5,1,0
+MLS-OBJ-00053N,Kieran Sargeant,San Diego FC,2026,DF,23,1796,1,1,11,16,900,13,9
+MLS-OBJ-00053J,Kimani Stewart-Baynes,Colorado Rapids,2026,FW,21,9,0,0,0,0,3,0,0
+MLS-OBJ-000F5P,Kimito Nono,D.C. United,2026,DF,24,1394,3,2,30,24,420,10,11
+MLS-OBJ-0000S4,Kobe Franklin,Toronto FC,2026,DF,23,1212,2,2,8,6,415,9,8
+MLS-OBJ-0007WD,Kobi Henry,Real Salt Lake,2026,DF,22,1049,0,0,7,1,559,19,22
+MLS-OBJ-0000O6,Kosi Thompson,Colorado Rapids,2026,DF,23,1326,2,0,8,7,557,13,7
+MLS-OBJ-00007B,Kristian Fletcher,FC Cincinnati,2026,FW,21,29,0,0,2,0,6,0,0
+MLS-OBJ-00002X,Kristijan Kahlina,Charlotte FC,2026,GK,34,3060,0,0,0,1,867,0,9
+MLS-OBJ-000C6D,Kristoffer Velde,Portland Timbers,2026,FW,27,2835,12,6,108,70,816,7,9
+MLS-OBJ-0000CT,Kwadwo Opoku,CF Montréal,2026,FW,25,97,1,0,2,0,29,0,0
+MLS-OBJ-000CGU,Kwaku Agyabeng,Sporting Kansas City,2026,MF,20,1276,0,0,4,16,569,7,6
+MLS-OBJ-0006YC,Kwasi Poku,Vancouver Whitecaps FC,2026,FW,23,27,0,0,1,1,9,0,1
+MLS-OBJ-0007XV,Kye Rowles,D.C. United,2026,DF,28,2399,1,0,16,7,873,68,50
+MLS-OBJ-0000GQ,Kyle Duncan,Minnesota United FC,2026,DF,29,1676,1,2,15,16,531,5,16
+MLS-OBJ-0000HO,Kyle Smith,FC Cincinnati,2026,DF,34,1533,1,1,7,4,809,29,29
+MLS-OBJ-000F5E,Kyōgo Furuhashi,LA Galaxy,2026,FW,31,635,0,0,16,5,66,0,1
+MLS-OBJ-0007XJ,Kévin Denkey,FC Cincinnati,2026,FW,25,2633,17,3,79,34,427,4,52
+MLS-OBJ-00004W,Lalas Abubakar,FC Dallas,2026,DF,31,371,1,0,5,1,140,3,9
+MLS-OBJ-000CVG,Lasse Berg Johnsen,Sporting Kansas City,2026,MF,27,2011,1,1,14,18,1404,11,14
+MLS-OBJ-000F37,Lautaro Giaccone,Columbus Crew,2026,MF,25,202,0,0,3,1,61,0,0
+MLS-OBJ-0007KU,Lawrence Ennali,Houston Dynamo FC,2026,FW,24,2787,3,4,20,36,800,12,5
+MLS-OBJ-0001BX,Lazar Stefanović,Toronto FC,2026,DF,20,193,0,0,2,1,120,6,11
+MLS-OBJ-0000B0,Leo Campana,New England Revolution,2026,FW,26,110,1,0,2,0,22,0,2
+MLS-OBJ-000396,Leo Messi,Inter Miami CF,2026,FW,39,2664,26,12,183,73,1051,0,2
+MLS-OBJ-000FE8,Leo Walta,Los Angeles Football Club,2026,MF,23,437,2,0,11,15,147,1,0
+MLS-OBJ-0007XL,Leonardo Barroso,Chicago Fire FC,2026,DF,21,1287,0,1,7,9,421,5,7
+MLS-OBJ-0000GX,Lewis Morgan,San Diego FC,2026,FW,30,966,3,2,26,19,212,4,4
+MLS-OBJ-0007VK,Liam O'Gara,Real Salt Lake,2026,MF,22,2,0,0,0,0,9,0,0
+MLS-OBJ-0005G6,Liel Abada,Charlotte FC,2026,FW,25,1450,10,4,44,21,375,4,3
+MLS-OBJ-0007VG,Lineker Rodrigues dos Santos,Real Salt Lake,2026,FW,24,296,0,1,4,3,61,0,1
+MLS-OBJ-000538,Logan Farrington,FC Dallas,2026,FW,24,1450,10,4,47,24,290,9,27
+MLS-OBJ-000BNS,Louicius Deedson,FC Dallas,2026,MF,25,253,1,0,7,3,56,2,3
+MLS-OBJ-000C8A,Louis Munteanu,D.C. United,2026,FW,24,1468,6,3,64,21,199,0,20
+MLS-OBJ-0007TN,Lovend's Delinois,Inter Miami CF,2026,FW,22,21,0,0,2,1,9,0,1
+MLS-OBJ-000F38,Loïc Williams,Colorado Rapids,2026,DF,24,1623,1,0,9,2,1168,21,32
+MLS-OBJ-0007AO,Luc de Fougerolles,Real Salt Lake,2026,DF,21,571,1,2,5,7,288,7,10
+MLS-OBJ-0002JV,Luca Bombino,San Diego FC,2026,DF,20,1168,1,1,10,7,683,7,8
+MLS-OBJ-0007S7,Luca Langoni,New England Revolution,2026,FW,24,1385,3,7,33,18,334,7,3
+MLS-OBJ-0000O5,Luca Petrasso,CF Montréal,2026,DF,26,2552,0,3,12,39,1030,14,22
+MLS-OBJ-000789,Luca de la Torre,Charlotte FC,2026,MF,28,1210,0,2,10,12,574,9,4
+MLS-OBJ-00008P,Lucas Bartlett,D.C. United,2026,DF,29,2765,4,0,22,10,1056,69,109
+MLS-OBJ-00022Q,Lucas Calegari,LA Galaxy,2026,DF,24,378,0,1,3,4,155,3,4
+MLS-OBJ-000CHV,Lucas Halter,Houston Dynamo FC,2026,DF,26,1926,1,0,15,7,1114,45,38
+MLS-OBJ-000575,Lucas Hoyos,Atlanta United,2026,GK,37,2970,0,0,0,2,839,5,9
+MLS-OBJ-000826,Lucas Sanabria,LA Galaxy,2026,MF,22,1608,2,1,16,17,502,6,10
+MLS-OBJ-000BHU,Luighi,New York City Football Club,2026,FW,20,753,4,0,28,6,114,3,7
+MLS-OBJ-000CGY,Luis Otávio,Orlando City,2026,MF,19,1302,1,0,7,3,635,13,13
+MLS-OBJ-000528,Luis Suárez,Inter Miami CF,2026,FW,39,2203,17,7,55,39,760,10,15
+MLS-OBJ-0000NP,Luka Gavran,Toronto FC,2026,GK,26,2903,1,0,1,0,627,10,7
+MLS-OBJ-000F52,Luka Jovanović,San Jose Earthquakes,2026,FW,21,191,0,0,3,3,42,0,0
+MLS-OBJ-00081U,Lukas Engel,Real Salt Lake,2026,DF,27,1171,1,0,9,8,797,18,12
+MLS-OBJ-0000NT,Lukas MacNaughton,St. Louis CITY SC,2026,DF,31,1439,3,1,10,7,874,28,42
+MLS-OBJ-000E1V,Lyle Foster,Houston Dynamo FC,2026,FW,26,462,1,0,6,3,84,0,11
+MLS-OBJ-00054I,Malachi Jones,New York City Football Club,2026,FW,23,513,1,0,17,5,83,1,6
+MLS-OBJ-00018V,Malcolm Fry,New England Revolution,2026,FW,21,43,0,0,1,0,22,1,0
+MLS-OBJ-00088L,Malik Henry,Toronto FC,2026,MF,24,570,0,0,6,5,119,3,3
+MLS-OBJ-00087H,Malik Jakupovic,Philadelphia Union,2026,FW,17,158,1,0,6,0,19,0,8
+MLS-OBJ-0000FX,Malte Amundsen,Columbus Crew,2026,DF,28,2431,2,2,14,11,1208,23,35
+MLS-OBJ-0006RY,Mamadou Dieng,Minnesota United FC,2026,FW,22,496,0,0,19,5,91,1,32
+MLS-OBJ-00084N,Mamadou Diop,Colorado Rapids,2026,FW,20,17,0,0,1,0,2,0,0
+MLS-OBJ-0007V8,Mamadou Fofana,New England Revolution,2026,DF,28,2459,1,1,4,9,1607,82,21
+MLS-OBJ-00081O,Manu Duah,San Diego FC,2026,DF,21,2839,0,2,6,7,2844,29,35
+MLS-OBJ-00081X,Manu García,Sporting Kansas City,2026,MF,28,1249,2,4,9,30,506,2,1
+MLS-OBJ-0007K6,Marcel Hartel,St. Louis CITY SC,2026,MF,30,1370,6,3,59,42,556,1,5
+MLS-OBJ-000B6M,Marcelo Saracchi,Houston Dynamo FC,2026,DF,28,87,0,0,3,2,35,2,2
+MLS-OBJ-000817,Marco Pašalić,Orlando City,2026,MF,26,1208,3,0,31,12,364,3,4
+MLS-OBJ-0007TB,Marco Reus,LA Galaxy,2026,MF,37,2175,8,12,57,74,871,4,5
+MLS-OBJ-0001AH,Marcos Zambrano,New England Revolution,2026,FW,21,257,0,0,4,0,44,0,2
+MLS-OBJ-000CO5,Marcus Caldeira,Minnesota United FC,2026,FW,22,689,7,1,22,8,102,2,16
+MLS-OBJ-0007HT,Marcus Ingvartsen,San Diego FC,2026,FW,30,2008,12,3,72,22,367,8,45
+MLS-OBJ-0000BN,Mark Delgado,Los Angeles Football Club,2026,MF,31,2210,2,3,20,40,1343,9,8
+MLS-OBJ-00017B,Markus Cimermancic,Toronto FC,2026,MF,22,798,1,0,8,4,259,2,9
+MLS-OBJ-0001EU,Martín Ojeda,Orlando City,2026,MF,27,2286,16,4,90,52,777,1,2
+MLS-OBJ-0000HI,Mason Stajduhar,Real Salt Lake,2026,GK,28,90,0,0,0,0,17,0,1
+MLS-OBJ-000BXJ,Mateja Djordjević,Austin FC,2026,DF,23,279,0,0,1,0,138,2,6
+MLS-OBJ-000C71,Mateo Silvetti,Inter Miami CF,2026,FW,20,873,3,3,27,13,192,2,9
+MLS-OBJ-0002G3,Mateusz Bogusz,Houston Dynamo FC,2026,MF,25,2873,8,2,96,38,748,12,7
+MLS-OBJ-00082M,Matheus Nascimento,LA Galaxy,2026,FW,22,143,1,0,5,2,27,0,2
+MLS-OBJ-000CGZ,Matheus Pereira,Toronto FC,2026,DF,25,1087,1,0,11,8,329,11,7
+MLS-OBJ-0001J5,Mathias Laborda,Vancouver Whitecaps FC,2026,DF,27,2624,5,4,36,14,1719,23,56
+MLS-OBJ-00002L,Mathieu Choinière,Los Angeles Football Club,2026,MF,27,2033,2,3,26,32,1244,11,5
+MLS-OBJ-0000ID,Matt Freese,New York City Football Club,2026,GK,28,2908,0,0,2,0,550,3,4
+MLS-OBJ-00007Q,Matt Miazga,FC Cincinnati,2026,DF,31,972,0,1,4,2,546,22,19
+MLS-OBJ-0000QZ,Matt Turner,New England Revolution,2026,GK,32,3060,0,0,0,5,740,5,7
+MLS-OBJ-000BVW,Matthew Arana,Houston Dynamo FC,2026,MF,16,93,0,0,1,2,62,1,0
+MLS-OBJ-0006T8,Matthew Corcoran,Nashville SC,2026,MF,20,2187,0,0,17,10,1377,15,16
+MLS-OBJ-00078K,Matthew Dos Santos,Red Bull New York,2026,DF,18,1684,0,1,8,18,732,13,9
+MLS-OBJ-0002JW,Matthew Evans,Los Angeles Football Club,2026,MF,20,56,0,1,2,1,23,0,0
+MLS-OBJ-00056L,Matti Peltola,D.C. United,2026,DF,24,2193,1,0,25,22,700,21,7
+MLS-OBJ-0005EB,Matty Longstaff,CF Montréal,2026,MF,26,2389,2,3,36,31,1358,11,19
+MLS-OBJ-000FDQ,Maurice Malone,Minnesota United FC,2026,FW,26,59,0,0,1,0,16,0,1
+MLS-OBJ-000FCT,Mauricio Amaro,Atlanta United,2026,MF,21,964,0,0,9,5,555,7,14
+MLS-OBJ-0002IY,Mauricio Cuevas,LA Galaxy,2026,DF,23,722,0,0,5,9,309,6,3
+MLS-OBJ-000CK8,Mauricio González,Minnesota United FC,2026,FW,22,598,3,2,18,6,208,3,7
+MLS-OBJ-0007XB,Max Floriani,San Jose Earthquakes,2026,DF,23,509,0,0,2,1,259,13,6
+MLS-OBJ-00082X,Max Murray,New York City Football Club,2026,FW,24,189,0,0,0,0,103,4,3
+MLS-OBJ-0000G5,Maxi Moralez,New York City Football Club,2026,MF,39,1130,1,6,13,28,506,1,3
+MLS-OBJ-0000C5,Maxime Crépeau,Orlando City,2026,GK,32,2896,0,0,0,0,642,2,4
+MLS-OBJ-0007XX,Maximiliano Falcón,Inter Miami CF,2026,DF,29,1487,0,0,4,3,1019,11,21
+MLS-OBJ-000CGI,Maxwell Woledzi,Nashville SC,2026,DF,25,2981,2,0,13,3,2100,44,51
+MLS-OBJ-0003EF,Maya Yoshida,LA Galaxy,2026,DF,38,1039,2,0,10,1,722,28,21
+MLS-OBJ-000AIQ,Mbacke Fall,St. Louis CITY SC,2026,DF,23,39,0,0,0,0,19,0,0
+MLS-OBJ-000CGL,Mbekezeli Mbokazi,Chicago Fire FC,2026,DF,21,1737,0,0,9,6,935,40,28
+MLS-OBJ-00009M,Micael,Inter Miami CF,2026,DF,26,2230,1,0,8,1,1705,23,34
+MLS-OBJ-00023R,Micah Burton,Austin FC,2026,MF,20,164,0,1,3,3,49,0,1
+MLS-OBJ-0000D8,Michael Boxall,Minnesota United FC,2026,DF,38,1585,0,0,3,5,612,14,31
+MLS-OBJ-000537,Michael Collodi,FC Dallas,2026,GK,25,1170,0,0,0,0,234,1,2
+MLS-OBJ-000041,Miguel Navarro,Colorado Rapids,2026,DF,27,2157,0,0,6,22,1066,17,27
+MLS-OBJ-0001BL,Miguel Perez,St. Louis CITY SC,2026,MF,21,353,0,0,4,3,113,3,3
+MLS-OBJ-0001C5,Mihail Gherasimencov,Vancouver Whitecaps FC,2026,DF,21,442,1,0,5,2,201,0,0
+MLS-OBJ-000APS,Mijahir Jiménez,Red Bull New York,2026,FW,19,316,2,0,7,3,43,2,5
+MLS-OBJ-00053O,Miki Yamane,LA Galaxy,2026,DF,32,971,0,0,5,14,492,4,11
+MLS-OBJ-00077Q,Mikkel Desler,Austin FC,2026,DF,31,1465,1,0,8,8,810,13,22
+MLS-OBJ-0000WL,Milan Iloski,Philadelphia Union,2026,FW,27,2543,19,2,122,53,480,2,20
+MLS-OBJ-00000C,Miles Robinson,FC Cincinnati,2026,DF,29,1598,0,0,9,7,978,17,45
+MLS-OBJ-0001IX,Mitja Ilenič,New York City Football Club,2026,DF,21,235,0,0,5,0,129,4,1
+MLS-OBJ-00005V,Mohamed Farsi,Columbus Crew,2026,DF,26,1524,2,5,12,23,644,5,4
+MLS-OBJ-0002LR,Mohammed Sofo,Red Bull New York,2026,FW,21,1232,1,1,29,17,346,0,3
+MLS-OBJ-0007NJ,Moisés Mosquera,Sporting Kansas City,2026,DF,25,625,0,0,3,2,350,18,18
+MLS-OBJ-000CRE,Morgan Guilavogui,Real Salt Lake,2026,FW,28,1947,5,6,58,48,790,11,31
+MLS-OBJ-000FEH,Morgan Whittaker,Colorado Rapids,2026,FW,25,773,6,0,33,18,261,2,1
+MLS-OBJ-0005DA,Morris Duggan,Minnesota United FC,2026,DF,26,2953,1,2,15,11,1476,57,63
+MLS-OBJ-000C5O,Morrison Agyemang,Charlotte FC,2026,DF,21,2130,2,0,18,4,1243,41,68
+MLS-OBJ-0007XG,Myrto Uzuni,Austin FC,2026,FW,31,1985,9,2,68,20,402,5,9
+MLS-OBJ-0001C4,Máximo Carrizo,New York City Football Club,2026,MF,18,89,0,0,1,1,40,1,0
+MLS-OBJ-000CTR,Nariman Akhundzada,Columbus Crew,2026,FW,22,114,0,0,2,0,41,0,0
+MLS-OBJ-000035,Nathan Byrne,Charlotte FC,2026,DF,34,2356,0,0,3,14,1079,21,24
+MLS-OBJ-0000IM,Nathan Harriel,Philadelphia Union,2026,DF,25,3033,1,2,22,8,1019,48,101
+MLS-OBJ-0000CV,Nathan Ordaz,D.C. United,2026,FW,22,1170,2,1,21,16,223,2,3
+MLS-OBJ-000CYQ,Nathan Richmond,Charlotte FC,2026,MF,22,15,0,0,1,0,6,0,0
+MLS-OBJ-000C73,Nectarios Triantis,Minnesota United FC,2026,DF,23,1800,2,2,31,19,837,5,9
+MLS-OBJ-000A2P,Nehuén Benedetti,Red Bull New York,2026,MF,21,86,0,0,1,4,54,0,0
+MLS-OBJ-00082Y,Nick Fernandez,San Jose Earthquakes,2026,MF,24,775,1,2,16,16,294,3,4
+MLS-OBJ-00007T,Nick Hagglund,FC Cincinnati,2026,DF,34,1537,1,0,13,5,842,37,65
+MLS-OBJ-0005DG,Nicksoen Gomis,Toronto FC,2026,DF,24,573,0,0,2,0,278,5,6
+MLS-OBJ-00082W,Nico Cavallo,New York City Football Club,2026,DF,24,1365,0,0,1,8,511,9,10
+MLS-OBJ-0005JS,Nico Hansen,Colorado Rapids,2026,GK,25,2070,0,0,0,0,719,9,7
+MLS-OBJ-00081D,Nicolás Dubersarsky,Austin FC,2026,MF,21,661,0,0,1,5,335,5,2
+MLS-OBJ-000BW1,Nicolás Fernández Mercau,New York City Football Club,2026,MF,26,2944,16,6,88,76,1139,2,18
+MLS-OBJ-0007XR,Nicolás Romero,Minnesota United FC,2026,DF,22,809,0,0,4,4,337,14,10
+MLS-OBJ-000F5H,Niklas Dorsch,Toronto FC,2026,MF,28,1082,2,1,11,8,486,6,5
+MLS-OBJ-0000LQ,Niko Tsakiris,San Jose Earthquakes,2026,MF,21,1656,3,9,31,60,825,3,3
+MLS-OBJ-00088N,Nikola Djordjevic,Vancouver Whitecaps FC,2026,DF,23,92,0,0,2,1,46,0,2
+MLS-OBJ-000CGS,Nikola Markovic,D.C. United,2026,DF,22,543,0,1,5,3,176,4,17
+MLS-OBJ-000251,Nikola Petković,Seattle Sounders FC,2026,MF,23,136,0,0,5,1,88,4,1
+MLS-OBJ-00008M,Nkosi Tafari,Los Angeles Football Club,2026,DF,29,1967,0,1,19,6,1093,46,38
+MLS-OBJ-0000AH,Noah Allen,Inter Miami CF,2026,DF,22,1685,1,2,5,7,865,6,15
+MLS-OBJ-00000K,Noah Cobb,Colorado Rapids,2026,DF,21,672,0,0,3,2,459,8,20
+MLS-OBJ-000CTH,Noah Streit,CF Montréal,2026,FW,21,1318,1,2,22,18,308,3,13
+MLS-OBJ-0000FF,Noel Buck,San Jose Earthquakes,2026,MF,21,64,0,0,0,0,16,0,0
+MLS-OBJ-00022L,Noel Caliskan,Real Salt Lake,2026,MF,26,2894,1,7,31,41,1747,22,21
+MLS-OBJ-000188,Nolan Miller,Orlando City,2026,DF,22,329,0,0,1,0,157,7,8
+MLS-OBJ-00017N,Nolan Norris,FC Dallas,2026,DF,21,1875,1,0,6,6,750,30,32
+MLS-OBJ-00087V,Nonso Adimabua,San Jose Earthquakes,2026,FW,26,46,0,1,0,2,7,0,1
+MLS-OBJ-0000M6,Nouhou,Seattle Sounders FC,2026,DF,29,2824,0,1,14,9,1433,49,25
+MLS-OBJ-0002G4,Novak Micovic,LA Galaxy,2026,GK,25,558,0,0,0,0,112,0,1
+MLS-OBJ-000081,Obinna Nwobodo,FC Cincinnati,2026,MF,29,1557,0,1,13,11,689,14,19
+MLS-OBJ-0007I5,Oleksandr Svatok,Austin FC,2026,DF,32,2005,1,0,6,2,1158,33,34
+MLS-OBJ-0002I4,Olger Escobar,CF Montréal,2026,MF,20,617,0,0,15,9,133,3,3
+MLS-OBJ-000057,Oliver Larraz,Vancouver Whitecaps FC,2026,MF,25,1706,1,5,27,32,893,9,12
+MLS-OBJ-0000IK,Olivier Mbaizo,Philadelphia Union,2026,DF,29,59,0,0,0,0,22,0,0
+MLS-OBJ-00039B,Olwethu Makhanya,Philadelphia Union,2026,DF,22,1169,0,0,7,5,583,13,41
+MLS-OBJ-00027M,Omar Valencia,Red Bull New York,2026,DF,22,364,0,0,3,2,153,2,6
+MLS-OBJ-0000H0,Omir Fernández,Portland Timbers,2026,MF,27,217,0,0,4,1,46,1,3
+MLS-OBJ-00098D,Ondřej Lingr,Houston Dynamo FC,2026,FW,28,411,0,1,11,6,100,1,3
+MLS-OBJ-00081Q,Onni Valakari,San Diego FC,2026,MF,27,2232,5,5,33,32,1081,3,3
+MLS-OBJ-000F2V,Or Blorian,Sporting Kansas City,2026,DF,26,566,0,0,3,2,237,13,10
+MLS-OBJ-0006M4,Osaze De Rosario,Seattle Sounders FC,2026,FW,25,674,2,0,15,6,94,1,25
+MLS-OBJ-000821,Osaze Urhoghide,FC Dallas,2026,DF,26,2519,2,2,23,6,987,40,80
+MLS-OBJ-000CD4,Oscar Avilez,D.C. United,2026,MF,16,237,0,0,2,1,37,0,1
+MLS-OBJ-00025B,Oscar Verhoeven,San Diego FC,2026,DF,20,2084,0,0,10,19,928,9,18
+MLS-OBJ-000CHU,Osvald Søe,San Diego FC,2026,DF,21,420,0,0,3,0,388,2,4
+MLS-OBJ-0000LV,Ousseni Bouda,San Jose Earthquakes,2026,FW,26,2486,7,1,54,35,507,6,29
+MLS-OBJ-0002DR,Owen Anderson,Real Salt Lake,2026,MF,19,1,0,0,0,0,0,0,0
+MLS-OBJ-000822,Owen Gene,Minnesota United FC,2026,MF,23,2167,0,1,6,19,1132,9,16
+MLS-OBJ-000813,Owen Graham-Roache,CF Montréal,2026,FW,18,17,0,0,0,0,3,0,0
+MLS-OBJ-0002F7,Owen Presthus,Columbus Crew,2026,MF,20,60,0,0,0,1,27,0,4
+MLS-OBJ-00001P,Owen Wolff,Austin FC,2026,MF,21,614,0,1,2,12,320,1,1
+MLS-OBJ-00002Y,Pablo Sisniega,San Diego FC,2026,GK,31,540,0,0,0,0,177,3,1
+MLS-OBJ-000CUL,Palmer Ault,St. Louis CITY SC,2026,MF,22,46,0,0,2,1,15,1,0
+MLS-OBJ-00005N,Patrick Schulte,Columbus Crew,2026,GK,25,3060,0,0,0,0,961,5,3
+MLS-OBJ-0007KK,Patrick Yazbek,Nashville SC,2026,MF,24,1511,1,4,13,15,864,14,5
+MLS-OBJ-00056N,Patrickson Delgado,FC Dallas,2026,MF,23,893,3,0,24,9,292,3,13
+MLS-OBJ-0000L8,Paul Marie,San Jose Earthquakes,2026,DF,31,646,0,5,8,18,165,4,3
+MLS-OBJ-0007A4,Paulo Díaz,Atlanta United,2026,DF,32,949,0,0,7,5,528,26,24
+MLS-OBJ-00056M,Pavel Bucha,FC Cincinnati,2026,MF,28,2603,6,5,31,27,1088,15,15
+MLS-OBJ-0000IW,Paxten Aaronson,Colorado Rapids,2026,MF,23,2760,8,8,59,61,792,8,10
+MLS-OBJ-0007KA,Pedro Amador,Atlanta United,2026,DF,27,238,0,0,3,5,110,5,3
+MLS-OBJ-000BZQ,Pedro Soma,San Diego FC,2026,MF,20,523,1,2,4,3,503,3,1
+MLS-OBJ-0007TA,Pep Biel,Charlotte FC,2026,MF,30,2988,13,10,70,66,900,9,5
+MLS-OBJ-00056O,Petar Musa,FC Dallas,2026,FW,28,2235,22,5,101,35,466,6,57
+MLS-OBJ-0006AP,Peter Kingston,Seattle Sounders FC,2026,MF,25,1012,0,0,14,17,413,10,9
+MLS-OBJ-0001JX,Peter Stroud,Minnesota United FC,2026,MF,24,30,0,0,0,0,11,1,0
+MLS-OBJ-0002F9,Peyton Miller,New England Revolution,2026,DF,19,2166,7,7,70,27,567,22,31
+MLS-OBJ-0000Q0,Philip Quinton,Real Salt Lake,2026,DF,26,2277,0,1,5,5,1264,51,54
+MLS-OBJ-000D2B,Philippe Ndinga,Philadelphia Union,2026,DF,21,220,0,0,3,2,64,0,2
+MLS-OBJ-0000BZ,Preston Judd,San Jose Earthquakes,2026,FW,27,2284,17,3,87,16,163,3,29
+MLS-OBJ-00092A,Preston Plambeck,Inter Miami CF,2026,MF,20,76,1,0,3,1,52,0,0
+MLS-OBJ-0003EO,Prince Owusu,CF Montréal,2026,FW,29,2126,15,5,69,36,305,10,37
+MLS-OBJ-000F36,Przemysław Płacheta,Austin FC,2026,FW,28,461,0,0,16,4,191,3,4
+MLS-OBJ-000CHZ,Puso Dithejane,Chicago Fire FC,2026,FW,22,666,3,1,25,16,151,1,5
+MLS-OBJ-0000IY,Quinn Sullivan,Philadelphia Union,2026,MF,22,918,2,5,35,25,276,2,4
+MLS-OBJ-0007XE,Rafael Cabral,Real Salt Lake,2026,GK,36,2970,0,0,0,0,939,3,2
+MLS-OBJ-0003CB,Rafael Mosquera,Red Bull New York,2026,FW,21,383,1,0,9,9,126,1,5
+MLS-OBJ-000397,Rafael Navarro,Colorado Rapids,2026,FW,26,2909,19,6,98,35,588,8,40
+MLS-OBJ-0001ER,Rafael Santos,St. Louis CITY SC,2026,DF,28,1276,1,1,20,18,356,11,15
+MLS-OBJ-0007V7,Ramiro,FC Dallas,2026,MF,33,2118,0,4,15,14,1114,10,18
+MLS-OBJ-000CGP,Ran Binyamin,FC Dallas,2026,MF,22,1128,1,3,12,16,381,4,16
+MLS-OBJ-0000OO,Ranko Veselinović,Vancouver Whitecaps FC,2026,DF,27,170,0,0,1,1,138,4,3
+MLS-OBJ-000C6G,Raul Gustavo,New York City Football Club,2026,DF,27,1525,0,0,11,1,1138,33,44
+MLS-OBJ-0006W8,Rayan Elloumi,Vancouver Whitecaps FC,2026,FW,19,557,2,1,26,9,77,2,10
+MLS-OBJ-0000MH,Reed Baker-Whiting,Nashville SC,2026,DF,21,1687,2,2,10,12,638,12,21
+MLS-OBJ-0003N5,Reggie Cannon,Colorado Rapids,2026,DF,28,1246,2,0,3,6,656,8,7
+MLS-OBJ-0007VS,Reid Roberts,San Jose Earthquakes,2026,DF,22,2655,4,0,15,4,1516,38,53
+MLS-OBJ-0003FC,Richard Chukwu,Toronto FC,2026,DF,18,186,0,0,0,0,67,4,1
+MLS-OBJ-000CGR,Ricky Louis,FC Dallas,2026,FW,22,17,0,0,0,0,4,0,0
+MLS-OBJ-0005LZ,Riley Lynch,St. Louis CITY SC,2026,FW,23,11,0,0,0,0,5,0,0
+MLS-OBJ-00081I,Riley Thomas,Austin FC,2026,DF,24,4,0,0,0,0,1,0,1
+MLS-OBJ-000FEE,Riquelme Fillipi,Inter Miami CF,2026,FW,20,227,1,0,8,3,59,0,2
+MLS-OBJ-00053T,Roald Mitchell,Red Bull New York,2026,FW,23,27,0,0,2,1,5,1,2
+MLS-OBJ-0002NC,Rob Holding,Colorado Rapids,2026,DF,31,2379,0,1,12,8,1920,29,47
+MLS-OBJ-000F34,Robert Lewandowski,Chicago Fire FC,2026,FW,38,1333,9,4,41,15,222,4,30
+MLS-OBJ-0000AO,Robert Taylor,LA Galaxy,2026,FW,32,1160,3,4,23,24,325,0,3
+MLS-OBJ-0000N1,Robert Voloder,Red Bull New York,2026,DF,25,713,0,0,3,1,535,14,7
+MLS-OBJ-0000HM,Robin Jansson,Orlando City,2026,DF,34,1833,0,0,1,1,1150,37,13
+MLS-OBJ-0000DK,Robin Lod,Chicago Fire FC,2026,MF,33,1499,4,3,24,24,308,2,18
+MLS-OBJ-000006,Rocco Ríos Novo,Inter Miami CF,2026,GK,24,540,0,0,0,0,165,1,4
+MLS-OBJ-000CSN,Rodolfo Aloko,Charlotte FC,2026,FW,19,888,4,2,23,6,173,4,9
+MLS-OBJ-000790,Rodrigo De Paul,Inter Miami CF,2026,MF,32,2567,6,10,41,59,1999,4,1
+MLS-OBJ-0001I7,Roman Bürki,St. Louis CITY SC,2026,GK,35,2520,0,0,0,1,616,2,7
+MLS-OBJ-00007M,Roman Celentano,FC Cincinnati,2026,GK,26,2700,0,0,0,0,542,1,7
+MLS-OBJ-0002JM,Ronald Donkor,Red Bull New York,2026,MF,21,2586,2,6,20,48,1171,6,13
+MLS-OBJ-0001IV,Ronald Hernández,Portland Timbers,2026,DF,29,1158,0,0,5,11,521,12,17
+MLS-OBJ-000C61,Ronaldo Vieira,San Jose Earthquakes,2026,MF,28,2084,0,1,24,14,830,17,22
+MLS-OBJ-00029W,Rubén Ramos Jr.,Sporting Kansas City,2026,FW,19,486,1,0,3,7,125,0,1
+MLS-OBJ-000023,Rudy Camacho,Columbus Crew,2026,DF,35,1551,0,0,7,3,1404,19,29
+MLS-OBJ-000FE5,Rui Modesto,Vancouver Whitecaps FC,2026,DF,27,265,0,0,2,3,126,5,5
+MLS-OBJ-0000P3,Ryan Gauld,Vancouver Whitecaps FC,2026,MF,30,1365,6,2,36,48,703,2,6
+MLS-OBJ-0000CE,Ryan Hollingshead,Los Angeles Football Club,2026,DF,35,1646,1,1,23,15,661,16,41
+MLS-OBJ-000C5V,Ryan Porteous,Los Angeles Football Club,2026,DF,27,2395,0,1,15,10,1463,59,50
+MLS-OBJ-0000P4,Ryan Raposo,Los Angeles Football Club,2026,MF,27,381,0,0,7,7,190,1,8
+MLS-OBJ-0000AJ,Ryan Sailor,Seattle Sounders FC,2026,DF,27,154,0,0,0,1,107,2,7
+MLS-OBJ-0003E7,Saba Lobjanidze,Real Salt Lake,2026,MF,31,1593,6,4,56,36,324,0,2
+MLS-OBJ-0003F1,Sal Olivas,Philadelphia Union,2026,FW,20,7,0,0,0,0,2,0,3
+MLS-OBJ-0003EP,Sam Adekugbe,Vancouver Whitecaps FC,2026,DF,31,62,0,0,2,2,51,0,3
+MLS-OBJ-00009K,Sam Junqua,Real Salt Lake,2026,DF,29,1252,0,2,6,8,614,18,20
+MLS-OBJ-0003R8,Sam Rogers,Chicago Fire FC,2026,DF,27,453,0,0,3,0,376,5,4
+MLS-OBJ-0003DI,Sam Surridge,Nashville SC,2026,FW,28,2193,21,1,80,16,298,5,43
+MLS-OBJ-00082U,Sam Williams,Chicago Fire FC,2026,MF,21,65,0,0,1,0,25,1,0
+MLS-OBJ-000CS9,Samsy Keita,CF Montréal,2026,GK,17,360,0,0,0,0,96,3,0
+MLS-OBJ-000C6Q,Samuel Gidi,FC Cincinnati,2026,MF,22,2310,1,1,13,23,1431,25,16
+MLS-OBJ-00002D,Samuel Piette,CF Montréal,2026,MF,31,1176,0,0,1,10,583,11,13
+MLS-OBJ-0007W9,Samuel Sarver,FC Dallas,2026,FW,23,349,3,1,9,4,63,2,7
+MLS-OBJ-0002LY,Santiago Morales,Inter Miami CF,2026,MF,19,101,0,0,1,3,40,0,0
+MLS-OBJ-0000JR,Santiago Moreno,FC Dallas,2026,FW,26,1333,5,2,33,38,512,0,4
+MLS-OBJ-0000G6,Santiago Rodríguez,Columbus Crew,2026,MF,26,944,3,2,25,27,341,0,2
+MLS-OBJ-000FE6,Sayed Abu Farki,Colorado Rapids,2026,FW,20,307,0,0,3,3,43,0,5
+MLS-OBJ-0000FP,Sean Johnson,D.C. United,2026,GK,37,2790,0,0,1,2,438,2,8
+MLS-OBJ-0000GS,Sean Nealis,D.C. United,2026,DF,29,525,0,0,2,0,203,17,15
+MLS-OBJ-000066,Sean Zawadzki,Columbus Crew,2026,MF,26,3060,1,1,12,8,2035,38,40
+MLS-OBJ-0000OZ,Sebastian Berhalter,Vancouver Whitecaps FC,2026,MF,25,1125,6,4,33,37,717,1,9
+MLS-OBJ-0002AO,Sebastian Gomez,Seattle Sounders FC,2026,FW,20,1046,4,2,22,14,268,7,6
+MLS-OBJ-000C6V,Sebastian Schonlau,Vancouver Whitecaps FC,2026,DF,32,25,0,0,1,0,16,0,0
+MLS-OBJ-0000CF,Sebastien Ibeagha,FC Dallas,2026,DF,34,2205,1,1,8,6,648,33,42
+MLS-OBJ-000FDP,Sebastián Ramírez,Vancouver Whitecaps FC,2026,DF,20,4,0,0,0,0,6,0,0
+MLS-OBJ-000CHF,Sekou Bangoura,Columbus Crew,2026,MF,24,863,1,0,7,3,472,2,6
+MLS-OBJ-000CSB,Sekou Kone,Red Bull New York,2026,MF,19,369,0,1,3,4,254,0,1
+MLS-OBJ-0001JL,Sergi Palencia,Los Angeles Football Club,2026,DF,30,1340,1,1,11,11,540,10,16
+MLS-OBJ-000FCW,Sergi Roberto,LA Galaxy,2026,MF,34,725,1,1,5,9,493,1,2
+MLS-OBJ-0007VH,Sergi Solans,Real Salt Lake,2026,FW,23,2318,15,4,75,26,303,10,44
+MLS-OBJ-00004B,Sergio Oregel,Chicago Fire FC,2026,MF,21,381,0,0,3,8,292,0,2
+MLS-OBJ-000CGO,Sergio Reguilón,Inter Miami CF,2026,DF,29,1248,1,0,12,16,594,6,9
+MLS-OBJ-000089,Sergio Santos,Atlanta United,2026,FW,32,95,0,0,7,1,20,0,5
+MLS-OBJ-000FE0,Sergio Vásquez,Los Angeles Football Club,2026,MF,22,195,1,0,9,2,133,0,0
+MLS-OBJ-00086T,Seymour Reid,Sporting Kansas City,2026,FW,18,272,0,1,4,9,44,0,2
+MLS-OBJ-00076E,Shane Donovan,Sporting Kansas City,2026,MF,19,1,0,0,0,0,2,0,0
+MLS-OBJ-00081Z,Shapi Suleymanov,Sporting Kansas City,2026,FW,26,1157,1,1,24,16,385,9,13
+MLS-OBJ-0000E3,Shaq Moore,FC Dallas,2026,DF,30,2826,1,2,15,10,1067,26,26
+MLS-OBJ-000CPT,Silvan Hefti,D.C. United,2026,DF,29,2574,2,3,14,16,667,29,18
+MLS-OBJ-0000PD,Simon Becher,St. Louis CITY SC,2026,FW,27,2221,9,4,70,21,306,8,51
+MLS-OBJ-0001BZ,Snyder Brunell,Seattle Sounders FC,2026,MF,19,1805,0,1,27,16,736,13,11
+MLS-OBJ-000C5Q,Son Heung-Min,Los Angeles Football Club,2026,FW,34,2550,7,12,109,66,756,6,2
+MLS-OBJ-0006AE,Stas Korzeniowski,Philadelphia Union,2026,FW,23,136,0,1,7,1,29,0,4
+MLS-OBJ-0000M3,Stefan Cleveland,Sporting Kansas City,2026,GK,32,2250,0,0,0,0,544,1,3
+MLS-OBJ-0002IX,Stephen Afrifa,Sporting Kansas City,2026,FW,25,1178,4,3,38,17,256,3,11
+MLS-OBJ-000C5U,Steven Alzate,Atlanta United,2026,MF,28,564,0,0,7,9,326,2,1
+MLS-OBJ-00005U,Steven Moreira,Columbus Crew,2026,DF,32,2524,0,0,15,18,1547,17,11
+MLS-OBJ-00053D,Stian Gregersen,Atlanta United,2026,DF,31,945,0,0,3,2,620,24,26
+MLS-OBJ-000CLF,Stijn Spierings,Real Salt Lake,2026,MF,30,1890,1,1,25,16,1158,8,21
+MLS-OBJ-0001K7,Stiven Jimenez,FC Cincinnati,2026,MF,19,2,0,0,0,0,4,0,0
+MLS-OBJ-00056S,Strahinja Tanasijević,New York City Football Club,2026,DF,29,83,0,0,0,0,71,0,2
+MLS-OBJ-0001AR,Stuart Hawkins,Seattle Sounders FC,2026,DF,20,1080,1,0,5,1,631,19,15
+MLS-OBJ-00001Z,Sébastian Breza,CF Montréal,2026,GK,28,990,0,0,0,0,266,1,2
+MLS-OBJ-0007XP,Tadeo Allende,Inter Miami CF,2026,FW,27,432,0,0,8,6,97,1,10
+MLS-OBJ-0001AK,Tahir Reid-Brown,Orlando City,2026,DF,20,222,0,0,0,0,74,2,1
+MLS-OBJ-0003DW,Tai Baribo,D.C. United,2026,FW,28,2081,16,1,63,16,333,4,51
+MLS-OBJ-0000GI,Talles Magno,New York City Football Club,2026,FW,24,683,3,2,37,6,168,3,25
+MLS-OBJ-0000LA,Tanner Beason,New England Revolution,2026,DF,29,61,0,0,0,0,40,3,3
+MLS-OBJ-0008C4,Tarun Karumanchi,Columbus Crew,2026,MF,23,594,0,0,1,5,339,2,4
+MLS-OBJ-0002OI,Tate Johnson,Vancouver Whitecaps FC,2026,DF,21,2610,0,1,5,27,1538,25,20
+MLS-OBJ-000FEF,Taylor Booth,Real Salt Lake,2026,MF,25,52,0,0,3,1,18,0,0
+MLS-OBJ-0005LS,Taylor Calheira,Sporting Kansas City,2026,FW,24,1362,5,2,37,23,224,1,20
+MLS-OBJ-0000FZ,Tayvon Gray,New York City Football Club,2026,DF,24,2608,1,1,16,21,1352,32,23
+MLS-OBJ-000076,Ted Ku-Dipietro,Colorado Rapids,2026,MF,24,121,0,0,3,3,61,1,0
+MLS-OBJ-00009J,Teenage Hadebe,FC Cincinnati,2026,DF,31,1114,1,0,9,4,662,24,38
+MLS-OBJ-0007FB,Telasco Segovia,Inter Miami CF,2026,MF,23,2128,3,10,27,33,1228,5,5
+MLS-OBJ-000FEO,Thayllon,Los Angeles Football Club,2026,FW,20,4,0,0,0,0,3,0,0
+MLS-OBJ-000811,Theo Corbeanu,Toronto FC,2026,FW,24,1351,3,6,30,27,288,4,10
+MLS-OBJ-0000FV,Thiago Martins,New York City Football Club,2026,DF,31,2641,0,0,7,4,2142,49,46
+MLS-OBJ-000BVY,Thomas Gillier,CF Montréal,2026,GK,22,1710,0,0,0,0,404,5,3
+MLS-OBJ-0000OJ,Thomas Hasal,Los Angeles Football Club,2026,GK,27,210,0,0,0,0,21,2,0
+MLS-OBJ-000ATL,Thomas Müller,Vancouver Whitecaps FC,2026,MF,37,1722,9,6,41,53,687,3,15
+MLS-OBJ-000CGT,Tiago,Orlando City,2026,MF,21,833,1,1,13,4,150,5,13
+MLS-OBJ-00009H,Tim Parker,Red Bull New York,2026,DF,33,955,0,0,3,0,418,29,20
+MLS-OBJ-0004VQ,Tim Ream,Charlotte FC,2026,DF,39,1844,0,1,1,2,1157,43,22
+MLS-OBJ-0007WE,Timo Baumgartl,St. Louis CITY SC,2026,DF,30,3060,1,0,3,1,2204,41,41
+MLS-OBJ-000CI3,Timo Werner,San Jose Earthquakes,2026,FW,30,1392,6,6,37,42,417,0,0
+MLS-OBJ-0001KA,Timothy Tillman,Los Angeles Football Club,2026,MF,27,1190,1,2,11,21,505,0,3
+MLS-OBJ-0000HD,Tom Barlow,FC Cincinnati,2026,FW,31,1546,10,4,43,13,307,4,33
+MLS-OBJ-0001JJ,Tomas Ostrak,St. Louis CITY SC,2026,MF,26,234,2,0,8,5,72,0,1
+MLS-OBJ-000541,Tomas Totland,St. Louis CITY SC,2026,DF,27,2105,3,4,23,20,582,23,18
+MLS-OBJ-0008DN,Tommy Mihalić,Los Angeles Football Club,2026,FW,23,37,0,0,0,0,8,0,0
+MLS-OBJ-000399,Tomás Chancalay,Minnesota United FC,2026,FW,27,2094,5,4,61,34,793,8,5
+MLS-OBJ-00057R,Tomás Jacob,Atlanta United,2026,DF,22,2534,4,2,19,23,924,23,35
+MLS-OBJ-0000C6,Tomás Romero,New York City Football Club,2026,GK,25,152,0,0,0,0,27,0,0
+MLS-OBJ-0000OP,Tristan Blackmon,Vancouver Whitecaps FC,2026,DF,30,2644,1,0,21,6,2051,47,61
+MLS-OBJ-000391,Tristan Muyumba,Atlanta United,2026,MF,29,2345,4,1,31,20,1349,13,14
+MLS-OBJ-0006BD,Troy Elgersma,LA Galaxy,2026,MF,22,147,1,0,2,1,42,0,5
+MLS-OBJ-000APY,Troy Putt,Minnesota United FC,2026,FW,20,4,0,0,0,0,1,0,0
+MLS-OBJ-0001GO,Tyler Boyd,Los Angeles Football Club,2026,FW,31,859,1,2,24,17,243,4,6
+MLS-OBJ-000FF8,Tyrell Malacia,FC Cincinnati,2026,DF,27,275,0,2,2,9,96,0,2
+MLS-OBJ-000542,Tyrese Spicer,Orlando City,2026,MF,25,869,6,1,36,12,142,7,9
+MLS-OBJ-0007ZN,Victor Loturi,CF Montréal,2026,MF,25,2354,1,1,11,12,897,8,19
+MLS-OBJ-000C5X,Victor Olatunji,Real Salt Lake,2026,FW,27,388,1,0,12,1,47,2,11
+MLS-OBJ-000C72,Viktor Radojević,CF Montréal,2026,DF,22,623,0,1,4,6,185,9,18
+MLS-OBJ-000F5R,Vincent Janssen,Portland Timbers,2026,FW,32,776,5,3,17,16,172,4,7
+MLS-OBJ-000FE2,Vinícius Nogueira,Orlando City,2026,DF,24,469,0,2,5,3,172,3,6
+MLS-OBJ-00053Z,Vítor Costa,San Jose Earthquakes,2026,DF,32,644,0,0,4,6,249,8,10
+MLS-OBJ-0000EB,Walker Zimmerman,Toronto FC,2026,DF,33,1746,1,0,15,6,813,35,53
+MLS-OBJ-000ASO,Wessam Abou Ali,Columbus Crew,2026,FW,27,567,5,1,20,5,87,1,10
+MLS-OBJ-0000GZ,Wikelman Carmona,CF Montréal,2026,MF,23,1344,4,2,35,32,339,1,6
+MLS-OBJ-0000DL,Wil Trapp,Minnesota United FC,2026,MF,33,2031,0,2,9,17,1027,4,13
+MLS-OBJ-0000HV,Wilder Cartagena,Orlando City,2026,MF,32,656,0,0,3,3,397,7,10
+MLS-OBJ-0007WC,Wilfried Zaha,Charlotte FC,2026,FW,33,1162,3,1,27,19,492,2,3
+MLS-OBJ-000CSO,Will Cleary,Charlotte FC,2026,DF,23,816,1,1,3,3,281,13,8
+MLS-OBJ-0007WB,Will Reilly,Atlanta United,2026,MF,23,714,0,0,1,3,350,4,5
+MLS-OBJ-00005T,Will Sands,New England Revolution,2026,DF,26,2845,1,0,17,14,989,31,53
+MLS-OBJ-00004Q,William Yarbrough,Toronto FC,2026,GK,37,157,0,0,0,0,36,1,0
+MLS-OBJ-000827,Willy Kumado,San Diego FC,2026,DF,24,22,0,0,0,4,13,0,0
+MLS-OBJ-0007KN,Wilson Eisner,San Diego FC,2026,DF,24,109,0,0,1,0,69,2,0
+MLS-OBJ-0000VW,Wilson Harris,New England Revolution,2026,FW,26,184,1,0,5,1,14,2,6
+MLS-OBJ-00056R,Woobens Pacius,Nashville SC,2026,FW,25,238,0,0,7,2,29,0,9
+MLS-OBJ-00081F,Wyatt Meyer,Sporting Kansas City,2026,DF,24,2281,1,0,7,1,1262,42,51
+MLS-OBJ-000FE9,Yadaly Diaby,Vancouver Whitecaps FC,2026,FW,26,584,2,1,18,6,145,1,3
+MLS-OBJ-0002OA,Yevhen Cheberko,Los Angeles Football Club,2026,DF,28,1653,0,0,5,20,950,27,26
+MLS-OBJ-0001KL,Yohei Takaoka,Vancouver Whitecaps FC,2026,GK,30,2944,0,1,0,2,953,4,12
+MLS-OBJ-000F5O,Youssef Maziz,Colorado Rapids,2026,MF,28,297,0,2,8,5,100,1,1
+MLS-OBJ-0000M8,Yéimar,Seattle Sounders FC,2026,DF,34,337,0,0,4,0,224,4,13
+MLS-OBJ-000CHH,Zach Booth,Real Salt Lake,2026,MF,22,645,2,0,9,5,138,2,3
+MLS-OBJ-0005WW,Zachary Zengue,St. Louis CITY SC,2026,MF,22,17,0,0,0,0,5,0,0
+MLS-OBJ-0003S8,Zack Steffen,Colorado Rapids,2026,GK,31,810,0,0,0,0,288,0,2
+MLS-OBJ-000186,Zakaria Taifi,Orlando City,2026,DF,21,1177,0,3,13,10,327,14,12
+MLS-OBJ-000830,Zane Monlouis,Toronto FC,2026,DF,23,1502,0,0,7,1,680,23,23
+MLS-OBJ-000283,Zavier Gozo,Real Salt Lake,2026,MF,19,1417,6,4,53,28,328,4,12
+MLS-OBJ-0007T0,Édier Ocampo,Vancouver Whitecaps FC,2026,DF,23,2415,2,2,25,35,999,16,16
+MLS-OBJ-00001E,Žan Kolmanič,Austin FC,2026,DF,26,660,0,2,2,18,371,5,2

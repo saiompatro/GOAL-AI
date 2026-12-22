@@ -1,6 +1,6 @@
 {
   "kind": "historical",
-  "source": "FPL-Elo-Insights + football-data.co.uk + open-matchday",
+  "source": "11footy + FPL-Elo-Insights + football-data.co.uk + open-matchday",
   "urls": [
     "https://www.football-data.co.uk/mmz4281/2122/E0.csv",
     "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
@@ -8,23 +8,77 @@
     "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
     "https://www.football-data.co.uk/mmz4281/2526/E0.csv",
     "https://github.com/olbauday/FPL-Elo-Insights/tree/main/data/2026-2027/By%20Tournament/Premier%20League",
-    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv"
+    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
+    "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/england.premier-league.csv.zip",
+    "https://www.football-data.co.uk/mmz4281/2021/E0.csv"
   ],
   "target": "90-minute result, excluding extra time and penalties",
   "season_sources": {
-    "2021-22": "football-data.co.uk",
-    "2022-23": "football-data.co.uk",
-    "2023-24": "football-data.co.uk",
-    "2024-25": "football-data.co.uk",
-    "2025-26": "football-data.co.uk",
-    "2026-27": "FPL-Elo-Insights + open-matchday"
+    "2021-22": "football-data.co.uk + 11footy",
+    "2022-23": "football-data.co.uk + 11footy",
+    "2023-24": "football-data.co.uk + 11footy",
+    "2024-25": "football-data.co.uk + 11footy",
+    "2025-26": "football-data.co.uk + 11footy",
+    "2026-27": "FPL-Elo-Insights + open-matchday + 11footy",
+    "2020-21": "11footy"
   },
   "latest_match": "2026-12-20",
-  "retrieved_at": "2026-12-22T01:55:11.268773+00:00",
+  "retrieved_at": "2026-12-22T02:21:36.584884+00:00",
   "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
   "upstream_credit": [
     "https://fixturedownload.com",
     "https://www.openligadb.de"
   ],
-  "note": "Missing shot counts remain empty. Current Champions League results cover the league phase only."
+  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty. Current Champions League results cover the league phase only.",
+  "european_enrichment": {
+    "source": "11footy",
+    "source_url": "https://github.com/fm-devlab/11footy-dataset",
+    "release": "11footy-2026-11-10",
+    "archive_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/england.premier-league.csv.zip",
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "checksum_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/SHA256SUMS",
+    "license": "CC BY-NC 4.0 (credit 11footy)",
+    "reference_2020_21_url": "https://www.football-data.co.uk/mmz4281/2021/E0.csv",
+    "reference_sha256": "5afe63f69401457b8354eaacee24f9a3e520b3c3af6329564a9783e20d789c62",
+    "new_season": "2020-21",
+    "reference_verified_results": 380,
+    "new_matches": 380,
+    "filled_existing_cells_by_season": {
+      "home_shots": {},
+      "away_shots": {},
+      "home_possession": {
+        "2021-22": 351,
+        "2022-23": 293,
+        "2023-24": 370,
+        "2024-25": 368,
+        "2025-26": 380,
+        "2026-27": 100
+      },
+      "away_possession": {
+        "2021-22": 351,
+        "2022-23": 293,
+        "2023-24": 370,
+        "2024-25": 368,
+        "2025-26": 380,
+        "2026-27": 100
+      }
+    },
+    "new_match_stat_counts": {
+      "home_shots": 380,
+      "away_shots": 380,
+      "home_possession": 372,
+      "away_possession": 372
+    },
+    "verified_overlapping_matches": 2000,
+    "skipped_conflicting_scores": [],
+    "field_sources": {
+      "home_shots": "11footy official-report layer where available, otherwise live-feed layer",
+      "away_shots": "same as home_shots",
+      "home_possession": "11footy live-feed layer, percentage",
+      "away_possession": "same as home_possession"
+    },
+    "notes": "Existing populated scores and statistics are retained. All added 2020-21 results agree by fixture, date and regulation score with the reference. Existing match statistics are joined on exact fixture, date and score. Extra-time statistics and unrecorded/suspect fields remain empty.",
+    "license_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/LICENSE"
+  },
+  "csv_sha256": "f70ed5a609659a4493b194668d6d3035af0cb2dbef528abd32d117f5245d317a"
 }

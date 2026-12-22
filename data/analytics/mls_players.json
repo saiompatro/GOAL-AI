@@ -1,0 +1,232 @@
+{
+  "kind": "observed",
+  "source_url": "https://www.mlssoccer.com/stats/players/",
+  "competition_id": "MLS-COM-000001",
+  "season_index": {
+    "url": "https://stats-api.mlssoccer.com/competitions/MLS-COM-000001/seasons",
+    "sha256": "04fa4110574b908ded2377e4845f53ea16506a2063fb6620265da4d8f0bb3e4b",
+    "bytes": 1453,
+    "collected_at": "2026-12-22T02:23:04.122404+00:00"
+  },
+  "season_sources": {
+    "2021": {
+      "season_id": "MLS-SEA-0001K5",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K5/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "3d93c3b3a529f4526cbfb91e3fd664415f9bc7aea59e0d149a6b9d341b472d6d",
+          "bytes": 4200559,
+          "collected_at": "2026-12-22T02:19:51.526509+00:00",
+          "rows": 817
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 817,
+        "matched_clubs": 27,
+        "goals_including_own_goals": 1281,
+        "normalized_minutes": 906909,
+        "match_rows": 459,
+        "full_match_minutes": 908820
+      },
+      "feature_cutoff": "2021-11-07",
+      "excluded_missing_or_ambiguous_profile": 49
+    },
+    "2022": {
+      "season_id": "MLS-SEA-0001K6",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K6/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "daea6d847d3a4a0d9789466c07608d6c75db4f60d357d9f455fc13efa4bb2253",
+          "bytes": 4165404,
+          "collected_at": "2026-12-22T02:19:51.512582+00:00",
+          "rows": 810
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 810,
+        "matched_clubs": 28,
+        "goals_including_own_goals": 1409,
+        "normalized_minutes": 940045,
+        "match_rows": 476,
+        "full_match_minutes": 942480
+      },
+      "feature_cutoff": "2022-10-09",
+      "excluded_missing_or_ambiguous_profile": 54
+    },
+    "2023": {
+      "season_id": "MLS-SEA-0001K7",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K7/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "632e0b2938fe9a91083a78f60782b17bf8a2dfba14e25ef257250ee0fa58f63b",
+          "bytes": 5835129,
+          "collected_at": "2026-12-22T02:19:51.487348+00:00",
+          "rows": 959
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 959,
+        "matched_clubs": 29,
+        "goals_including_own_goals": 1359,
+        "normalized_minutes": 975084,
+        "match_rows": 493,
+        "full_match_minutes": 976140
+      },
+      "feature_cutoff": "2023-10-22",
+      "excluded_missing_or_ambiguous_profile": 49
+    },
+    "2024": {
+      "season_id": "MLS-SEA-0001K8",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K8/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "a5ada446f1a27e712d95568c32a68651afcc7f15317601860f0a4669b8b0f88b",
+          "bytes": 5784670,
+          "collected_at": "2026-12-22T02:19:51.458732+00:00",
+          "rows": 948
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 948,
+        "matched_clubs": 29,
+        "goals_including_own_goals": 1552,
+        "normalized_minutes": 974483,
+        "match_rows": 493,
+        "full_match_minutes": 976140
+      },
+      "feature_cutoff": "2024-10-20",
+      "excluded_missing_or_ambiguous_profile": 87
+    },
+    "2025": {
+      "season_id": "MLS-SEA-0001K9",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001K9/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "e23e5a184795032128c51fe5e4977c3d1f40c63eba2e7fbf4139d56607969460",
+          "bytes": 6183082,
+          "collected_at": "2026-12-22T02:19:51.722638+00:00",
+          "rows": 1013
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 1013,
+        "matched_clubs": 30,
+        "goals_including_own_goals": 1530,
+        "normalized_minutes": 1007650,
+        "match_rows": 510,
+        "full_match_minutes": 1009800
+      },
+      "feature_cutoff": "2025-10-19",
+      "excluded_missing_or_ambiguous_profile": 95
+    },
+    "2026": {
+      "season_id": "MLS-SEA-0001KA",
+      "requests": [
+        {
+          "url": "https://sportapi.mlssoccer.com/api/stats/players/competition/MLS-COM-000001/season/MLS-SEA-0001KA/order/goals/desc?pageSize=1200&page=1",
+          "sha256": "744ec4aeb364004e1096c8e501ada9116d93e55b18964f334c81ca2fa1771668",
+          "bytes": 6427353,
+          "collected_at": "2026-12-22T02:19:51.758855+00:00",
+          "rows": 1053
+        }
+      ],
+      "coverage": {
+        "player_club_rows": 1053,
+        "matched_clubs": 30,
+        "goals_including_own_goals": 1657,
+        "normalized_minutes": 1007730,
+        "match_rows": 510,
+        "full_match_minutes": 1009800
+      },
+      "feature_cutoff": "2026-11-08",
+      "excluded_missing_or_ambiguous_profile": 98
+    }
+  },
+  "profiles": {
+    "url_template": "https://stats-api.mlssoccer.com/players/{player_id}",
+    "requested_ids": 1910,
+    "successful_ids": 1875,
+    "inventory_sha256": "ab7224e57cefa3648a2d17414d64764a91672f9f2111e58c3913bbc50a0cc20f",
+    "inventory_format": "Sorted player ID, space, response SHA-256, newline-separated; includes confirmed unavailable profiles",
+    "first_collected_at": "2026-12-22T02:20:49.544172+00:00",
+    "last_collected_at": "2026-12-22T02:23:40.343860+00:00"
+  },
+  "match_validation_source": "MLS official Stats API + American Soccer Analysis (shots)",
+  "match_validation_sha256": "6090130c47796456658671212cc3770d2dc7bc1b56e90f7796b7af65940612f7",
+  "stat_fields": {
+    "normalized_player_minutes": "minutes",
+    "goals": "goals",
+    "assists": "assists",
+    "shots_at_goal_sum": "shots",
+    "assists_shot_at_goal": "shot_assists",
+    "passes_successful_sum": "passes_completed",
+    "defensive_clearances": "clearances",
+    "tackling_games_air_won": "aerial_duels_won"
+  },
+  "data_sha256": "851c617752c29be8f7980ce96c5aaf73d960d80ab259e24eb86a1b4ed7912c3e",
+  "source": "Official MLS player statistics and profiles + Transfermarkt via dcaribou",
+  "valuation_source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+  "valuation_inputs": [
+    {
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz",
+      "sha256": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403",
+      "bytes": 4389958
+    },
+    {
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/player_valuations.csv.gz",
+      "sha256": "608e32e5ad2231074f3505c469ad727be66d7e6efda6af918afd85379439631d",
+      "bytes": 7197935
+    }
+  ],
+  "features": [
+    "age",
+    "minutes",
+    "goals",
+    "assists"
+  ],
+  "seasons": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "identity_matching": "Exact birth date, normalized official profile or season name, and observed Transfermarkt valuation club matching an MLS appearance club within season or 90 days thereafter. Ambiguous crosswalks excluded; both source IDs retained.",
+  "target": "First recorded market valuation within 90 days after final regular-season match, requiring a positive value",
+  "linkage_coverage": {
+    "2021": {
+      "observed_profiles": 679,
+      "linked_identities": 413,
+      "rows_with_dated_target": 405
+    },
+    "2022": {
+      "observed_profiles": 713,
+      "linked_identities": 444,
+      "rows_with_dated_target": 442
+    },
+    "2023": {
+      "observed_profiles": 777,
+      "linked_identities": 514,
+      "rows_with_dated_target": 440
+    },
+    "2024": {
+      "observed_profiles": 715,
+      "linked_identities": 489,
+      "rows_with_dated_target": 487
+    },
+    "2025": {
+      "observed_profiles": 755,
+      "linked_identities": 599,
+      "rows_with_dated_target": 599
+    },
+    "2026": {
+      "observed_profiles": 781,
+      "linked_identities": 633,
+      "rows_with_dated_target": 0
+    }
+  },
+  "valuation_last_source_date": "2026-06-12",
+  "note": "Observed MLS regular-season 2021\u20132025 player statistics and date-aligned market valuations. Values are estimates. Ages at regular-season cutoff, first assists only. Historical club shown is the club with most minutes. Player positions come from the primary-club profile; its history entries are not dated. Players without verified identities or dated targets are excluded.",
+  "csv_sha256": "851c617752c29be8f7980ce96c5aaf73d960d80ab259e24eb86a1b4ed7912c3e",
+  "retrieved_at": "2026-12-22T02:24:22.586160+00:00"
+}

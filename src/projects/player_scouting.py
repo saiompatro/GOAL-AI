@@ -57,8 +57,8 @@ def train(save=True):
     from sklearn.neighbors import NearestNeighbors
     import joblib
 
-    df = latest_player_seasons(load_players())
-    df = df[df["position"] != "GK"]  # style similarity doesn't apply to keepers
+    df = latest_player_seasons(load_players(scouting=True))
+    df = df[(df["position"] != "GK") & (df["minutes"] >= 270)]
     df = _per90(df).reset_index(drop=True)
 
     scaler = StandardScaler()

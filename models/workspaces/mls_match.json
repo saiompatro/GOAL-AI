@@ -1,0 +1,21 @@
+{
+  "signature": {
+    "inputs": {
+      "data/analytics/mls_matches.csv": "6090130c47796456658671212cc3770d2dc7bc1b56e90f7796b7af65940612f7",
+      "data/analytics/mls_matches.json": "20ea26986b58ead24b64fa3d5cbad1d0a3b6aeb61871d9b0fee1907788e02f30",
+      "src/projects/analytics.py": "abbdb87a4000748eb368afef8c9c8b87b4d577050f295d9d9dc33bca6bfbcc15",
+      "src/projects/competitions.py": "f606ac4bc18944c40e3f61d23d87993fd6095eccc8bf6d45acf813d2b1baaa7d",
+      "src/projects/common.py": "b1af1556f364db0ac3d456d789eb7342e06add894e78c371891439578f606b48",
+      "src/projects/player_scouting.py": "c728dc86e8330caf8fb148ae675196cd85eea61d327e8aa7304533cbb55665c5",
+      "src/projects/model_store.py": "9b4ce703c9e42c149dce6c5273115450bcb6dbe9f8012bd4f0fb3ebe1cb709e0",
+      "src/projects/match_modeling.py": "ae59a968db34ba88bc72b758d61546263d3de2880b433d0fa7152ebe80b777d8"
+    },
+    "versions": {
+      "python": "3.13.18",
+      "sklearn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    }
+  },
+  "sha256": "499aff2907ef0b1f38a215065690c5aac0f065bd1b159a054202e67c6fafef7f"
+}

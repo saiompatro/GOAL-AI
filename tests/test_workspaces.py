@@ -51,6 +51,27 @@ class WorkspaceTests(unittest.TestCase):
         self.assertIsNot(analytics.player_model("premier-league")["model"], analytics.player_model("la-liga")["model"])
         self.assertEqual(self.client.get("/api/workspaces/la-liga/transfer", query_string={"player": "Bukayo Saka"}).status_code, 400)
 
+    def test_hub_totals_include_all_seven_competitions(self):
+        registry = self.client.get("/api/workspaces").json
+        self.assertEqual(len(registry), 7)
+        self.assertIn("mls", {league["slug"] for league in registry})
+        response = self.client.get("/api/workspaces/summary")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["matches"], sum(len(db.matches(slug)[0]) for slug in db.COMPETITIONS))
+        self.assertEqual(response.json["valuations"], sum(len(db.players(slug)[0]) for slug in db.COMPETITIONS))
+
+    def test_supplemental_stats_survive_refresh_only_for_confirmed_scores(self):
+        match = dict(date="2024-01-01", season="2023-24", home_team="A", away_team="B",
+                     home_score=1, away_score=0, neutral=0)
+        installed = pd.DataFrame([dict(match, home_shots=10, away_shots=5, home_possession=58, away_possession=42)])
+        fresh = pd.DataFrame([dict(match, home_shots=11)])
+        result, carried = refresh_data._retain_observed_stats(fresh, installed)
+        self.assertTrue(carried)
+        self.assertEqual(result.loc[0, ["home_shots", "away_shots", "home_possession", "away_possession"]].tolist(), [11, 5, 58, 42])
+        result, carried = refresh_data._retain_observed_stats(fresh.assign(home_score=2), installed)
+        self.assertFalse(carried)
+        self.assertTrue(pd.isna(result.loc[0, "away_possession"]))
+
     def test_features_do_not_see_current_or_future_results(self):
         original = pd.DataFrame([dict(date=f"2024-01-{day:02}", season="2023-24", home_team="A", away_team="B", home_score=1, away_score=0,
                                      home_shots=5, away_shots=2) for day in range(1, 13)])

@@ -7,10 +7,8 @@ machine-learning study on Premier League data:
     2. match_outcome   — random-forest / XGBoost: match features -> win/draw/loss
     3. player_scouting — nearest-neighbours + K-means: similar players & styles
 
-They all read from bundled data so they run with no API token; see
-`fetch_players.py` / `gen_player_data.py` for how the player table is produced,
-and `../fetch_club_results.py` for the match-results table (shared with the
-club-league match predictor).
+They read from bundled observed datasets so they run with no API token.
+See `prepare_player_data.py` for the audited player tables.
 """
 import os
 
@@ -32,17 +30,12 @@ STYLE_COLUMNS = ["goals", "assists", "shots", "key_passes",
                  "dribbles", "tackles", "interceptions"]
 
 
-def load_players():
-    """Return the player-season table as a pandas DataFrame.
-
-    Falls back to generating the bundled sample dataset the first time if it is
-    missing, so a fresh clone works without a separate build step.
-    """
-    import pandas as pd
-    if not os.path.exists(PLAYERS_CSV):
-        from projects import gen_player_data
-        gen_player_data.main()
-    return pd.read_csv(PLAYERS_CSV)
+def load_players(scouting=False):
+    """Read the audited Premier League snapshot for the standalone projects."""
+    from projects import competitions
+    loader = competitions.scout_players if scouting else competitions.players
+    frame, _ = loader("premier-league")
+    return frame
 
 
 def latest_player_seasons(df):

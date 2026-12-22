@@ -74,6 +74,16 @@ const sourceNote = (scout = false) => {
   const source = scout ? context.scout_source : context.player_source;
   return `<div class="data-note neutral"><span>◈</span><div><strong>Observed historical player data</strong> · ${esc(source.note)}<br><span class="notice-count"><a href="${esc(source.source_url || '#')}" target="_blank" rel="noopener noreferrer">${esc(source.source)}</a> · ${esc((source.seasons || []).join(', '))}</span></div></div>`;
 };
+const matchSourceNote = () => {
+  const source = context.match_source;
+  const url = source.source_url || source.url || source.urls?.[0];
+  const extra = source.shot_source || source.european_enrichment;
+  const links = [
+    [url, "Match source"],
+    [extra?.url || extra?.source_url, extra?.source],
+  ].filter(([href]) => href);
+  return `${esc(source.source)}${links.length ? `<br>${links.map(([href, title]) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`).join(" · ")}` : ""}${source.note ? `<br>${esc(source.note)}` : ""}`;
+};
 const plot = (kind, label) =>
   `<details class="chart-details"><summary>${esc(label)} ↗</summary><img class="chart-image" loading="lazy" src="/api/workspaces/${context.competition.slug}/plot/${kind}.png" alt="${esc(label)}"><a class="text-button" href="/api/workspaces/${context.competition.slug}/plot/${kind}.png" download>Download chart ↓</a></details>`;
 
@@ -87,7 +97,7 @@ function renderNav(slug) {
   document.querySelector("[data-home]").classList.toggle("active", !slug);
 }
 
-function hub() {
+function hub(summary) {
   document.title = "GOAL AI · Football analytics";
   $("breadcrumb").textContent = "Overview";
   $("content").innerHTML = `
@@ -95,7 +105,7 @@ function hub() {
       <div><h1>Football analytics, backed by data.</h1><p>Predict match outcomes, estimate player market values and discover statistically similar players with machine learning models evaluated on historical football data.</p>
         <div class="hero-actions"><a class="button" href="${link("premier-league", "matches")}">Try match prediction →</a><a class="button secondary" href="/world-cup">World Cup archive</a></div>
       </div>
-      <div class="hero-summary">${stat("Competitions", competitions.length, "European club football")}${stat("Club matches", "10,511", "Through December 2026")}${stat("Player valuations", "14,695", "Observed records")}${stat("International results", "50,093", "World Cup and international")}</div>
+      <div class="hero-summary">${stat("Competitions", competitions.length, "Europe and North America")}${stat("Club matches", num(summary.matches), "Recorded results")}${stat("Player valuations", num(summary.valuations), "Observed records")}${stat("International results", num(summary.international), "World Cup and international")}</div>
     </section>
     <div class="section-heading"><div><h2>Explore competitions</h2><p>Choose a league to explore its match data and models.</p></div></div>
     <div class="competition-grid">${competitions.map((c) => `<a class="competition-card" href="${link(c.slug)}"><div class="card-top">${emblem(c)}${tag(c.region)}</div><h3>${esc(c.name)}</h3><div class="card-foot"><span>Open workspace</span><span class="go" aria-hidden="true">→</span></div></a>`).join("")}</div>
@@ -122,9 +132,10 @@ function preferredTeams() {
   const choose = (fragment) =>
     ts.find((t) => t.toLowerCase().includes(fragment));
   const home =
-    choose("arsenal") || choose("barcelona") || choose("madrid") || ts[0];
+    choose("arsenal") || choose("barcelona") || choose("madrid") || choose("inter miami") || ts[0];
   const away =
     choose("chelsea") ||
+    (context.competition.slug === "mls" && (choose("los angeles fc") || choose("lafc"))) ||
     (choose("madrid") !== home && choose("madrid")) ||
     ts.find((t) => t !== home);
   return [home, away];
@@ -144,7 +155,7 @@ function overviewPage() {
     )
     .join(
       "",
-    )}<p class="caption-note">Historical results · ${esc(context.match_source.source)}</p></section></div>
+    )}<p class="caption-note">Historical results · ${matchSourceNote()}</p></section></div>
   <div class="section-heading"><div><h2>Analysis tools</h2></div></div>
   <div class="tool-grid">${[
     [
@@ -186,7 +197,7 @@ function overviewPage() {
 
 function matchPage() {
   const [home, away] = preferredTeams();
-  return `${leagueShell("matches")}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>The match-up</h2>${tag("90 MIN")}</div><form id="match-form"><div class="field"><label for="home-team">Home team</label><select id="home-team">${options(context.teams, home)}</select></div><div class="field"><label for="away-team">Away team</label><select id="away-team">${options(context.teams, away)}</select></div>${context.competition.slug === "champions-league" ? '<label class="check-field"><input id="neutral" type="checkbox">Neutral venue / final</label>' : ""}<button class="button full" type="submit">Predict match <span>↗</span></button></form><div class="divider"></div><div class="eyebrow">Model inputs</div><p class="desc">Models compete on an earlier validation season. Features use rolling form, goals, and Elo strength, with observed shots when enough historical coverage exists.</p><p class="caption-note">${esc(context.match_source.source)}<br>Through ${context.summary.through}<br>Unseen ${context.summary.latest_season} matches are used for evaluation.</p><p class="caption-note">This is a hypothetical fixture using the latest recorded form. A knockout prediction covers 90 minutes, not qualification.</p></section><div id="tool-result" class="result-stack" aria-live="polite">${empty("Match prediction", "Choose two teams to see their probabilities, recent form, and the model’s track record.")}</div></div>
+  return `${leagueShell("matches")}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>The match-up</h2>${tag("90 MIN")}</div><form id="match-form"><div class="field"><label for="home-team">Home team</label><select id="home-team">${options(context.teams, home)}</select></div><div class="field"><label for="away-team">Away team</label><select id="away-team">${options(context.teams, away)}</select></div>${context.competition.slug === "champions-league" ? '<label class="check-field"><input id="neutral" type="checkbox">Neutral venue / final</label>' : ""}<button class="button full" type="submit">Predict match <span>↗</span></button></form><div class="divider"></div><div class="eyebrow">Model inputs</div><p class="desc">Models compete on an earlier validation season. Features use rolling form, goals, and Elo strength, with observed shots and possession when sufficient historical coverage exists.</p><p class="caption-note">${matchSourceNote()}<br>Through ${context.summary.through}<br>Unseen ${context.summary.latest_season} matches are used for evaluation.</p><p class="caption-note">This is a hypothetical fixture using the latest recorded form. A knockout prediction covers 90 minutes, not qualification.</p></section><div id="tool-result" class="result-stack" aria-live="polite">${empty("Match prediction", "Choose two teams to see their probabilities, recent form, and the model’s track record.")}</div></div>
   <section class="panel spaced"><div class="panel-head"><h2>Upcoming fixtures</h2>${tag(context.fixtures ? "Snapshot" : "Unavailable")}</div>${
     context.fixtures?.matches?.length
       ? `<p class="desc">${esc(context.fixtures.source || "football-data.org")} · refreshed ${esc(context.fixtures.retrieved_at.slice(0, 10))}. Select matching teams above to analyse a fixture.</p><div class="fixture-list">${context.fixtures.matches
@@ -286,6 +297,8 @@ function playerPicker(scout = false) {
   const initial =
     players.find((p) => p.player === "Bukayo Saka") ||
     players.find((p) => p.player === "Lamine Yamal") ||
+    players.find((p) => p.player === "Lionel Messi") ||
+    players.find((p) => p.player === "Leo Messi") ||
     players[0];
   return `<div class="field"><label for="player-search">Search a player</label><input id="player-search" list="player-options" value="${esc(initial?.player || "")}" autocomplete="off" required><datalist id="player-options">${players.map((p) => `<option value="${esc(p.player)}">${esc(p.team)} · ${p.position}</option>`).join("")}</datalist></div>`;
 }
@@ -457,7 +470,14 @@ async function navigate() {
   renderNav(slug);
   if (!slug) {
     context = null;
-    hub();
+    $("content").innerHTML = loading("Opening competition hub…");
+    try {
+      const summary = await api("/api/workspaces/summary");
+      if (revision === routeVersion) hub(summary);
+    } catch (e) {
+      if (revision === routeVersion)
+        $("content").innerHTML = `<div class="error" role="alert">${esc(e.message)} Reload this page to reconnect.</div>`;
+    }
     return;
   }
   $("content").innerHTML = loading("Opening competition workspace…");

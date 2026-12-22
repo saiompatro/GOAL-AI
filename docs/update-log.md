@@ -131,3 +131,11 @@ Next in rotation: **Serie A**.
 - Refreshed the [international archive](../data/international_source.json) through November 17 with all 104 World Cup fixtures completed.
 - Benchmarked four chronological match candidates and four valuation candidates, selected on an earlier season; regenerated all workspace, club, and international model artifacts.
 - Added same-date leakage and incremental refresh regression coverage and automated test workflow.
+
+## 2026-12-22 — Major League Soccer and European enrichment
+
+- Added MLS as the seventh competition workspace with 2,941 official regular-season results from 2021–2026, 2,929 corroborated American Soccer Analysis shot-count pairs and 198 confirmed 2027 Sprint Season fixtures.
+- Prepared 2,373 date-aligned MLS player valuation records and 781 observed 2026 scouting profiles using official player statistics and profiles plus the pinned Transfermarkt-derived valuations. Source URLs, linkage coverage and checksums accompany the datasets. See the [MLS player data audit](mls-player-audit.md).
+- Added 1,951 corroborated 2020–21 European fixtures and filled 21,210 previously missing shot and possession fields across all six European competitions. Verified and corrected two Champions League regulation scores against UEFA reports. See the [European data audit](european-data-audit.md).
+- Removed synthetic fallback data from the standalone player-stat loader and removed reconstructed shot and possession proxies from the standalone match-outcome project.
+- Rebuilt and validated all 21 workspace model artifacts. The MLS held-out match model achieves 48.6% accuracy and 1.047 log loss, and its player valuation model has €0.93m MAE.

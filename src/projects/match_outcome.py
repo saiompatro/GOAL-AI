@@ -1,7 +1,7 @@
 """Project 2 — Match outcome predictor.
 
 Take historical Premier League match data and give the model features like
-goals scored, goals conceded, shots, possession, home-field advantage and
+goals scored, goals conceded, home-field advantage and
 recent form, then train a random-forest / XGBoost classifier to predict whether
 the home team will win, draw or lose. Backtest it on a held-out span of seasons
 and see how often it actually gets the result right.
@@ -9,12 +9,8 @@ and see how often it actually gets the result right.
 Tech stack: pandas, scikit-learn, XGBoost (optional — falls back to
 GradientBoosting if not installed), matplotlib.
 
-The bundled data (data/club/premier_league_results.csv) has final scores only,
-so shots and possession are reconstructed as rolling per-team proxies (a team
-that scores and concedes at a certain rate shoots / holds the ball roughly
-accordingly) — the model still learns from real, dated match outcomes with no
-lookahead. Swap in a richer feed (e.g. football-data.co.uk shots/possession
-columns) and the same feature names carry through.
+The bundled data (data/club/premier_league_results.csv) has final scores only.
+The standalone model derives its form features from those dated results.
 
 CLI:
     python -m projects.match_outcome            # train + walk-forward backtest
@@ -29,8 +25,6 @@ MODEL_PATH = os.path.join(MODELS_DIR, "match_outcome.joblib")
 FEATURES = [
     "home_form_ppg", "away_form_ppg",
     "home_gf_avg", "home_ga_avg", "away_gf_avg", "away_ga_avg",
-    "home_shots_avg", "away_shots_avg",
-    "home_poss_avg", "away_poss_avg",
     "form_ppg_diff", "gd_form_diff", "home_advantage",
 ]
 CLASSES = ["home_win", "draw", "away_win"]
@@ -59,11 +53,6 @@ def build_features(window=6):
         h_ppg, a_ppg = agg(h, "pts", 1.3), agg(a, "pts", 1.3)
         h_gf, h_ga = agg(h, "gf", 1.3), agg(h, "ga", 1.3)
         a_gf, a_ga = agg(a, "gf", 1.3), agg(a, "ga", 1.3)
-        # shots / possession proxies from scoring rates (real feeds slot in here)
-        h_shots, a_shots = 8 + h_gf * 3.2 + h_ga * 0.6, 8 + a_gf * 3.2 + a_ga * 0.6
-        h_poss = 50 + (h_gf - h_ga) * 4 - (a_gf - a_ga) * 4
-        a_poss = 100 - h_poss
-
         if h["pts"] and a["pts"]:  # only rows with real history become training data
             rows.append({
                 "date": r.date, "season": r.season,
@@ -71,8 +60,6 @@ def build_features(window=6):
                 "home_form_ppg": h_ppg, "away_form_ppg": a_ppg,
                 "home_gf_avg": h_gf, "home_ga_avg": h_ga,
                 "away_gf_avg": a_gf, "away_ga_avg": a_ga,
-                "home_shots_avg": h_shots, "away_shots_avg": a_shots,
-                "home_poss_avg": h_poss, "away_poss_avg": a_poss,
                 "form_ppg_diff": h_ppg - a_ppg,
                 "gd_form_diff": (h_gf - h_ga) - (a_gf - a_ga),
                 "home_advantage": 1.0,
@@ -183,19 +170,15 @@ def predict(home, away):
     def side(row, team):
         if row["home_team"] == team:
             return dict(ppg=row["home_form_ppg"], gf=row["home_gf_avg"],
-                        ga=row["home_ga_avg"], shots=row["home_shots_avg"],
-                        poss=row["home_poss_avg"])
+                        ga=row["home_ga_avg"])
         return dict(ppg=row["away_form_ppg"], gf=row["away_gf_avg"],
-                    ga=row["away_ga_avg"], shots=row["away_shots_avg"],
-                    poss=row["away_poss_avg"])
+                    ga=row["away_ga_avg"])
 
     h, a = side(hr, home), side(ar, away)
     feat = {
         "home_form_ppg": h["ppg"], "away_form_ppg": a["ppg"],
         "home_gf_avg": h["gf"], "home_ga_avg": h["ga"],
         "away_gf_avg": a["gf"], "away_ga_avg": a["ga"],
-        "home_shots_avg": h["shots"], "away_shots_avg": a["shots"],
-        "home_poss_avg": h["poss"], "away_poss_avg": a["poss"],
         "form_ppg_diff": h["ppg"] - a["ppg"],
         "gd_form_diff": (h["gf"] - h["ga"]) - (a["gf"] - a["ga"]),
         "home_advantage": 1.0,

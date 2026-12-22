@@ -107,3 +107,7 @@ Other inspected sources include [StatsBomb open data](https://github.com/hudl/op
 3. For UCL, expose the basic observed features until a complete advanced dataset or API feed is verified. Do not invent missing advanced fields or silently substitute domestic performance for UCL performance.
 4. Retain the real match datasets already installed. Odds API prices can provide an additional benchmark or pre-match feature, with timestamps restricted to information available before kickoff.
 5. Retrain, evaluate on later seasons and display precise source/season labels. The demo notice has been replaced with the provenance of the installed observed data.
+
+## MLS extension
+
+The December 2026 MLS workspace uses an independent official league player-statistics pipeline and the same pinned market-valuation source for identity-verified, date-aligned target records. Its coverage, field definitions, checksums and limitations are documented in the [MLS player data audit](mls-player-audit.md).

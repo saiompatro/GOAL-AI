@@ -1,6 +1,6 @@
 # Competition workspace reference
 
-This guide describes the competition workspaces introduced in the current GOAL AI application: Premier League, La Liga, Champions League, Serie A, Bundesliga, and Ligue 1. It supplements the [README](../README.md) and the [player data audit](player-data-audit.md).
+This guide describes the competition workspaces in GOAL AI, including Premier League, La Liga, Champions League, Serie A, Bundesliga, Ligue 1 and Major League Soccer (MLS). It supplements the [README](../README.md) and the [player data audit](player-data-audit.md).
 
 ## Architecture
 
@@ -35,6 +35,7 @@ The original World Cup page remains at `/world-cup`. The root path is now the co
 | Route | Method | Purpose |
 | --- | --- | --- |
 | `/api/workspaces` | GET | Competition registry and display metadata |
+| `/api/workspaces/summary` | GET | Aggregate counts from the installed match and valuation datasets |
 | `/api/workspaces/<slug>` | GET | Overview data, current installed player snapshots, six-game form summary, teams, source metadata, and optional future fixtures |
 | `/api/workspaces/<slug>/transfer?player=<name>` | GET | Held-out estimate for a listed player |
 | `/api/workspaces/<slug>/transfer` | POST | Custom profile estimate; send numeric model fields and `position` |
@@ -55,7 +56,7 @@ Each competition has three independent datasets in `data/analytics/`:
 | `_players.csv` | Observed player-season statistics with dated valuation target | `_players.json` |
 | `_scouting.csv` | Observed scouting profile snapshot | `_scouting.json` |
 
-The companion JSON records source, source URL, scope, seasons, features, retrieval time, and applicable caveats. The application fails clearly if the observed player or scouting CSV and metadata are missing; it never fabricates a player fallback.
+The companion JSON records source, source URL, scope, seasons, features, retrieval time, and applicable caveats. The application fails clearly if the observed player or scouting CSV and metadata are missing. MLS calendar seasons use the four-digit year through the 2027 Sprint Season, while European seasons use `YYYY-YY`.
 
 ### Valuation inputs
 
@@ -63,7 +64,7 @@ Prepared valuation datasets have a stable player identifier plus `player`, `team
 
 ### Scouting inputs
 
-Scouting uses the latest installed season and only outfield players with at least 270 minutes. Domestic leagues use goals, assists, shots, key passes, dribbles, tackles, and interceptions per 90. UCL exposes only goals and assists per 90; consumers should treat its results as basic attacking comparison rather than a full cross-position scouting model.
+Scouting uses the latest installed season and only outfield players with at least 270 minutes. European domestic leagues use goals, assists, shots, key passes, dribbles, tackles and interceptions per 90. MLS uses official goals, first assists, shots, shot assists, completed passes, clearances and aerial duels won per 90. UCL exposes goals and assists per 90, supporting basic attacking comparison.
 
 ## Model behaviour
 
@@ -73,7 +74,7 @@ The transfer model selects between linear regression and degree-two polynomial r
 
 ### Match outcomes
 
-Match modeling compares the rolling-form random forest against Elo-enhanced logistic regression, random forest, and histogram boosting. The algorithm with lowest log loss on the preceding season is selected. Features use only earlier dates and include Elo, six-game rolling form, goals, venue, and observed shots where the training period has sufficient coverage. The newest season is held out for evaluation; the serving model is then refit on recorded history. Missing statistics stay missing in the dataset.
+Match modeling compares the rolling-form random forest against Elo-enhanced logistic regression, random forest, and histogram boosting. The algorithm with lowest log loss on the preceding season is selected. Features use only earlier dates and include Elo, six-game rolling form, goals, venue, and observed shots and possession where the training period has sufficient coverage. The newest season is held out for evaluation, and the serving model is then refit on recorded history. Missing statistics stay missing in the dataset.
 
 UCL extra-time and penalty outcomes are converted to regulation-time targets. Finals are labelled neutral. The returned metrics include accuracy, log loss, Brier score, home-win and probability baselines, a confusion matrix, held-out permutation importance, and train/test time boundaries.
 
@@ -102,13 +103,27 @@ python src/projects/refresh_data.py all --open-matchday --years 2026
 python src/projects/refresh_data.py premier-league --years 2023 2024 2025
 ```
 
-The explicit `--open-matchday` mode refreshes all current club competitions from the attributed open-matchday compilation, preserving earlier seasons and rejecting conflicting overlapping scores. The legacy historical download mode uses football-data.co.uk. When that host is unreachable, `refresh_data.py` keeps every season installed from it as it is and fills the rest from a fallback feed:
+The explicit `--open-matchday` mode refreshes the six European competitions from the attributed open-matchday compilation, preserving earlier seasons and rejecting conflicting overlapping scores. For MLS it calls the official MLS results pipeline. The European historical download mode uses football-data.co.uk. When that host is unreachable, `refresh_data.py` keeps every season installed from it as it is and fills the rest from a fallback feed:
 
 - **Premier League:** [FPL-Elo-Insights](https://github.com/olbauday/FPL-Elo-Insights) (`src/projects/fpl_insights.py`), read from `raw.githubusercontent.com`, refreshed upstream twice a day, with scores and total shots. Against the installed football-data.co.uk 2025-26 season it agrees on all 380 fixtures and dates, 379 scores and 98.5% of shot counts. Its rows replace scores-only rows for the same fixture; if the two disagree on a score the refresh stops.
 - **Current domestic seasons:** [open-matchday](https://github.com/oladeeayo/open-matchday) (`src/projects/open_matchday.py`), read from `raw.githubusercontent.com`, refreshed upstream daily, with scores and total shots for the season in progress only. It cannot be checked against an earlier installed season; the refresh stops if it disagrees with an installed score. Its data is free for non-commercial use with attribution. It also supplies upcoming fixtures for all six club workspaces when no football-data.org token is set.
 - **La Liga, Serie A (and the Premier League and Bundesliga as a last resort):** OpenFootball `football.json` (`src/projects/openfootball.py`). Those rows have scores but no shots, so the rolling shot features for the affected teams are empty and the model's median imputer is used for them until fuller records are downloaded.
 
 An unmapped club stops the refresh in either feed. `_matches.json` lists `season_sources` and `latest_match`.
+
+The separately attributed 11footy enrichment adds the 2020–21 season to all six European datasets and supplies observed shots and possession for corroborated historical fixtures. Run `python src/projects/enrich_european_matches.py all` to reproduce it. See the [European data audit](european-data-audit.md).
+
+MLS regular season results and fixtures are fetched from the public JSON feed behind the [official MLS schedule](https://www.mlssoccer.com/schedule/scores). The downloader discovers season IDs and paginates the schedule, validates completed results against official standings, and records provider match/club IDs, UTC kickoff times and response checksums. Playoff matches and shootouts are outside the regular-season outcome model. To refresh:
+
+```bash
+python src/projects/refresh_data.py mls --years 2021 2022 2023 2024 2025 2026
+python src/projects/refresh_data.py mls --fixtures --years 2027
+python src/projects/mls_players.py --download
+```
+
+The MLS importer cross-checks American Soccer Analysis shot counts against exact league fixture dates, clubs and scores. The official player-statistics scraper builds independent valuation and scouting snapshots. It consumes completed season statistics and retains sourced identities and value dates. Use `python src/projects/mls_players.py --refresh` to refetch the official season statistics and index. See the [MLS player data audit](mls-player-audit.md).
+
+The [2027 Sprint Season](https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule) is a separate transitional schedule. MLS has announced a change to a summer-to-spring calendar from 2027–28, so future season windows must be handled according to the provider's season definitions.
 
 The Premier League also has an availability snapshot (injured, doubtful and suspended players, from the same repository):
 
@@ -137,10 +152,11 @@ python src/projects/refresh_data.py bundesliga --players path/to/observed.csv --
 
 ### Rebuild audited player datasets
 
-The pinned source manifest and data checksums are explained in [the player data audit](player-data-audit.md). Run:
+The pinned European source manifest and data checksums are explained in [the player data audit](player-data-audit.md). Run:
 
 ```bash
 python src/projects/prepare_player_data.py --download
+python src/projects/mls_players.py --download
 python src/projects/train_workspaces.py
 ```
 
