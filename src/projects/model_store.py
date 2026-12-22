@@ -19,7 +19,7 @@ def signature(slug, kind):
     path = db.DATA / f"{db.config(slug)['key']}_{dataset}.csv"
     files = [path, path.with_suffix(".json")]
     files += [db.ROOT / "src/projects" / name for name in
-              ("analytics.py", "competitions.py", "common.py", "player_scouting.py", "model_store.py")]
+              ("analytics.py", "competitions.py", "common.py", "player_scouting.py", "model_store.py", "match_modeling.py")]
     # Git may convert text line endings on Windows; that does not change a model input.
     checksums = {str(p.relative_to(db.ROOT)).replace("\\", "/"):
                  hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in files}

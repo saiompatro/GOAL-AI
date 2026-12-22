@@ -55,17 +55,17 @@ def main():
     mae_a = np.abs(ga.predict(Xte) - df.loc[~cut, "away_goals"]).mean()
     print(f"goals MAE: home {mae_h:.2f}, away {mae_a:.2f}")
 
-    # refit on everything for production
-    clf.fit(X, y); gh.fit(X, df["home_goals"]); ga.fit(X, df["away_goals"])
-    joblib.dump({"clf": clf, "goals_home": gh, "goals_away": ga,
-                 "features": FEATURES}, os.path.join(MODELS, "fifa_model.joblib"))
-
     imp = {}
     from sklearn.inspection import permutation_importance
     r = permutation_importance(clf, Xte, yte, n_repeats=3, random_state=0)
     for f, v in sorted(zip(FEATURES, r.importances_mean), key=lambda x: -x[1]):
         imp[f] = round(float(v), 4)
         print(f"  importance {f:12s} {v:+.4f}")
+    # refit on everything for production
+    clf.fit(X, y); gh.fit(X, df["home_goals"]); ga.fit(X, df["away_goals"])
+    joblib.dump({"clf": clf, "goals_home": gh, "goals_away": ga,
+                 "features": FEATURES}, os.path.join(MODELS, "fifa_model.joblib"))
+
     json.dump({"test_accuracy": acc, "test_logloss": ll, "baseline_home": base_mode,
                "baseline_elo": acc_elo, "mae_home": mae_h, "mae_away": mae_a,
                "n_test": int(len(yte)), "importance": imp},

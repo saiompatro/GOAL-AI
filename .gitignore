@@ -42,3 +42,9 @@ data/raw/player_sources/
 
 # stale snapshot, only used as a fallback by fetch_squads_api.py
 data/squads_wikipedia_backup.csv
+
+# Runtime logs and local environments
+*.log
+.venv*/
+.pytest_cache/
+.DS_Store

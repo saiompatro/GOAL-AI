@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/martj42/international_results",
+  "license": "CC0-1.0",
+  "revision": "ca84241bb3eed854a1956a2fab442fe4daad40dd",
+  "retrieved_at": "2026-12-22T01:58:44.587002+00:00",
+  "files": {
+    "results": {
+      "url": "https://raw.githubusercontent.com/martj42/international_results/ca84241bb3eed854a1956a2fab442fe4daad40dd/results.csv",
+      "rows": 50093,
+      "sha256": "c1773d3e75629ceaa8215f09173f00a9053c04ecfb6bd1beb0b76080b1528dfb",
+      "through": "2026-11-17"
+    },
+    "shootouts": {
+      "url": "https://raw.githubusercontent.com/martj42/international_results/ca84241bb3eed854a1956a2fab442fe4daad40dd/shootouts.csv",
+      "rows": 734,
+      "sha256": "15b2015cbdf8c4cb35f1a529e7769ee8ef2314ba575cb036512a3f49e993d23e",
+      "through": "2026-10-05"
+    },
+    "goalscorers": {
+      "url": "https://raw.githubusercontent.com/martj42/international_results/ca84241bb3eed854a1956a2fab442fe4daad40dd/goalscorers.csv",
+      "rows": 47914,
+      "sha256": "e02b25cfcad3fca9af79a5cf075c33a6875416d6d80e5ab42514535cb0d639fe",
+      "through": "2026-07-19"
+    }
+  },
+  "world_cup_matches": 104,
+  "score_definition": "Full-time score including extra time, excluding shootouts."
+}

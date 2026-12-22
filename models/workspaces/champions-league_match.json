@@ -1,20 +1,21 @@
 {
   "signature": {
     "inputs": {
-      "data/analytics/champions_league_matches.csv": "8f4fb887c3a93c018e7d8a5b881b54b8c871ef4eed5ee70db1322193eb2e9f5e",
-      "data/analytics/champions_league_matches.json": "cdae80bf095883d257d739f496aea64e25a189a13bd9ed4ded272c0cb761d305",
-      "src/projects/analytics.py": "78db6dab4b8161936b425fb9ee5a0748d6905aa13e68e51fb64e97d900430402",
-      "src/projects/competitions.py": "2b59f24904187f04595b2e381d10ee1dc94c68442523a53d3406b1eb09094a82",
+      "data/analytics/champions_league_matches.csv": "9f4510815c267b3c804c0bd2eb8f8c8a750fc426f6130c6dd5a4f48293215e39",
+      "data/analytics/champions_league_matches.json": "fe48d5c89532f8a018c1dc8652bdee2769d5059d8347b9ed20e5e0066351a799",
+      "src/projects/analytics.py": "82d9fe33d1b17f5a93df10c8f37ba555bd3881129a8dcc4b8d1565c2c38b83f2",
+      "src/projects/competitions.py": "6a40b7d2fb05a10f7b980386a38389d53aab5b03dc4686b54f50bd474d436253",
       "src/projects/common.py": "3047d058b604e3d82f5b91bdf6a66520c6789fd78596344a2583fa172691fd11",
       "src/projects/player_scouting.py": "4ba1c1c48e44f162004820032e5bce954e76b1e5d7a8b95aa9ea56804086f113",
-      "src/projects/model_store.py": "1a6c10bbb1344acc3f0fa23cefceb4b7508bbaf5bd9843c293b0db30f5289198"
+      "src/projects/model_store.py": "9b4ce703c9e42c149dce6c5273115450bcb6dbe9f8012bd4f0fb3ebe1cb709e0",
+      "src/projects/match_modeling.py": "ae59a968db34ba88bc72b758d61546263d3de2880b433d0fa7152ebe80b777d8"
     },
     "versions": {
-      "python": "3.14.3",
-      "sklearn": "1.9.1",
-      "numpy": "2.4.4",
-      "pandas": "3.0.2"
+      "python": "3.13.18",
+      "sklearn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
     }
   },
-  "sha256": "7415d2194c0c685e702752e7200ec8c746865c17057abc63111537f755f6e69f"
+  "sha256": "5066f5e24d363b7c6cd8882d14cce821f8f1579de5c27cc5a4ec1bacca006b3f"
 }

@@ -1,13 +1,29 @@
 {
   "kind": "historical",
-  "source": "OpenFootball",
+  "source": "OpenFootball + open-matchday",
   "urls": [
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2021-22/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2022-23/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2023-24/cl.txt",
     "https://raw.githubusercontent.com/openfootball/champions-league/master/2024-25/cl.txt",
-    "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt"
+    "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt",
+    "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/results_2627.csv"
   ],
   "target": "90-minute result, excluding extra time and penalties",
-  "retrieved_at": "2026-09-18T14:38:41.260599+00:00"
+  "retrieved_at": "2026-12-22T01:55:11.628678+00:00",
+  "season_sources": {
+    "2021-22": "OpenFootball",
+    "2022-23": "OpenFootball",
+    "2023-24": "OpenFootball",
+    "2024-25": "OpenFootball",
+    "2025-26": "OpenFootball",
+    "2026-27": "open-matchday"
+  },
+  "latest_match": "2026-12-09",
+  "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
+  "upstream_credit": [
+    "https://fixturedownload.com",
+    "https://www.openligadb.de"
+  ],
+  "note": "Missing shot counts remain empty. Current Champions League results cover the league phase only."
 }

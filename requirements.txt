@@ -1,33 +1,13 @@
-# Core — enough to run the app and the single-model pipeline
-# (features.py, train.py, squad_strength.py, predict.py, app.py).
-pandas
-numpy
-# Pinned floor: the committed models (models/fifa_model.joblib,
-# premier_league_model.joblib) are pickled with scikit-learn 1.9 — an older
-# version can't unpickle them ("No module named '_loss'"). Retrain with
-# `python train.py` / `python train_league.py` if you bump the major version.
-scikit-learn>=1.9,<2
-scipy
-requests
-flask
-joblib
-lxml          # Wikipedia squad scraping (fetch_squads.py)
-matplotlib    # project plots (transfer-value fit, confusion matrix, style map)
+# Python 3.13; exact core versions match the bundled model artifacts.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+Flask==3.1.3
+requests==2.34.2
+lxml==6.2.1
+matplotlib==3.11.2
 
-# Premier League projects (src/projects/) — optional extras.
-# The three projects run on the core stack above; these unlock the parts
-# their briefs call for:
-#   xgboost     # match-outcome project uses it if present, else falls back to
-#               # scikit-learn RandomForest (no code change needed)
-#   streamlit   # standalone player-scouting dashboard:
-#               #   streamlit run projects/streamlit_scouting.py
-
-# Optional — only needed to retrain the GPU ensemble (train_ensemble.py).
-# Install separately; most of these want CUDA. The app runs fine without them,
-# falling back to models/fifa_model.joblib.
-#   lightgbm
-#   xgboost
-#   catboost
-#   optuna
-#   torch
-#   tabpfn      # also requires a Prior Labs TABPFN_TOKEN
+# Optional: requirements-scouting.txt for the Streamlit dashboard.
+# Optional GPU ensemble: lightgbm, xgboost, catboost, optuna, torch, tabpfn.

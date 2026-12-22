@@ -6,12 +6,12 @@
     "https://raw.githubusercontent.com/olbauday/FPL-Elo-Insights/main/data/2026-2027/players.csv"
   ],
   "season": "2026-27",
-  "gameweek": 10,
+  "gameweek": 16,
   "counts": {
-    "injured": 59,
+    "injured": 75,
     "doubtful": 24,
-    "suspended": 3
+    "suspended": 9
   },
   "note": "Premier League availability flags (injured, doubtful, suspended) as published at the retrieval time. A snapshot, not a history; it is not an input to any model.",
-  "retrieved_at": "2026-11-15T17:57:50.999805+00:00"
+  "retrieved_at": "2026-12-22T01:57:11.173859+00:00"
 }

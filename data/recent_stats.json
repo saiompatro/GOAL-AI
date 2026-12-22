@@ -1,8 +1,8 @@
 {
- "_updated": "2026-06-24",
+ "_updated": "2026-12-21",
  "_window": [
-  "2026-06-10",
-  "2026-06-24"
+  "2026-07-05",
+  "2026-07-19"
  ],
  "_source": "live WC 2026 scores (data/wc_matches.json)",
  "_advanced": false,
@@ -10,40 +10,10 @@
   "FIFA World Cup 2026 (last 14 days)"
  ],
  "teams": {
-  "Algeria": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 4,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
   "Argentina": {
-   "matches": 2,
-   "goals": 5,
-   "ga": 0,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Australia": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Austria": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 3,
+   "matches": 4,
+   "goals": 8,
+   "ga": 5,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -52,18 +22,8 @@
   },
   "Belgium": {
    "matches": 2,
-   "goals": 1,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Bosnia and Herzegovina": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 5,
+   "goals": 5,
+   "ga": 3,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -71,28 +31,8 @@
    "xg_against": null
   },
   "Brazil": {
-   "matches": 2,
-   "goals": 4,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Canada": {
-   "matches": 2,
-   "goals": 7,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Cape Verde": {
-   "matches": 2,
-   "goals": 2,
+   "matches": 1,
+   "goals": 1,
    "ga": 2,
    "shots": null,
    "sot": null,
@@ -101,59 +41,9 @@
    "xg_against": null
   },
   "Colombia": {
-   "matches": 2,
-   "goals": 4,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Croatia": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 4,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Curaçao": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 7,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Czech Republic": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 3,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "DR Congo": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Ecuador": {
-   "matches": 2,
+   "matches": 1,
    "goals": 0,
-   "ga": 1,
+   "ga": 0,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -161,138 +51,8 @@
    "xg_against": null
   },
   "Egypt": {
-   "matches": 2,
-   "goals": 4,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "England": {
-   "matches": 2,
-   "goals": 4,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "France": {
-   "matches": 2,
-   "goals": 6,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Germany": {
-   "matches": 2,
-   "goals": 9,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Ghana": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 0,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Haiti": {
-   "matches": 2,
-   "goals": 0,
-   "ga": 4,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Iran": {
-   "matches": 2,
+   "matches": 1,
    "goals": 2,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Iraq": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 7,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Ivory Coast": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Japan": {
-   "matches": 2,
-   "goals": 6,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Jordan": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 5,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Mexico": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 0,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Morocco": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Netherlands": {
-   "matches": 2,
-   "goals": 7,
    "ga": 3,
    "shots": null,
    "sot": null,
@@ -300,10 +60,40 @@
    "xg_for": null,
    "xg_against": null
   },
-  "New Zealand": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 5,
+  "England": {
+   "matches": 4,
+   "goals": 12,
+   "ga": 9,
+   "shots": null,
+   "sot": null,
+   "possession": null,
+   "xg_for": null,
+   "xg_against": null
+  },
+  "France": {
+   "matches": 3,
+   "goals": 6,
+   "ga": 8,
+   "shots": null,
+   "sot": null,
+   "possession": null,
+   "xg_for": null,
+   "xg_against": null
+  },
+  "Mexico": {
+   "matches": 1,
+   "goals": 2,
+   "ga": 3,
+   "shots": null,
+   "sot": null,
+   "possession": null,
+   "xg_for": null,
+   "xg_against": null
+  },
+  "Morocco": {
+   "matches": 1,
+   "goals": 0,
+   "ga": 2,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -312,28 +102,8 @@
   },
   "Norway": {
    "matches": 2,
-   "goals": 7,
+   "goals": 3,
    "ga": 3,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Panama": {
-   "matches": 2,
-   "goals": 0,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Paraguay": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 4,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -341,69 +111,9 @@
    "xg_against": null
   },
   "Portugal": {
-   "matches": 2,
-   "goals": 6,
+   "matches": 1,
+   "goals": 0,
    "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Qatar": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 7,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Saudi Arabia": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 5,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Scotland": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Senegal": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 6,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "South Africa": {
-   "matches": 2,
-   "goals": 1,
-   "ga": 3,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "South Korea": {
-   "matches": 2,
-   "goals": 2,
-   "ga": 2,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -411,19 +121,9 @@
    "xg_against": null
   },
   "Spain": {
-   "matches": 2,
-   "goals": 4,
-   "ga": 0,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Sweden": {
-   "matches": 2,
+   "matches": 4,
    "goals": 6,
-   "ga": 6,
+   "ga": 1,
    "shots": null,
    "sot": null,
    "possession": null,
@@ -432,27 +132,7 @@
   },
   "Switzerland": {
    "matches": 2,
-   "goals": 5,
-   "ga": 2,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Tunisia": {
-   "matches": 2,
    "goals": 1,
-   "ga": 9,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Turkey": {
-   "matches": 2,
-   "goals": 0,
    "ga": 3,
    "shots": null,
    "sot": null,
@@ -461,29 +141,9 @@
    "xg_against": null
   },
   "United States": {
-   "matches": 2,
-   "goals": 6,
-   "ga": 1,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Uruguay": {
-   "matches": 2,
-   "goals": 3,
-   "ga": 3,
-   "shots": null,
-   "sot": null,
-   "possession": null,
-   "xg_for": null,
-   "xg_against": null
-  },
-  "Uzbekistan": {
-   "matches": 2,
+   "matches": 1,
    "goals": 1,
-   "ga": 8,
+   "ga": 4,
    "shots": null,
    "sot": null,
    "possession": null,

@@ -41,6 +41,44 @@ LEAGUES = {
     }),
 }
 
+# Canonical names match the existing competition datasets.
+LEAGUES.update({
+    "premier-league": ("ENG_1_premier-league", {name: name for name in (
+        "Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea", "Coventry",
+        "Crystal Palace", "Everton", "Fulham", "Hull", "Ipswich", "Leeds", "Liverpool", "Man City",
+        "Man United", "Newcastle", "Nott'm Forest", "Tottenham", "Sunderland")} | {"Man Utd": "Man United", "Spurs": "Tottenham"}),
+    "la-liga": ("ESP_1_la-liga", {
+        "Athletic Club": "Ath Bilbao", "Atlético de Madrid": "Ath Madrid", "CA Osasuna": "Osasuna",
+        "Celta": "Celta", "Deportivo Alavés": "Alaves", "Elche CF": "Elche", "FC Barcelona": "Barcelona",
+        "Getafe CF": "Getafe", "Levante UD": "Levante", "Málaga CF": "Malaga", "R. Racing Club": "Santander",
+        "RC Deportivo": "La Coruna", "RCD Espanyol de Barcelona": "Espanol", "Rayo Vallecano": "Vallecano",
+        "Real Betis": "Betis", "Real Madrid": "Real Madrid", "Real Sociedad": "Sociedad", "Sevilla FC": "Sevilla",
+        "Valencia CF": "Valencia", "Villarreal CF": "Villarreal"}),
+    "serie-a": ("ITA_1_serie-a", {name: name for name in (
+        "Atalanta", "Bologna", "Cagliari", "Como", "Fiorentina", "Frosinone", "Genoa", "Inter", "Juventus",
+        "Lazio", "Lecce", "Milan", "Monza", "Napoli", "Parma", "Roma", "Sassuolo", "Torino", "Udinese", "Venezia"
+    )} | {"Internazionale": "Inter"}),
+    "ligue-1": ("FRA_1_ligue-1", {
+        "AJ Auxerre": "Auxerre", "AS Monaco": "Monaco", "Angers SCO": "Angers", "ESTAC Troyes": "Troyes",
+        "FC Lorient": "Lorient", "Havre Athletic Club": "Le Havre", "LOSC Lille": "Lille", "Le Mans FC": "Le Mans",
+        "OGC Nice": "Nice", "Olympique Lyonnais": "Lyon", "Olympique de Marseille": "Marseille", "Paris FC": "Paris FC",
+        "Paris Saint-Germain": "Paris SG", "RC Lens": "Lens", "RC Strasbourg Alsace": "Strasbourg",
+        "Stade Brestois 29": "Brest", "Stade Rennais FC": "Rennes", "Stade Rennais": "Rennes", "Toulouse FC": "Toulouse"}),
+    "champions-league": ("UEFA_1_champions-league", {
+        "AEK Athens": "AEK Athens", "Arsenal": "Arsenal FC", "Aston Villa": "Aston Villa FC", "Atleti": "Club Atlético de Madrid",
+        "B. Dortmund": "Borussia Dortmund", "Barcelona": "FC Barcelona", "Bayern Munich": "FC Bayern München",
+        "Bayern München": "FC Bayern München", "Bodø/Glimt": "FK Bodø/Glimt", "Club Brugge": "Club Brugge KV",
+        "Como": "Como 1907", "Fenerbahce": "Fenerbahçe", "Fenerbahçe": "Fenerbahçe", "Feyenoord": "Feyenoord Rotterdam",
+        "Galatasaray": "Galatasaray SK", "Inter": "FC Internazionale Milano", "LASK": "LASK", "Leipzig": "RB Leipzig",
+        "Lens": "Racing Club de Lens", "Lille": "Lille OSC", "Liverpool": "Liverpool FC", "Man City": "Manchester City FC",
+        "Man Utd": "Manchester United FC", "Napoli": "SSC Napoli", "PSV": "PSV", "Paris": "Paris Saint-Germain FC",
+        "Porto": "FC Porto", "Real Betis": "Real Betis", "Real Madrid": "Real Madrid CF", "Roma": "AS Roma",
+        "S. Bratislava": "ŠK Slovan Bratislava", "Sabah": "Sabah FK", "Sabah FK": "Sabah FK", "Shakhtar": "FK Shakhtar Donetsk",
+        "Slavia Prague": "SK Slavia Praha", "Slavia Praha": "SK Slavia Praha", "Sporting CP": "Sporting Clube de Portugal",
+        "Stuttgart": "VfB Stuttgart", "Viking": "Viking FK", "Villarreal": "Villarreal CF"}),
+})
+
+
 
 def _code(year):
     return f"{year % 100:02}{(year + 1) % 100:02}"
@@ -74,6 +112,10 @@ def parse_results(slug, year, frame):
     name = _namer(slug)
     season = f"{year}-{str(year + 1)[-2:]}"
     rows = []
+    if slug == "champions-league":
+        # The feed contains duplicate ESPN listings. The league phase is regulation-time only.
+        frame = frame[frame["gw"].astype(str).isin([str(i) for i in range(1, 9)])]
+        frame = frame[frame.source == "fixturedl"]
     for match in frame.to_dict("records"):
         if pd.isna(match.get("ft_home")) or pd.isna(match.get("ft_away")):
             raise ValueError(f"open-matchday result without a score: {match.get('home')} v {match.get('away')}")
@@ -106,7 +148,8 @@ def parse_fixtures(slug, frame):
         matches.append(dict(utcDate=kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"), matchday=int(match["gw"]),
                             homeTeam={"name": name(match["home"])}, awayTeam={"name": name(match["away"])}))
     matches.sort(key=lambda m: m["utcDate"])
-    return matches
+    unique = {(m["matchday"], m["homeTeam"]["name"], m["awayTeam"]["name"]): m for m in matches}
+    return list(unique.values())
 
 
 def _read(slug, year, kind):

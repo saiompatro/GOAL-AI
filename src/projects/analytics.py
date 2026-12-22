@@ -1,5 +1,4 @@
 """Isolated, cached models for each competition. No synthetic match features."""
-from collections import defaultdict, deque
 from functools import lru_cache
 import threading
 
@@ -8,16 +7,15 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import accuracy_score, confusion_matrix, log_loss, mean_absolute_error, r2_score
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
 
 from projects import competitions as db
 from projects import model_store
+from projects.match_modeling import build_match_features, matchup, train_match
 from projects.common import FEATURE_COLUMNS
 from projects.player_scouting import _name_cluster
 
@@ -47,19 +45,43 @@ def _player_model(slug, revision):
         ("stats", StandardScaler(), numeric),
         ("position", OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False), ["position"]),
     ])
-    model = make_pipeline(preprocess, LinearRegression())
+    baseline = make_pipeline(preprocess, LinearRegression())
+    candidates = {"Linear regression": baseline}
+    expanded = ColumnTransformer([
+        ("stats", make_pipeline(StandardScaler(), PolynomialFeatures(degree=2, include_bias=False), StandardScaler()), numeric),
+        ("position", OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False), ["position"]),
+    ])
+    for alpha in (10, 100, 500):
+        candidates[f"Polynomial ridge (α={alpha})"] = make_pipeline(expanded, Ridge(alpha=alpha))
     last = sorted(df.season.unique())[-1]
     train, test = df[df.season < last], df[df.season == last]
     if "valuation_date" in train:
         train = train[train.valuation_date < test.feature_cutoff.min()]
     if len(train) < 20 or len(test) < 5:
         raise ValueError("Not enough observed player seasons for chronological evaluation")
-    model.fit(train[features], train.market_value_eur_m)
+    selected = "Linear regression"
+    scores = {}
+    if train.season.nunique() >= 2:
+        valid_season = train.season.max()
+        earlier, valid = train[train.season < valid_season], train[train.season == valid_season]
+        if "valuation_date" in earlier:
+            earlier = earlier[earlier.valuation_date < valid.feature_cutoff.min()]
+        if len(earlier) >= 20 and len(valid) >= 5:
+            for name, candidate in candidates.items():
+                candidate = clone(candidate).fit(earlier[features], earlier.market_value_eur_m)
+                values = np.maximum(0, candidate.predict(valid[features]))
+                scores[name] = mean_absolute_error(valid.market_value_eur_m, values)
+            selected = min(scores, key=scores.get)
+    model = clone(candidates[selected]).fit(train[features], train.market_value_eur_m)
+    reference_model = clone(baseline).fit(train[features], train.market_value_eur_m)
+    previous_mae = mean_absolute_error(test.market_value_eur_m, np.maximum(0, reference_model.predict(test[features])))
     predicted = np.maximum(0, model.predict(test[features]))
     metrics = {"mae_eur_m": round(mean_absolute_error(test.market_value_eur_m, predicted), 2),
                "r2": round(r2_score(test.market_value_eur_m, predicted), 3),
                "n_train": len(train), "n_test": len(test), "test_season": last,
-               "train_end": str(train.season.max()), "method": "Linear regression",
+               "train_end": str(train.season.max()), "method": selected,
+               "previous_model_mae_eur_m": round(previous_mae, 2),
+               "validation_mae_eur_m": {k: round(v, 3) for k, v in scores.items()},
                "baseline_mae_eur_m": round(mean_absolute_error(test.market_value_eur_m, np.full(len(test), train.market_value_eur_m.median())), 2),
                "features": features}
     evaluation = {"actual": test.market_value_eur_m.tolist(), "predicted": predicted.tolist()}
@@ -165,41 +187,6 @@ def scouting(slug, name, k=8, position=None):
     return {**record(ix), "matches": result, "clusters": groups, "features": b["features"], "provenance": b["provenance"]}
 
 
-def build_match_features(df, window=6):
-    """Only past observations enter training features; state includes the final game."""
-    optional = [stat for stat in ("shots", "possession") if all(f"{side}_{stat}" in df and df[f"{side}_{stat}"].notna().any() for side in ("home", "away"))]
-    history = defaultdict(lambda: deque(maxlen=window))
-    rows = []
-
-    def snapshot(team):
-        games = history[team]
-        out = {key: float(np.mean([g[key] for g in games])) if games else default
-               for key, default in [("form", 1.0), ("scored", 1.3), ("conceded", 1.3)]}
-        for key in optional:
-            values = [g[key] for g in games if pd.notna(g.get(key))]
-            out[key] = float(np.mean(values)) if values else np.nan
-        return out
-
-    def features(home, away, neutral):
-        h, a = snapshot(home), snapshot(away)
-        return {**{f"home_{k}": v for k, v in h.items()}, **{f"away_{k}": v for k, v in a.items()},
-                "home_advantage": 0.0 if neutral else 1.0}
-
-    df = df.sort_values("date", kind="stable")
-    for r in df.to_dict("records"):
-        home, away = r["home_team"], r["away_team"]
-        hs, aws = r["home_score"], r["away_score"]
-        target = 0 if hs > aws else 1 if hs == aws else 2
-        feat = features(home, away, bool(r.get("neutral", 0)))
-        if len(history[home]) >= 3 and len(history[away]) >= 3:
-            rows.append({**r, **feat, "target": target})
-        for team, side, gf, ga in ((home, "home", hs, aws), (away, "away", aws, hs)):
-            history[team].append({"form": 3 if gf > ga else 1 if gf == ga else 0, "scored": gf, "conceded": ga,
-                                  **{key: r.get(f"{side}_{key}", np.nan) for key in optional}})
-    names = [f"{side}_{key}" for side in ("home", "away") for key in ("form", "scored", "conceded", *optional)] + ["home_advantage"]
-    return pd.DataFrame(rows), names, {team: snapshot(team) for team in history}, history
-
-
 def match_model(slug):
     with _locks[slug]:
         return _match_model(slug, version(slug, "matches"))
@@ -211,35 +198,7 @@ def _match_model(slug, revision):
     if stored is not None:
         return stored
     df, provenance = db.matches(slug)
-    table, features, state, history = build_match_features(df)
-    seasons = sorted(table.season.unique())
-    if len(seasons) < 2:
-        raise ValueError("At least two seasons are needed for chronological evaluation")
-    holdout = seasons[-1]
-    train, test = table[table.season < holdout], table[table.season == holdout]
-    if len(train) < 30 or len(test) < 10:
-        raise ValueError("Not enough history for a reliable train/test split")
-    def new_model():
-        return make_pipeline(SimpleImputer(strategy="median"), RandomForestClassifier(
-            n_estimators=160, min_samples_leaf=8, max_depth=9, random_state=17, n_jobs=2))
-    clf = new_model().fit(train[features], train.target)
-    pred = clf.predict(test[features])
-    raw = clf.predict_proba(test[features])
-    proba = np.zeros((len(test), 3))
-    proba[:, clf.classes_.astype(int)] = raw
-    metrics = dict(accuracy=round(accuracy_score(test.target, pred), 3),
-                   baseline=round(float((test.target == 0).mean()), 3),
-                   log_loss=round(log_loss(test.target, proba, labels=[0, 1, 2]), 3),
-                   n_train=len(train), n_test=len(test), test_season=holdout,
-                   train_end=str(train.date.max()), test_start=str(test.date.min()),
-                   method="Random forest", confusion=confusion_matrix(test.target, pred, labels=[0, 1, 2]).tolist())
-    audit = test[["date", "home_team", "away_team", "target"]].copy()
-    audit["predicted"] = pred
-    audit["correct"] = audit.target == audit.predicted
-    served = new_model().fit(table[features], table.target)
-    return dict(clf=served, metrics=metrics, features=features, state=state, history=dict(history),
-                provenance=provenance, audit=audit.tail(15).to_dict("records"),
-                importance=sorted([{"feature": f, "importance": round(float(w), 3)} for f, w in zip(features, served[-1].feature_importances_)], key=lambda x: -x["importance"]))
+    return train_match(df, provenance)
 
 
 def outcome(slug, home, away, neutral=False):
@@ -249,7 +208,7 @@ def outcome(slug, home, away, neutral=False):
     if home not in b["state"] or away not in b["state"]:
         raise ValueError("Choose teams from this competition's match dataset")
     h, a = b["state"][home], b["state"][away]
-    feat = {**{f"home_{k}": v for k, v in h.items()}, **{f"away_{k}": v for k, v in a.items()}, "home_advantage": 0.0 if neutral else 1.0}
+    feat = matchup(h, a, neutral)
     raw = b["clf"].predict_proba(pd.DataFrame([feat])[b["features"]])[0]
     prob = {CLASSES[int(i)]: float(p) for i, p in zip(b["clf"].classes_, raw)}
     for label in CLASSES:

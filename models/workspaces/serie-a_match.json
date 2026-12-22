@@ -1,20 +1,21 @@
 {
   "signature": {
     "inputs": {
-      "data/analytics/serie_a_matches.csv": "9f5a8f011cc0229c18dc6f6124fbeb64218352d7424166ee304365a49da911ad",
-      "data/analytics/serie_a_matches.json": "4215b77117b36a439fede121382e2472d3f6c375448125792db07cb8f3791eab",
-      "src/projects/analytics.py": "78db6dab4b8161936b425fb9ee5a0748d6905aa13e68e51fb64e97d900430402",
-      "src/projects/competitions.py": "2b59f24904187f04595b2e381d10ee1dc94c68442523a53d3406b1eb09094a82",
+      "data/analytics/serie_a_matches.csv": "1804613bce884c044746ad0368c208322b54e4ac202c11d6fbcf314ada101a00",
+      "data/analytics/serie_a_matches.json": "55c7dcbd1ef1630943590d65c18040b0365d142846b18030269f75544097c373",
+      "src/projects/analytics.py": "82d9fe33d1b17f5a93df10c8f37ba555bd3881129a8dcc4b8d1565c2c38b83f2",
+      "src/projects/competitions.py": "6a40b7d2fb05a10f7b980386a38389d53aab5b03dc4686b54f50bd474d436253",
       "src/projects/common.py": "3047d058b604e3d82f5b91bdf6a66520c6789fd78596344a2583fa172691fd11",
       "src/projects/player_scouting.py": "4ba1c1c48e44f162004820032e5bce954e76b1e5d7a8b95aa9ea56804086f113",
-      "src/projects/model_store.py": "1a6c10bbb1344acc3f0fa23cefceb4b7508bbaf5bd9843c293b0db30f5289198"
+      "src/projects/model_store.py": "9b4ce703c9e42c149dce6c5273115450bcb6dbe9f8012bd4f0fb3ebe1cb709e0",
+      "src/projects/match_modeling.py": "ae59a968db34ba88bc72b758d61546263d3de2880b433d0fa7152ebe80b777d8"
     },
     "versions": {
       "python": "3.13.18",
-      "sklearn": "1.9.1",
-      "numpy": "2.5.4",
-      "pandas": "3.1.1"
+      "sklearn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
     }
   },
-  "sha256": "bb81c4cb6901b81a014da400d24f388897a977bf556f4744c555a52dc3d22f11"
+  "sha256": "fa1425dfe26659340ddf056b22cbc70b2a708cc2e93e09c9706fd4e1a310fccd"
 }

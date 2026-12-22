@@ -1,20 +1,21 @@
 {
   "signature": {
     "inputs": {
-      "data/analytics/la_liga_matches.csv": "efd2d5c256e7f8630f26eb6fa63707be8c1a0f9aa9aa50ea86d6a636856a360a",
-      "data/analytics/la_liga_matches.json": "e0e0bc704afb30f3a407842b89007943b31ebc6222bf45fc76861fa2dcb796f5",
-      "src/projects/analytics.py": "78db6dab4b8161936b425fb9ee5a0748d6905aa13e68e51fb64e97d900430402",
-      "src/projects/competitions.py": "2b59f24904187f04595b2e381d10ee1dc94c68442523a53d3406b1eb09094a82",
+      "data/analytics/la_liga_matches.csv": "a7782c5659ae30b5eb34a126efa0ade542cbc76a3ebc90e46057522d4e643857",
+      "data/analytics/la_liga_matches.json": "4868c1de3f90ef27abe740346f4fe8b6dc91ce8fe138dcd4c912dc6dbb75a257",
+      "src/projects/analytics.py": "82d9fe33d1b17f5a93df10c8f37ba555bd3881129a8dcc4b8d1565c2c38b83f2",
+      "src/projects/competitions.py": "6a40b7d2fb05a10f7b980386a38389d53aab5b03dc4686b54f50bd474d436253",
       "src/projects/common.py": "3047d058b604e3d82f5b91bdf6a66520c6789fd78596344a2583fa172691fd11",
       "src/projects/player_scouting.py": "4ba1c1c48e44f162004820032e5bce954e76b1e5d7a8b95aa9ea56804086f113",
-      "src/projects/model_store.py": "1a6c10bbb1344acc3f0fa23cefceb4b7508bbaf5bd9843c293b0db30f5289198"
+      "src/projects/model_store.py": "9b4ce703c9e42c149dce6c5273115450bcb6dbe9f8012bd4f0fb3ebe1cb709e0",
+      "src/projects/match_modeling.py": "ae59a968db34ba88bc72b758d61546263d3de2880b433d0fa7152ebe80b777d8"
     },
     "versions": {
       "python": "3.13.18",
-      "sklearn": "1.9.1",
-      "numpy": "2.5.4",
-      "pandas": "3.0.5"
+      "sklearn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
     }
   },
-  "sha256": "86e0a7447f5cd7a5b9b618cccefcadbe23c8080cac570bd394cbfbf2555f6981"
+  "sha256": "c44aaa1e01d599bfbe504bdfca073c0b67055a37ab117114bdefbadcdd22fca2"
 }

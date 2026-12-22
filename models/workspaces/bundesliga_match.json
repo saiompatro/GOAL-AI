@@ -1,20 +1,21 @@
 {
   "signature": {
     "inputs": {
-      "data/analytics/bundesliga_matches.csv": "9ed5052b8857802b020e34ce5c5ead8a61f9ac745a5d7780ca7e69cffed67e21",
-      "data/analytics/bundesliga_matches.json": "59e59ba4598271c03c6a041bc4074b0d85123ec47885e9fa10514119e81ac2c9",
-      "src/projects/analytics.py": "78db6dab4b8161936b425fb9ee5a0748d6905aa13e68e51fb64e97d900430402",
-      "src/projects/competitions.py": "2b59f24904187f04595b2e381d10ee1dc94c68442523a53d3406b1eb09094a82",
+      "data/analytics/bundesliga_matches.csv": "06e3c7cfac4f50b9e320f6c06c118d8977aff580348baed53fed2b172dd6da9e",
+      "data/analytics/bundesliga_matches.json": "af0109cd4940735fffb8d179bbafa9c5736caafe488e968c91e702302478d571",
+      "src/projects/analytics.py": "82d9fe33d1b17f5a93df10c8f37ba555bd3881129a8dcc4b8d1565c2c38b83f2",
+      "src/projects/competitions.py": "6a40b7d2fb05a10f7b980386a38389d53aab5b03dc4686b54f50bd474d436253",
       "src/projects/common.py": "3047d058b604e3d82f5b91bdf6a66520c6789fd78596344a2583fa172691fd11",
       "src/projects/player_scouting.py": "4ba1c1c48e44f162004820032e5bce954e76b1e5d7a8b95aa9ea56804086f113",
-      "src/projects/model_store.py": "1a6c10bbb1344acc3f0fa23cefceb4b7508bbaf5bd9843c293b0db30f5289198"
+      "src/projects/model_store.py": "9b4ce703c9e42c149dce6c5273115450bcb6dbe9f8012bd4f0fb3ebe1cb709e0",
+      "src/projects/match_modeling.py": "ae59a968db34ba88bc72b758d61546263d3de2880b433d0fa7152ebe80b777d8"
     },
     "versions": {
       "python": "3.13.18",
-      "sklearn": "1.9.1",
-      "numpy": "2.5.4",
-      "pandas": "3.1.1"
+      "sklearn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
     }
   },
-  "sha256": "bf9b7d9d6807c9798374ca2d80ca186d2ec32c32e7373d79c6c14a67d11ef6d5"
+  "sha256": "275ad2c59f8b0d2617467da21e51e92cc9559c4cad75ca962ae3313262e0f1ae"
 }

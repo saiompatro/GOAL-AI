@@ -342,6 +342,7 @@ def refresh():
     with _refresh_lock:
         if _refresh["running"]:
             return jsonify({"started": False, "reason": "already running"}), 409
+        _refresh["running"] = True
     threading.Thread(target=_run_refresh, daemon=True).start()
     return jsonify({"started": True})
 

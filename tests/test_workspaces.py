@@ -64,6 +64,36 @@ class WorkspaceTests(unittest.TestCase):
         self.assertNotIn("home_possession", cols)
         self.assertEqual(state["A"]["shots"], 5)
 
+    def test_same_date_features_do_not_include_other_same_date_results(self):
+        games = [dict(date=f"2024-01-{day:02}", season="2023-24", home_team="A", away_team="B",
+                      home_score=1, away_score=0) for day in range(1, 7)]
+        games.append(dict(games[-1], home_score=0, away_score=2))
+        original = pd.DataFrame(games)
+        changed = original.copy()
+        changed.loc[5, "home_score"] = 10
+        first, cols, _, _ = analytics.build_match_features(original)
+        second, _, _, _ = analytics.build_match_features(changed)
+        pd.testing.assert_frame_equal(first[cols], second[cols])
+
+    def test_partial_refresh_preserves_prior_history_and_observed_shots(self):
+        previous = pd.DataFrame([
+            dict(date="2025-09-01", season="2025-26", home_team="Arsenal", away_team="Chelsea", home_score=2, away_score=0, neutral=0, home_shots=12, away_shots=4),
+            dict(date="2026-08-15", season="2026-27", home_team="Arsenal", away_team="Chelsea", home_score=1, away_score=1, neutral=0, home_shots=10, away_shots=6),
+        ])
+        incoming = [dict(previous.iloc[1], home_shots=None, away_shots=None),
+                    dict(previous.iloc[1], date="2026-08-22", home_team="Chelsea", away_team="Arsenal")]
+        with tempfile.TemporaryDirectory() as temp, patch.object(refresh_data, "DATA", Path(temp)):
+            previous.to_csv(Path(temp) / "premier_league_matches.csv", index=False)
+            with patch.object(open_matchday, "fetch_season", return_value=incoming):
+                refresh_data.refresh_open_matchday("premier-league", 2026)
+            current = pd.read_csv(Path(temp) / "premier_league_matches.csv")
+            self.assertEqual(len(current), 3)
+            self.assertEqual(current.iloc[1].home_shots, 10)
+            with patch.object(open_matchday, "fetch_season", return_value=[dict(incoming[0], home_score=7)]):
+                with self.assertRaisesRegex(ValueError, "conflicting scores"):
+                    refresh_data.refresh_open_matchday("premier-league", 2026)
+            pd.testing.assert_frame_equal(pd.read_csv(Path(temp) / "premier_league_matches.csv"), current)
+
     def test_ucl_uses_regulation_score_and_final_is_neutral(self):
         text = """# Matches 2
 ▪ Finals, Semifinals
@@ -298,6 +328,17 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(self.client.get(base + "/scouting?k=garbage").status_code, 400)
         self.assertEqual(self.client.post(base + "/transfer", json={"age": -1}).status_code, 400)
         self.assertEqual(self.client.post(base + "/transfer", json={"age": 25, "minutes": 2000, "goals": "nan"}).status_code, 400)
+
+    def test_archived_international_and_legacy_club_models_load(self):
+        import predict
+        world_cup = json.loads((db.ROOT / "data/wc_matches.json").read_text())
+        self.assertEqual(len(world_cup), 104)
+        self.assertEqual(max(m["date"] for m in world_cup), "2026-07-19")
+        result = predict.predict("Spain", "Argentina")
+        self.assertAlmostEqual(sum(result["prob"].values()), 1, places=2)
+        result = self.client.post("/api/predict_league", json={"league": "premier_league", "home": "Arsenal", "away": "Chelsea"})
+        self.assertEqual(result.status_code, 200)
+        self.assertAlmostEqual(sum(result.json["prob"].values()), 1, places=2)
 
     def test_import_validation_and_provenance(self):
         df, _ = db.players("la-liga")

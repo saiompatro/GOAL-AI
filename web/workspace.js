@@ -108,11 +108,11 @@ function hub() {
   document.title = "GOAL AI · Competition hub";
   $("breadcrumb").innerHTML = "Workspace <span>/</span> Competition hub";
   $("content").innerHTML =
-    `<div class="page-heading"><div><div class="eyebrow">THE ANALYST’S WORKSPACE</div><h1>Welcome to the game.</h1><p>Your competitions. Your questions. A sharper perspective.</p></div><span class="pill"><span class="status-dot"></span>6 competition workspaces</span></div>
-  <section class="hero"><div><div class="eyebrow">FOOTBALL INTELLIGENCE, WITH PURPOSE</div><h1>Look beyond<br>the <span class="accent">scoreline.</span></h1><p>Find the next opportunity. Understand a player’s value. Explore what could happen next — with the numbers to back it up.</p><a class="hero-tag" href="${link("premier-league")}">Explore Premier League <span>↗</span></a></div>${pitch()}</section>
-  <div class="section-heading"><div><h2>Pick your competition</h2><p>One dedicated workspace. Three ways to explore the game.</p></div><span class="eyebrow">01 — 06</span></div>
+    `<div class="page-heading"><div><div class="eyebrow">THE ANALYST’S WORKSPACE</div><h1>Football intelligence</h1><p>Match predictions, player valuations and scouting across six European competitions.</p></div><span class="pill"><span class="status-dot"></span>6 competition workspaces</span></div>
+  <section class="hero"><div><div class="eyebrow">FOOTBALL INTELLIGENCE, WITH PURPOSE</div><h1>Look beyond<br>the <span class="accent">scoreline.</span></h1><p>Explore match probabilities, compare market values, and discover statistically similar players with historical football data.</p><a class="hero-tag" href="${link("premier-league")}">Explore Premier League <span>↗</span></a></div>${pitch()}</section>
+  <div class="section-heading"><div><h2>Pick your competition</h2><p>One dedicated workspace. Three ways to explore the game.</p></div></div>
   <div class="competition-grid">${competitions.map((c) => `<a class="competition-card" style="--league:${c.color}" href="${link(c.slug)}"><div class="card-top">${emblem(c)}${tag(c.region)}</div><h3>${c.name}</h3><p>${c.slug === "champions-league" ? "Europe’s biggest stage. A wider perspective." : { "premier-league": "Every match. Every margin. Every opportunity.", "la-liga": "Technical brilliance, measured differently.", "serie-a": "The details behind the tactical battle.", bundesliga: "High intensity. Deeper understanding.", "ligue-1": "Discover the talent behind the headlines." }[c.slug]}</p><div class="card-foot"><span>Predictions · Values · Scouting</span><span class="go">↗</span></div></a>`).join("")}</div>
-  <div class="hub-bottom"><span class="tool-icon">◎</span><div><h3>The world’s game, on one stage.</h3><p>Explore the existing World Cup match, team, and player analysis tools.</p></div><a class="button secondary small" href="/world-cup">World Cup 2026 ↗</a></div>`;
+  <div class="hub-bottom"><span class="tool-icon">◎</span><div><h3>The world’s game, on one stage.</h3><p>Explore the 2026 World Cup archive and international match predictions.</p></div><a class="button secondary small" href="/world-cup">World Cup 2026 ↗</a></div>`;
 }
 
 function leagueShell(page) {
@@ -166,14 +166,14 @@ function overviewPage() {
       "◈",
       "Match Predictor",
       "Read the form. Explore the probabilities. See how the model performed on unseen matches.",
-      "Random forest",
+      "Elo + probability models",
     ],
     [
       "transfers",
       "↗",
       "Transfer Values",
       "Compare a player’s estimated value with their reference value, or build your own scenario.",
-      "Linear regression",
+      "Regularized regression",
     ],
     [
       "scouting",
@@ -200,7 +200,7 @@ function overviewPage() {
 
 function matchPage() {
   const [home, away] = preferredTeams();
-  return `${leagueShell("matches")}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>The match-up</h2>${tag("90 MIN")}</div><form id="match-form"><div class="field"><label for="home-team">Home team</label><select id="home-team">${options(context.teams, home)}</select></div><div class="field"><label for="away-team">Away team</label><select id="away-team">${options(context.teams, away)}</select></div>${context.competition.slug === "champions-league" ? '<label class="check-field"><input id="neutral" type="checkbox">Neutral venue / final</label>' : ""}<button class="button full" type="submit">Predict match <span>↗</span></button></form><div class="divider"></div><div class="eyebrow">BEHIND THE PREDICTION</div><p class="desc">Random forest trained on this competition’s history. Inputs use the six previous matches: goals scored, goals conceded, form, and observed shooting statistics where available.</p><p class="caption-note">${esc(context.match_source.source)}<br>Through ${context.summary.through}<br>Unseen ${context.summary.latest_season} matches are used for evaluation.</p><p class="caption-note">This is a hypothetical fixture using the latest recorded form. A knockout prediction covers 90 minutes, not qualification.</p></section><div id="tool-result" class="result-stack" aria-live="polite">${empty("Every match starts with a question.", "Choose two teams to see their probabilities, recent form, and the model’s track record.")}</div></div>
+  return `${leagueShell("matches")}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>The match-up</h2>${tag("90 MIN")}</div><form id="match-form"><div class="field"><label for="home-team">Home team</label><select id="home-team">${options(context.teams, home)}</select></div><div class="field"><label for="away-team">Away team</label><select id="away-team">${options(context.teams, away)}</select></div>${context.competition.slug === "champions-league" ? '<label class="check-field"><input id="neutral" type="checkbox">Neutral venue / final</label>' : ""}<button class="button full" type="submit">Predict match <span>↗</span></button></form><div class="divider"></div><div class="eyebrow">BEHIND THE PREDICTION</div><p class="desc">Models compete on an earlier validation season. Features use rolling form, goals, and Elo strength, with observed shots when enough historical coverage exists.</p><p class="caption-note">${esc(context.match_source.source)}<br>Through ${context.summary.through}<br>Unseen ${context.summary.latest_season} matches are used for evaluation.</p><p class="caption-note">This is a hypothetical fixture using the latest recorded form. A knockout prediction covers 90 minutes, not qualification.</p></section><div id="tool-result" class="result-stack" aria-live="polite">${empty("Every match starts with a question.", "Choose two teams to see their probabilities, recent form, and the model’s track record.")}</div></div>
   <section class="panel spaced"><div class="panel-head"><h2>Upcoming fixtures</h2>${tag(context.fixtures ? "CACHED FEED" : "NOT CONNECTED")}</div>${
     context.fixtures?.matches?.length
       ? `<p class="desc">${esc(context.fixtures.source || "football-data.org")} · refreshed ${esc(context.fixtures.retrieved_at.slice(0, 10))}. Select matching teams above to analyse a fixture.</p><div class="fixture-list">${context.fixtures.matches
@@ -210,7 +210,7 @@ function matchPage() {
               `<div class="result-row"><span>${esc(m.homeTeam.name)}</span><span>${esc(m.awayTeam.name)}</span><span>${esc(m.utcDate.slice(0, 10))}</span></div>`,
           )
           .join("")}</div>`
-      : '<p class="desc">No upcoming fixture feed is loaded. You can still explore any match-up above. Connect football-data.org and refresh fixtures using the setup instructions in README.md.</p>'
+      : '<p class="desc">No upcoming fixtures are available in the installed snapshot. You can still explore any match-up above.</p>'
   }</section>${availabilityPanel()}`;
 }
 
@@ -268,17 +268,19 @@ function matchResult(d) {
     .join(
       "",
     )}</div><div class="prob-labels">${["home_win", "draw", "away_win"].map((k, i) => `<div><div class="number ${d.pick === k ? "accent" : ""}">${pct(d.prob[k])}</div><span>${["Home win", "Draw", "Away win"][i]}</span></div>`).join("")}</div><div class="model-pick"><span>Most likely outcome</span><strong>${esc(labels[d.pick])}${d.pick === "draw" ? "" : " to win"} · ${pct(d.prob[d.pick])}</strong></div><p class="caption-note">${esc(d.note)}</p></section>
-  <section class="panel"><div class="panel-head"><h2>The model’s track record</h2>${tag(`HOLDOUT ${m.test_season}`)}</div><p class="desc">Trained on ${num(m.n_train)} earlier matches, tested on ${num(m.n_test)} later matches. These results come from the held-out model, before refitting for predictions.</p>${metricsHtml(
+  <section class="panel"><div class="panel-head"><h2>The model’s track record</h2>${tag(`HOLDOUT ${m.test_season}`)}</div><p class="desc">${esc(m.method)} · trained on ${num(m.n_train)} earlier matches, evaluated on ${num(m.n_test)} later matches. These results come from the held-out model, before refitting for predictions.</p>${metricsHtml(
     [
       [pct(m.accuracy), "Three-way accuracy"],
       [pct(m.baseline), "Always-home-win baseline"],
       [m.log_loss, "Log loss · lower is better"],
+      [m.previous_model_log_loss, "Previous model log loss"],
+      [m.brier, "Brier score"],
     ],
-  )}<p class="caption-note">${m.accuracy > m.baseline ? `Accuracy is ${((m.accuracy - m.baseline) * 100).toFixed(1)} percentage points above` : "Accuracy does not exceed"} the home-win baseline. Training ends ${m.train_end}; testing starts ${m.test_start}.</p><div class="mini-bars">${d.importance
+  )}<p class="caption-note">${m.accuracy > m.baseline ? `Accuracy is ${((m.accuracy - m.baseline) * 100).toFixed(1)} percentage points above` : "Accuracy does not exceed"} the home-win baseline. Training ends ${m.train_end}; testing starts ${m.test_start}. Model selection used ${m.validation_season || "the default model"}.</p><h3>Held-out feature importance</h3><p class="caption-note">Relative positive contribution measured by permutation on the evaluation matches.</p><div class="mini-bars">${d.importance
     .slice(0, 5)
     .map(
       (f) =>
-        `<div class="bar-row"><span>${pretty(f.feature)}</span><div class="bar-track"><div class="bar-fill" style="width:${(f.importance / Math.max(...d.importance.map((x) => x.importance))) * 100}%"></div></div><span>${pct(f.importance)}</span></div>`,
+        `<div class="bar-row"><span>${pretty(f.feature)}</span><div class="bar-track"><div class="bar-fill" style="width:${(f.importance / Math.max(0.001, ...d.importance.map((x) => x.importance))) * 100}%"></div></div><span>${pct(f.importance)}</span></div>`,
     )
     .join("")}</div>${plot("match", "Show held-out confusion matrix")}</section>
   <section class="panel"><div class="panel-head"><h2>Prediction audit</h2><span class="notice-count">Latest 8 test matches</span></div><div class="table-wrap"><table><thead><tr><th>Match</th><th>Prediction</th><th>Actual</th><th>Result</th></tr></thead><tbody>${d.audit
@@ -313,7 +315,7 @@ function transferPage() {
     ["tackles", "Tackles", 25],
     ["interceptions", "Interceptions", 15],
   ];
-  return `${leagueShell("transfers")}${sourceNote()}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>Player valuation</h2>${tag("€ MILLIONS")}</div><form id="transfer-form">${playerPicker()}<button class="button full">Estimate value ↗</button></form><div class="divider"></div><div class="eyebrow">THE MODEL</div><p class="desc">Linear regression using goals, assists, minutes, age and position. Named-player estimates use a model trained only on earlier seasons. Reference values are dated after the final match.</p><details><summary>Build a custom player <span>＋</span></summary><p class="caption-note">Try a different statistical profile. This uses the same ${context.player_source.kind === "demo" ? "demo-trained" : "competition"} model.</p><form id="custom-form"><div class="field"><label for="custom-position">Position</label><select id="custom-position">${options(["FW", "MF", "DF", "GK"], "FW")}</select></div><div class="field-row">${fields.filter(([key]) => context.player_source.features.includes(key)).map(([key, label, value]) => `<div class="field"><label for="custom-${key}">${label}</label><input id="custom-${key}" name="${key}" type="number" min="${key === "age" ? 14 : key === "minutes" ? 1 : 0}" ${key === "age" ? 'max="50"' : key === "minutes" ? 'max="7000"' : ""} value="${value}" required></div>`).join("")}</div><button class="button full secondary">Estimate custom player ↗</button></form></details></section><div id="tool-result" class="result-stack" aria-live="polite"></div></div>`;
+  return `${leagueShell("transfers")}${sourceNote()}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>Player valuation</h2>${tag("€ MILLIONS")}</div><form id="transfer-form">${playerPicker()}<button class="button full">Estimate value ↗</button></form><div class="divider"></div><div class="eyebrow">THE MODEL</div><p class="desc">Linear and polynomial ridge regression use goals, assists, minutes, age and position. The algorithm is selected on earlier seasons. Named-player estimates use a model trained only on earlier seasons. Reference values are dated after the final match.</p><details><summary>Build a custom player <span>＋</span></summary><p class="caption-note">Try a different statistical profile. This uses the same ${context.player_source.kind === "demo" ? "demo-trained" : "competition"} model.</p><form id="custom-form"><div class="field"><label for="custom-position">Position</label><select id="custom-position">${options(["FW", "MF", "DF", "GK"], "FW")}</select></div><div class="field-row">${fields.filter(([key]) => context.player_source.features.includes(key)).map(([key, label, value]) => `<div class="field"><label for="custom-${key}">${label}</label><input id="custom-${key}" name="${key}" type="number" min="${key === "age" ? 14 : key === "minutes" ? 1 : 0}" ${key === "age" ? 'max="50"' : key === "minutes" ? 'max="7000"' : ""} value="${value}" required></div>`).join("")}</div><button class="button full secondary">Estimate custom player ↗</button></form></details></section><div id="tool-result" class="result-stack" aria-live="polite"></div></div>`;
 }
 function transferResult(d) {
   const m = d.metrics;
@@ -330,11 +332,12 @@ function transferResult(d) {
     .join(
       "",
     )}</div><p class="caption-note">Market values are reference estimates, not completed transfer fees.${d.valuation_date ? ` Statistics through ${esc(d.feature_cutoff)}; reference dated ${esc(d.valuation_date)}. This player-season was excluded from training this estimate.` : " Custom estimates use the model refitted on all observed seasons."}</p></section>
-  <section class="panel"><div class="panel-head"><h2>How close does the model get?</h2>${tag(`HOLDOUT ${m.test_season}`)}</div><p class="desc">Evaluation on ${num(m.n_test)} player-seasons, trained on ${num(m.n_train)} earlier observations. ${d.provenance.kind === "demo" ? "These scores measure fit to generated tutorial data." : ""}</p>${metricsHtml(
+  <section class="panel"><div class="panel-head"><h2>How close does the model get?</h2>${tag(`HOLDOUT ${m.test_season}`)}</div><p class="desc">${esc(m.method)} · evaluation on ${num(m.n_test)} player-seasons, trained on ${num(m.n_train)} earlier observations. ${d.provenance.kind === "demo" ? "These scores measure fit to generated tutorial data." : ""}</p>${metricsHtml(
     [
       [`€${m.mae_eur_m}m`, "Mean absolute error"],
       [m.r2, "R² score"],
       [m.n_test, "Held-out player-seasons"],
+      [`€${m.previous_model_mae_eur_m}m`, "Linear baseline MAE"],
     ],
   )}<p class="caption-note">Median-value baseline error: €${m.baseline_mae_eur_m}m. ${m.mae_eur_m < m.baseline_mae_eur_m ? "The model improves on this baseline." : "The model does not improve on this baseline."}</p>${plot("transfer", "Show predicted vs reference values")}</section>
   ${d.history.length ? `<section class="panel"><div class="panel-head"><h2>Season by season</h2>${tag(d.provenance.kind === "demo" ? "DEMO STATS" : "OBSERVED STATS")}</div><div class="table-wrap"><table><thead><tr><th>Season</th><th>Minutes</th><th>Goals</th><th>Assists</th><th>Reference</th></tr></thead><tbody>${d.history.map((r) => `<tr><td>${r.season}</td><td>${num(r.minutes)}</td><td>${r.goals}</td><td>${r.assists}</td><td>€${Number(r.market_value_eur_m).toFixed(1)}m</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;

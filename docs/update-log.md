@@ -122,3 +122,12 @@ Next in rotation: **Bundesliga**.
   - `www.football-data.co.uk` is still blocked.
 
 Next in rotation: **Serie A**.
+
+## 2026-12-22 — Portfolio refresh
+
+- Merged all seven active competition-refresh branches into main.
+- Updated all six European competition snapshots via [open-matchday](https://github.com/oladeeayo/open-matchday), including 108 league-phase Champions League fixtures and current Ligue 1 results. Domestic matches extend through December 13–20.
+- Updated all six fixture snapshots and refreshed Premier League player availability.
+- Refreshed the [international archive](../data/international_source.json) through November 17 with all 104 World Cup fixtures completed.
+- Benchmarked four chronological match candidates and four valuation candidates, selected on an earlier season; regenerated all workspace, club, and international model artifacts.
+- Added same-date leakage and incremental refresh regression coverage and automated test workflow.

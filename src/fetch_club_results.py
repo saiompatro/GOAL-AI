@@ -87,17 +87,17 @@ def top_up_from_workspace(key, rows):
     The mirror stopped at 2023-24. data/analytics/<key>_matches.csv (kept current
     by src/projects/refresh_data.py) uses the same football-data.co.uk club
     names, so its later seasons extend this history without a second name map.
-    A season the mirror already has is never replaced.
+    Existing fixtures are preserved, and missing fixtures in the newest season are appended.
     """
     path = os.path.join(os.path.dirname(__file__), "..", "data", "analytics", f"{key}_matches.csv")
     if not os.path.exists(path):
         return rows, []
-    have = {r["season"] for r in rows}
-    last = max(have) if have else ""
+    have = {(r["season"], r["home_team"], r["away_team"]) for r in rows}
+    last = max((r["season"] for r in rows), default="")
     added, seasons = [], set()
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            if row["season"] in have or row["season"] <= last:
+            if row["season"] < last or (row["season"], row["home_team"], row["away_team"]) in have:
                 continue
             added.append({"date": row["date"], "season": row["season"],
                           "home_team": row["home_team"], "away_team": row["away_team"],
@@ -126,10 +126,15 @@ def fit_home_advantage(rows):
 def main():
     import sys
     os.makedirs(OUT_DIR, exist_ok=True)
-    keys = sys.argv[1:] or list(LEAGUES.keys())
+    installed = "--installed" in sys.argv
+    keys = [key for key in sys.argv[1:] if key != "--installed"] or list(LEAGUES.keys())
     for key in keys:
         info = LEAGUES[key]
-        rows = fetch_league(info["code"])
+        if installed:
+            with open(os.path.join(OUT_DIR, f"{key}_results.csv"), newline="", encoding="utf-8") as f:
+                rows = [{**r, "home_score": int(r["home_score"]), "away_score": int(r["away_score"])} for r in csv.DictReader(f)]
+        else:
+            rows = fetch_league(info["code"])
         rows, topped_up = top_up_from_workspace(key, rows)
         if topped_up:
             print(f"{info['name']}: added {', '.join(topped_up)} from data/analytics")

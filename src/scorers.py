@@ -6,9 +6,8 @@ give a regularised goals-per-game rate. The match model's expected goals for eac
 team (the Poisson lambda from predict.py) are then distributed across the squad in
 proportion to those rates, and P(player scores >=1) = 1 - exp(-player_lambda).
 
-Assists are NOT in the free dataset (goalscorers.csv has no assist column), so the
-assist numbers are an explicit *estimate* from position + experience + goal
-involvement, clearly flagged as such. Don't read them as measured rates.
+The international dataset has incomplete historical assist coverage, so assist
+probabilities are estimates from position, experience and goal involvement.
 
 Shrinkage (SHRINK) regularises small samples: a striker with 2 goals in 3 caps is
 pulled toward the mean instead of being treated as a 0.67-per-game machine — this

@@ -1,15 +1,22 @@
 {
-  "trained_at": "2026-09-18T15:31:06.086445+00:00",
+  "trained_at": "2026-12-22T01:57:03.246923+00:00",
   "competitions": {
     "premier-league": {
       "valuation": {
-        "mae_eur_m": 11.17,
-        "r2": 0.454,
+        "mae_eur_m": 10.15,
+        "r2": 0.523,
         "n_train": 2095,
         "n_test": 504,
         "test_season": "2025-26",
         "train_end": "2024-25",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=10)",
+        "previous_model_mae_eur_m": 11.17,
+        "validation_mae_eur_m": {
+          "Linear regression": 10.775,
+          "Polynomial ridge (\u03b1=10)": 9.552,
+          "Polynomial ridge (\u03b1=100)": 9.555,
+          "Polynomial ridge (\u03b1=500)": 9.859
+        },
         "baseline_mae_eur_m": 16.07,
         "features": [
           "age",
@@ -76,43 +83,61 @@
         }
       },
       "match": {
-        "accuracy": 0.421,
-        "baseline": 0.411,
-        "log_loss": 1.098,
+        "accuracy": 0.455,
+        "baseline": 0.429,
+        "log_loss": 1.038,
+        "brier": 0.627,
+        "prior_log_loss": 1.089,
+        "previous_model_log_loss": 1.087,
+        "previous_model_accuracy": 0.422,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0572,
+          "Elo + logistic regression": 1.0258,
+          "Elo + random forest": 1.0366,
+          "Elo + histogram boosting": 1.0849
+        },
         "n_train": 1849,
-        "n_test": 95,
+        "n_test": 154,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-22",
-        "method": "Random forest",
+        "method": "Elo + logistic regression",
         "confusion": [
           [
-            25,
-            0,
-            14
-          ],
-          [
-            17,
-            0,
-            9
-          ],
-          [
-            15,
+            51,
             0,
             15
+          ],
+          [
+            29,
+            0,
+            17
+          ],
+          [
+            23,
+            0,
+            19
           ]
         ]
       }
     },
     "la-liga": {
       "valuation": {
-        "mae_eur_m": 8.74,
-        "r2": 0.36,
+        "mae_eur_m": 7.84,
+        "r2": 0.509,
         "n_train": 2182,
         "n_test": 521,
         "test_season": "2025-26",
         "train_end": "2024-25",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=100)",
+        "previous_model_mae_eur_m": 8.74,
+        "validation_mae_eur_m": {
+          "Linear regression": 8.852,
+          "Polynomial ridge (\u03b1=10)": 7.711,
+          "Polynomial ridge (\u03b1=100)": 7.658,
+          "Polynomial ridge (\u03b1=500)": 7.775
+        },
         "baseline_mae_eur_m": 9.0,
         "features": [
           "age",
@@ -179,43 +204,61 @@
         }
       },
       "match": {
-        "accuracy": 0.459,
-        "baseline": 0.426,
-        "log_loss": 1.066,
+        "accuracy": 0.528,
+        "baseline": 0.405,
+        "log_loss": 0.941,
+        "brier": 0.556,
+        "prior_log_loss": 1.089,
+        "previous_model_log_loss": 0.988,
+        "previous_model_accuracy": 0.491,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0018,
+          "Elo + logistic regression": 0.9856,
+          "Elo + random forest": 0.9897,
+          "Elo + histogram boosting": 1.0048
+        },
         "n_train": 1852,
-        "n_test": 61,
+        "n_test": 163,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-15",
-        "method": "Random forest",
+        "method": "Elo + logistic regression",
         "confusion": [
           [
-            20,
-            1,
-            5
+            55,
+            2,
+            9
           ],
           [
-            11,
-            1,
-            2
+            27,
+            2,
+            11
           ],
           [
-            13,
-            1,
-            7
+            25,
+            3,
+            29
           ]
         ]
       }
     },
     "champions-league": {
       "valuation": {
-        "mae_eur_m": 15.16,
-        "r2": 0.374,
+        "mae_eur_m": 13.88,
+        "r2": 0.435,
         "n_train": 1568,
         "n_test": 589,
         "test_season": "2024-25",
         "train_end": "2023-24",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=10)",
+        "previous_model_mae_eur_m": 15.16,
+        "validation_mae_eur_m": {
+          "Linear regression": 13.348,
+          "Polynomial ridge (\u03b1=10)": 11.814,
+          "Polynomial ridge (\u03b1=100)": 12.0,
+          "Polynomial ridge (\u03b1=500)": 12.713
+        },
         "baseline_mae_eur_m": 14.64,
         "features": [
           "age",
@@ -273,43 +316,61 @@
         }
       },
       "match": {
-        "accuracy": 0.518,
-        "baseline": 0.5,
-        "log_loss": 1.008,
-        "n_train": 419,
-        "n_test": 164,
-        "test_season": "2025-26",
-        "train_end": "2025-05-31",
-        "test_start": "2025-09-16",
-        "method": "Random forest",
+        "accuracy": 0.558,
+        "baseline": 0.465,
+        "log_loss": 0.958,
+        "brier": 0.559,
+        "prior_log_loss": 1.031,
+        "previous_model_log_loss": 0.986,
+        "previous_model_accuracy": 0.512,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0017,
+          "Elo + logistic regression": 0.983,
+          "Elo + random forest": 0.9851,
+          "Elo + histogram boosting": 1.1399
+        },
+        "n_train": 602,
+        "n_test": 86,
+        "test_season": "2026-27",
+        "train_end": "2026-05-30",
+        "test_start": "2026-09-08",
+        "method": "Elo + logistic regression",
         "confusion": [
-          [
-            58,
-            0,
-            24
-          ],
-          [
-            14,
-            0,
-            14
-          ],
           [
             27,
             0,
-            27
+            13
+          ],
+          [
+            9,
+            0,
+            6
+          ],
+          [
+            10,
+            0,
+            21
           ]
         ]
       }
     },
     "serie-a": {
       "valuation": {
-        "mae_eur_m": 6.1,
-        "r2": 0.438,
+        "mae_eur_m": 5.63,
+        "r2": 0.497,
         "n_train": 2222,
         "n_test": 529,
         "test_season": "2025-26",
         "train_end": "2024-25",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=10)",
+        "previous_model_mae_eur_m": 6.1,
+        "validation_mae_eur_m": {
+          "Linear regression": 6.263,
+          "Polynomial ridge (\u03b1=10)": 5.917,
+          "Polynomial ridge (\u03b1=100)": 5.963,
+          "Polynomial ridge (\u03b1=500)": 6.097
+        },
         "baseline_mae_eur_m": 7.88,
         "features": [
           "age",
@@ -376,43 +437,61 @@
         }
       },
       "match": {
-        "accuracy": 0.68,
-        "baseline": 0.44,
-        "log_loss": 0.879,
+        "accuracy": 0.594,
+        "baseline": 0.463,
+        "log_loss": 0.96,
+        "brier": 0.56,
+        "prior_log_loss": 1.06,
+        "previous_model_log_loss": 0.962,
+        "previous_model_accuracy": 0.531,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0358,
+          "Elo + logistic regression": 1.0053,
+          "Elo + random forest": 1.0285,
+          "Elo + histogram boosting": 1.054
+        },
         "n_train": 1849,
-        "n_test": 50,
+        "n_test": 160,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-22",
-        "method": "Random forest",
+        "method": "Elo + logistic regression",
         "confusion": [
+          [
+            57,
+            0,
+            17
+          ],
+          [
+            14,
+            2,
+            15
+          ],
           [
             19,
             0,
-            3
-          ],
-          [
-            5,
-            0,
-            4
-          ],
-          [
-            4,
-            0,
-            15
+            36
           ]
         ]
       }
     },
     "bundesliga": {
       "valuation": {
-        "mae_eur_m": 6.78,
-        "r2": 0.417,
+        "mae_eur_m": 5.95,
+        "r2": 0.54,
         "n_train": 1929,
         "n_test": 470,
         "test_season": "2025-26",
         "train_end": "2024-25",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=10)",
+        "previous_model_mae_eur_m": 6.78,
+        "validation_mae_eur_m": {
+          "Linear regression": 6.764,
+          "Polynomial ridge (\u03b1=10)": 5.978,
+          "Polynomial ridge (\u03b1=100)": 5.998,
+          "Polynomial ridge (\u03b1=500)": 6.302
+        },
         "baseline_mae_eur_m": 8.93,
         "features": [
           "age",
@@ -479,43 +558,61 @@
         }
       },
       "match": {
-        "accuracy": 0.48,
-        "baseline": 0.52,
-        "log_loss": 1.033,
+        "accuracy": 0.533,
+        "baseline": 0.508,
+        "log_loss": 0.994,
+        "brier": 0.591,
+        "prior_log_loss": 1.04,
+        "previous_model_log_loss": 1.037,
+        "previous_model_accuracy": 0.5,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0113,
+          "Elo + logistic regression": 0.9633,
+          "Elo + random forest": 0.9809,
+          "Elo + histogram boosting": 0.9976
+        },
         "n_train": 1482,
-        "n_test": 75,
+        "n_test": 120,
         "test_season": "2026-27",
         "train_end": "2026-05-16",
         "test_start": "2026-08-28",
-        "method": "Random forest",
+        "method": "Elo + logistic regression",
         "confusion": [
           [
-            28,
-            0,
-            11
+            46,
+            1,
+            14
           ],
           [
-            9,
+            16,
             0,
-            7
+            10
           ],
           [
-            12,
+            15,
             0,
-            8
+            18
           ]
         ]
       }
     },
     "ligue-1": {
       "valuation": {
-        "mae_eur_m": 5.84,
-        "r2": 0.319,
+        "mae_eur_m": 5.23,
+        "r2": 0.403,
         "n_train": 1605,
         "n_test": 481,
         "test_season": "2024-25",
         "train_end": "2023-24",
-        "method": "Linear regression",
+        "method": "Polynomial ridge (\u03b1=10)",
+        "previous_model_mae_eur_m": 5.84,
+        "validation_mae_eur_m": {
+          "Linear regression": 5.54,
+          "Polynomial ridge (\u03b1=10)": 4.939,
+          "Polynomial ridge (\u03b1=100)": 4.962,
+          "Polynomial ridge (\u03b1=500)": 5.208
+        },
         "baseline_mae_eur_m": 7.09,
         "features": [
           "age",
@@ -583,38 +680,44 @@
         }
       },
       "match": {
-        "accuracy": 0.482,
+        "accuracy": 0.52,
         "baseline": 0.455,
-        "log_loss": 1.034,
-        "n_train": 1329,
-        "n_test": 303,
-        "test_season": "2025-26",
-        "train_end": "2025-05-17",
-        "test_start": "2025-08-15",
-        "method": "Random forest",
+        "log_loss": 0.996,
+        "brier": 0.592,
+        "prior_log_loss": 1.05,
+        "previous_model_log_loss": 1.042,
+        "previous_model_accuracy": 0.488,
+        "validation_season": "2025-26",
+        "validation_log_loss": {
+          "Rolling-form random forest": 1.0286,
+          "Elo + logistic regression": 0.9977,
+          "Elo + random forest": 1.0168,
+          "Elo + histogram boosting": 1.0482
+        },
+        "n_train": 1632,
+        "n_test": 123,
+        "test_season": "2026-27",
+        "train_end": "2026-05-17",
+        "test_start": "2026-08-21",
+        "method": "Elo + logistic regression",
         "confusion": [
           [
-            96,
-            1,
-            41
-          ],
-          [
-            44,
-            1,
-            30
-          ],
-          [
             40,
-            1,
-            49
+            0,
+            16
+          ],
+          [
+            16,
+            0,
+            8
+          ],
+          [
+            19,
+            0,
+            24
           ]
         ]
       }
-    }
-  },
-  "partial_updates": {
-    "la-liga": {
-      "match": "2026-11-10T18:02:36.730850+00:00"
     }
   }
 }

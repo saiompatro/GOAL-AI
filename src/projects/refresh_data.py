@@ -93,15 +93,24 @@ def fetch_matches(slug, years):
     OpenFootball (scores without shots). Nothing is estimated to fill a gap.
     """
     c = config(slug)
-    existing, recorded = None, {}
-    frames, urls, sources = [], [], {}
+    existing, recorded = _existing_matches(slug)
+    selected = {f"{year}-{str(year+1)[-2:]}" for year in years}
+    frames, urls, sources = [], list(recorded.get("urls", [])), {}
+    if len(existing):
+        prior = existing[~existing.season.isin(selected)]
+        frames.append(prior)
+        sources.update({s: recorded.get("season_sources", {}).get(s, recorded.get("source", "installed dataset")) for s in prior.season.unique()})
     for year in years:
         season = f"{year}-{str(year+1)[-2:]}"
         if slug == "champions-league":
             url = f"https://raw.githubusercontent.com/openfootball/champions-league/master/{season}/cl.txt"
             r = requests.get(url, timeout=30)
             if r.status_code == 404:
-                print(f"{slug} {season}: not published by OpenFootball yet; skipped")
+                print(f"{slug} {season}: not published by OpenFootball yet; keeping installed matches")
+                if len(existing):
+                    frames.append(existing[existing.season == season])
+                    if season in set(existing.season):
+                        sources[season] = recorded.get("season_sources", {}).get(season, recorded.get("source", "installed dataset"))
                 continue
             r.raise_for_status()
             df = pd.DataFrame(parse_ucl(r.text, year))
@@ -143,7 +152,7 @@ def fetch_matches(slug, years):
     if len(df) < 100:
         raise ValueError("Too few completed matches to train and evaluate a model")
     used = sorted({part for label in sources.values() for part in label.split(" + ")})
-    metadata = {"kind": "historical", "source": " + ".join(used), "urls": urls, "target": "90-minute result, excluding extra time and penalties",
+    metadata = {"kind": "historical", "source": " + ".join(used), "urls": list(dict.fromkeys(urls)), "target": "90-minute result, excluding extra time and penalties",
                 "season_sources": sources, "latest_match": str(df.date.max())}
     if any("OpenFootball" in s for s in used) and slug != "champions-league":
         metadata["note"] = "Rows taken from OpenFootball have scores only; shots are empty for them and are not estimated."
@@ -167,14 +176,22 @@ def _fallback_season(slug, year, season, kept, label, error, latest):
         for feed in (fpl_insights, open_matchday):  # feeds with shots, most thoroughly checked first
             if slug not in feed.LEAGUES or year < feed.FIRST_YEAR:
                 continue
-            rows = pd.DataFrame(feed.fetch_season(slug, year))
+            try:
+                rows = pd.DataFrame(feed.fetch_season(slug, year))
+            except requests.RequestException as feed_error:
+                print(f"{slug} {season}: {feed.LABEL} unavailable ({feed_error})")
+                continue
             if len(rows):
                 return _merge_fallback(slug, season, kept, label, rows, feed.LABEL,
                                        feed.season_url(slug, year), replace="football-data.co.uk" not in label)
     if slug in openfootball.LEAGUES:
-        rows = pd.DataFrame(openfootball.fetch_season(slug, year))
-        return _merge_fallback(slug, season, kept, label, rows, "OpenFootball (scores only)",
-                               openfootball.season_url(slug, year), replace=False)
+        try:
+            rows = pd.DataFrame(openfootball.fetch_season(slug, year))
+        except requests.RequestException as feed_error:
+            print(f"{slug} {season}: OpenFootball unavailable ({feed_error})")
+        else:
+            return _merge_fallback(slug, season, kept, label, rows, "OpenFootball (scores only)",
+                                   openfootball.season_url(slug, year), replace=False)
     if len(kept):
         print(f"{slug} {season}: football-data.co.uk unavailable ({error}); kept {len(kept)} installed rows")
         return kept, None, label
@@ -213,6 +230,50 @@ def _merge_fallback(slug, season, kept, label, rows, source, url, replace):
     if source not in label:
         label += f" + {source}"
     return pd.concat([kept, new]), url, label
+
+
+def refresh_open_matchday(slug, year):
+    """Update the current season from the attributed public matchday compilation.
+
+    Preserve previous seasons and existing observed shots when the new feed is sparse.
+    Stop on conflicting scores before writing a snapshot.
+    """
+    from projects import open_matchday
+    existing, metadata = _existing_matches(slug)
+    season = f"{year}-{str(year + 1)[-2:]}"
+    fresh = pd.DataFrame(open_matchday.fetch_season(slug, year))
+    if fresh.empty:
+        raise ValueError(f"No completed {slug} matches returned for {season}")
+    fresh = fresh[fresh.date <= datetime.now(timezone.utc).date().isoformat()]
+    if fresh.empty:
+        raise ValueError("No matches with a completed date")
+    if len(existing):
+        current = existing[existing.season == season]
+        prior = existing[existing.season != season]
+        keys = ["home_team", "away_team"]
+        shared = current.merge(fresh, on=keys, suffixes=("_old", "_new"))
+        for col in ("home_score", "away_score"):
+            if not shared[f"{col}_old"].eq(shared[f"{col}_new"]).all():
+                raise ValueError(f"{slug}: conflicting scores between installed and new feed")
+        combined = fresh.set_index(keys).combine_first(current.set_index(keys)).reset_index()
+        combined = pd.concat([prior, combined], ignore_index=True)
+    else:
+        combined = fresh
+    cols = ["date", "season", "home_team", "away_team", "home_score", "away_score", "neutral", "home_shots", "away_shots"]
+    combined = combined.reindex(columns=cols).sort_values(["date", "home_team", "away_team"])
+    for col in ("home_score", "away_score", "neutral", "home_shots", "away_shots"):
+        combined[col] = combined[col].astype("Int64")
+    sources = metadata.get("season_sources") or {s: metadata.get("source", "installed dataset") for s in existing.get("season", pd.Series(dtype=str)).unique()}
+    label = sources.get(season, "")
+    sources[season] = " + ".join(dict.fromkeys(filter(None, [*label.split(" + "), open_matchday.LABEL])))
+    urls = list(dict.fromkeys([*metadata.get("urls", []), open_matchday.file_url(slug, year, "results")]))
+    providers = sorted({part for label in sources.values() for part in label.split(" + ")})
+    metadata.update(kind="historical", source=" + ".join(providers), season_sources=sources, urls=urls,
+                    latest_match=str(combined.date.max()), terms=open_matchday.TERMS,
+                    target="90-minute result, excluding extra time and penalties",
+                    upstream_credit=["https://fixturedownload.com", "https://www.openligadb.de"],
+                    note="Missing shot counts remain empty. Current Champions League results cover the league phase only.")
+    write_dataset(slug, "matches", combined, metadata)
 
 
 def import_players(slug, path, source):
@@ -291,6 +352,7 @@ if __name__ == "__main__":
     p.add_argument("--years", nargs="+", type=int, default=[2021, 2022, 2023, 2024, 2025, 2026])
     p.add_argument("--players", type=Path, help="Import observed player-season CSV instead of downloading matches")
     p.add_argument("--source", help="Required attribution for an imported player dataset")
+    p.add_argument("--open-matchday", action="store_true", help="Update the current season from open-matchday, preserving prior seasons")
     p.add_argument("--fixtures", action="store_true", help="Refresh fixtures from football-data.org (token) or open-matchday")
     p.add_argument("--availability", action="store_true", help="Refresh the injury and suspension snapshot (Premier League)")
     a = p.parse_args()
@@ -299,6 +361,8 @@ if __name__ == "__main__":
     for slug in (COMPETITIONS if a.competition == "all" else [a.competition]):
         if a.players:
             import_players(slug, a.players, a.source)
+        elif a.open_matchday:
+            refresh_open_matchday(slug, max(a.years))
         elif a.fixtures:
             fetch_fixtures(slug, max(a.years))
         elif a.availability:

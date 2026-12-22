@@ -1,87 +1,109 @@
 player,full_name,team,position,status,chance_of_playing,news,minutes
-Saka,Bukayo Saka,Arsenal,MF,injured,0,Thigh injury - Unknown return date,596
-Dowman,Max Dowman,Arsenal,MF,suspended,0,Suspended until 29 Nov,19
-Cash,Matty Cash,Aston Villa,DF,doubtful,75,Concussion - 75% chance of playing,656
-Manzambi,Johan Manzambi,Aston Villa,MF,doubtful,75,Calf injury - 75% chance of playing,461
-Wan-Bissaka,Aaron Wan-Bissaka,Aston Villa,DF,doubtful,50,Hamstring injury - 50% chance of playing,273
+Saka,Bukayo Saka,Arsenal,MF,injured,0,Thigh injury - Expected back 27 Dec,596
+Goretzka,Leon Goretzka,Aston Villa,MF,injured,0,Unspecified injury - Expected back 16 Jan,304
+Lindelöf,Victor Lindelöf,Aston Villa,DF,injured,0,Hamstring injury - Expected back 2 Jan,1226
 Onana,Amadou Onana,Aston Villa,MF,injured,0,Knee injury - Unknown return date,0
-Ruggeri,Matteo Ruggeri,Aston Villa,DF,injured,0,Hamstring injury - Expected back 2 Jan,158
+Gomes,Joao Gomes,Aston Villa,MF,suspended,0,Suspended until 2 Jan,748
+Scott,Alex Scott,Bournemouth,MF,doubtful,75,Head injury - 75% chance of playing,772
 J.Araujo,Julián Araujo Zúñiga,Bournemouth,DF,injured,0,Thigh injury - Unknown return date,0
-Milosavljević,Veljko Milosavljevic,Bournemouth,DF,injured,0,Thigh injury - Expected back 31 Oct,0
 Sanchez,Juanlu Sánchez,Bournemouth,DF,injured,0,Ankle injury - Unknown return date,18
 Tóth.A,Alex Tóth,Bournemouth,MF,injured,0,Hamstring injury - Unknown return date,17
-Dasilva,Josh Dasilva,Brentford,MF,doubtful,25,Hamstring injury - 25% chance of playing,0
-Carvalho,Fábio Freitas Gouveia Carvalho,Brentford,MF,injured,0,Knock - Expected back 23 Nov,3
-Furo,Kaye Furo,Brentford,FW,injured,0,Unspecified injury - Unknown return date,0
+Collins,Nathan Collins,Brentford,DF,injured,0,Knee injury - Expected back 26 Dec,241
+Furo,Kaye Furo,Brentford,FW,injured,0,Foot injury - Expected back 26 Dec,0
 Henry,Rico Henry,Brentford,DF,injured,0,Hip injury - Unknown return date,2
-Milambo,Antoni Milambo,Brentford,MF,injured,0,Knee injury - Unknown return date,0
-Thiago,Igor Thiago Nascimento Rodrigues,Brentford,FW,suspended,0,Suspended until 5 Dec,824
-Andrés,José María Andrés Baixauli,Brighton,MF,doubtful,75,Hip injury - 75% chance of playing,450
-Hadjam,Jaouen Hadjam,Brighton,DF,doubtful,75,Unspecified injury - 75% chance of playing,37
-Azeez,Femi Azeez,Brighton,MF,injured,0,Hamstring injury - Expected back 8 Nov,0
+Hickey,Aaron Hickey,Brentford,DF,injured,0,Hamstring injury - Unknown return date,350
+Schuster,Jannik Schuster,Brentford,DF,injured,0,Ankle injury - Unknown return date,298
+Wilson,Callum Wilson,Brentford,FW,injured,0,Hamstring injury - Unknown return date,199
+Kelleher,Caoimhín Kelleher,Brentford,GK,suspended,0,Suspended until 30 Dec,1380
+Tzimas,Stefanos Tzimas,Brighton,FW,doubtful,50,Lack of match fitness - 50% chance of playing,0
+Dunk,Lewis Dunk,Brighton,DF,injured,0,Hip injury - Unknown return date,839
 Ferguson,Evan Ferguson,Brighton,FW,injured,0,Ankle injury - Unknown return date,0
-Mitoma,Mitoma Kaoru,Brighton,MF,injured,0,Hamstring injury - Expected back 22 Nov,0
-Struijk,Pascal Struijk,Brighton,DF,injured,0,Hamstring injury - Expected back 8 Nov,154
-Tzimas,Stefanos Tzimas,Brighton,FW,injured,0,Knee injury - Unknown return date,0
-Yohanna,Zadok Yohanna,Brighton,MF,injured,0,Unspecified injury - Expected back 22 Nov,12
-Acheampong,Josh Acheampong,Chelsea,DF,doubtful,75,Unspecified injury - 75% chance of playing,581
-Martinez,Emiliano Martínez Romero,Chelsea,GK,doubtful,75,Head injury - 75% chance of playing,524
-Gittens,Jamie Bynoe-Gittens,Chelsea,MF,injured,0,Ankle injury - Unknown return date,0
-Hato,Jorrel Hato,Chelsea,DF,injured,0,Unspecified injury - Unknown return date,412
+Mitoma,Mitoma Kaoru,Brighton,MF,injured,0,Hamstring injury - Unknown return date,0
+Yalcouyé,Malick Yalcouyé,Brighton,MF,injured,0,Knee injury - Unknown return date,322
+Yohanna,Zadok Yohanna,Brighton,MF,injured,0,Unspecified injury - Unknown return date,12
+Gittens,Jamie Bynoe-Gittens,Chelsea,MF,doubtful,75,Unspecified injury - 75% chance of playing,0
+Anselmino,Aaron Anselmino,Chelsea,DF,injured,0,Thigh injury - Unknown return date,0
+Emegha,Emmanuel Emegha,Chelsea,FW,injured,0,Hamstring injury - Unknown return date,255
+Hato,Jorrel Hato,Chelsea,DF,injured,0,Back injury - Unknown return date,412
 James,Reece James,Chelsea,DF,injured,0,Knee injury - Unknown return date,292
-João Pedro,João Pedro Junqueira de Jesus,Chelsea,FW,injured,0,Thigh injury - Unknown return date,521
-Lacroix,Maxence Lacroix,Chelsea,DF,injured,0,Hamstring injury - Unknown return date,634
-Onyeka,Frank Onyeka,Coventry,MF,doubtful,50,Groin injury - 50% chance of playing,379
-Thomas,Bobby Thomas,Coventry,DF,doubtful,50,Calf injury - 50% chance of playing,676
-Amenda,Aurèle Amenda,Coventry,DF,injured,0,Calf injury - Unknown return date,360
+Colwill,Levi Samuels Colwill,Chelsea,DF,suspended,0,Suspended until 30 Dec,1230
+Awoniyi,Taiwo Awoniyi,Coventry,FW,injured,0,Ankle injury - Unknown return date,487
 Eccles,Josh Eccles,Coventry,MF,injured,0,Ankle injury - Unknown return date,0
 Woolfenden,Luke Woolfenden,Coventry,DF,injured,0,Knee injury - Unknown return date,0
-Wright,Haji Wright,Coventry,FW,injured,0,Thigh injury - Unknown return date,0
-Strand Larsen,Jørgen Strand Larsen,Crystal Palace,FW,doubtful,75,Ankle injury - 75% chance of playing,511
+Wright,Haji Wright,Coventry,FW,injured,0,Lack of match fitness - Unknown return date,0
+Canvot,Jaydee Canvot,Crystal Palace,DF,doubtful,75,Illness - 75% chance of playing,1007
+Chilwell,Ben Chilwell,Crystal Palace,DF,doubtful,75,Leg injury - 75% chance of playing,314
+Doucouré,Cheick Doucouré,Crystal Palace,MF,doubtful,75,Unspecified injury - 75% chance of playing,0
+Mateta,Jean-Philippe Mateta,Crystal Palace,FW,doubtful,75,Thigh injury - 75% chance of playing,489
+Mitchell,Tyrick Mitchell,Crystal Palace,DF,doubtful,25,Knee injury - 25% chance of playing,1098
+Ahanor,Honest Ahanor,Crystal Palace,DF,injured,0,Hamstring injury - Expected back 6 Jan,160
 Chadi Riad,Chadi Riad Dnanou,Crystal Palace,DF,injured,0,Knee injury - Unknown return date,72
-Sarr,Ismaïla Sarr,Crystal Palace,MF,injured,0,Groin injury - Expected back 21 Nov,15
-Tomiyasu,Takehiro Tomiyasu,Crystal Palace,DF,injured,0,Calf injury - Expected back 21 Nov,189
-Mateta,Jean-Philippe Mateta,Crystal Palace,FW,suspended,0,Suspended until 2 Dec,164
-Cairney,Tom Cairney,Fulham,MF,injured,0,Knee injury - Expected back 21 Nov,36
-Belloumi,Mohamed Belloumi,Hull,MF,doubtful,75,Hamstring injury - 75% chance of playing,685
+Sarr,Ismaïla Sarr,Crystal Palace,MF,injured,0,Groin injury - Unknown return date,15
+Timber,Quinten Timber,Crystal Palace,MF,injured,0,Ankle injury - Expected back 2 Jan,598
+Nørgaard,Christian Nørgaard,Everton,MF,injured,0,Achilles injury - Unknown return date,10
+Garner,James Garner,Everton,MF,suspended,0,Suspended until 29 Dec,1312
+Larsson,Hugo Larsson,Fulham,MF,doubtful,75,Muscular injury - 75% chance of playing,203
+Smith Rowe,Emile Smith Rowe,Fulham,MF,doubtful,75,Hip injury - 75% chance of playing,41
+Bobb,Oscar Bobb,Fulham,MF,injured,0,Groin injury - Expected back 16 Jan,805
+King,Josh King,Fulham,MF,injured,0,Ankle injury - Expected back 16 Jan,1063
+Lecomte,Benjamin Lecomte,Fulham,GK,injured,0,Achilles injury - Unknown return date,0
+Sessegnon,Ryan Sessegnon,Fulham,DF,injured,0,Thigh injury - Unknown return date,402
+Charles,Shea Charles,Fulham,MF,suspended,0,Suspended until 30 Dec,1237
+Robinson,Antonee Robinson,Fulham,DF,suspended,0,Suspended until 30 Dec,1157
 Gyabi,Darko Gyabi,Hull,MF,doubtful,75,Thigh injury - 75% chance of playing,0
-Ansah,Ilyas Ansah,Hull,FW,injured,0,Back injury - Unknown return date,0
-Hughes,Charlie Hughes,Hull,DF,injured,0,Groin injury - Unknown return date,0
+Giles,Ryan Giles,Hull,DF,injured,0,Calf injury - Expected back 26 Dec,934
+Iroegbunam,Tim Iroegbunam,Hull,MF,injured,0,Hamstring injury - Unknown return date,405
 Matazo,Eliot Matazo,Hull,MF,injured,0,Knee injury - Unknown return date,0
+McBurnie,Oli McBurnie,Hull,FW,injured,0,Thigh injury - Unknown return date,1204
 Morita,Hidemasa Morita,Hull,MF,injured,0,Groin injury - Unknown return date,106
+Stroud,Elliot Stroud,Hull,MF,injured,0,Calf injury - Unknown return date,700
 Targett,Matt Targett,Hull,DF,injured,0,Ankle injury - Unknown return date,5
-Gudmundsson,Gabriel Gudmundsson,Leeds,DF,doubtful,75,Hamstring injury - 75% chance of playing,631
-Stach,Anton Stach,Leeds,MF,doubtful,50,Foot injury - 50% chance of playing,676
+Davis,Leif Davis,Ipswich,DF,doubtful,75,Illness - 75% chance of playing,1361
+Philogene,Jaden Philogene,Ipswich,MF,doubtful,75,Illness - 75% chance of playing,368
+Furlong,Darnell Furlong,Ipswich,DF,injured,0,Knee injury - Unknown return date,107
+Palacios,Exequiel Palacios,Ipswich,MF,injured,0,Hamstring injury - Unknown return date,868
+Aaronson,Brenden Aaronson,Leeds,MF,injured,0,Foot injury - Unknown return date,379
 Mateo Joseph,Mateo Joseph Fernández-Regatillo,Leeds,FW,injured,0,Knee injury - Unknown return date,0
-Gravenberch,Ryan Gravenberch,Liverpool,MF,doubtful,75,Foot injury - 75% chance of playing,341
-Virgil,Virgil van Dijk,Liverpool,DF,doubtful,75,Unspecified injury - 75% chance of playing,900
+Okafor,Noah Okafor,Leeds,MF,injured,0,Thigh injury - Expected back 1 Jan,735
+Ampadu,Ethan Ampadu,Leeds,MF,suspended,0,Suspended until 29 Dec,1440
+Virgil,Virgil van Dijk,Liverpool,DF,doubtful,25,Knee injury - 25% chance of playing,1260
 Bradley,Conor Bradley,Liverpool,DF,injured,0,Knee injury - Unknown return date,0
 Ekitiké,Hugo Ekitiké,Liverpool,FW,injured,0,Achilles injury - Unknown return date,0
-Frimpong,Jeremie Frimpong,Liverpool,DF,injured,0,Hamstring injury - Unknown return date,199
+Endo,Endo Wataru,Liverpool,MF,injured,0,Muscular injury - Expected back 30 Jan,0
+Gravenberch,Ryan Gravenberch,Liverpool,MF,injured,0,Foot injury - Unknown return date,341
 Jaros,Vitezslav Jaros,Liverpool,GK,injured,0,Knee injury - Unknown return date,0
-Leoni,Giovanni Leoni,Liverpool,DF,injured,0,Knee injury - Unknown return date,0
-Guéhi,Marc Guéhi,Man City,DF,doubtful,75,Unspecified injury - 75% chance of playing,720
-Gvardiol,Joško Gvardiol,Man City,DF,doubtful,75,Unspecified injury - 75% chance of playing,700
-Semenyo,Antoine Semenyo,Man City,MF,injured,0,Knee injury - Unknown return date,553
-Dorgu,Patrick Dorgu,Man United,MF,doubtful,75,Hamstring injury - 75% chance of playing,195
-Maguire,Harry Maguire,Man United,DF,doubtful,75,Back injury - 75% chance of playing,855
-Baleba,Carlos Baleba,Man United,MF,injured,0,Hamstring injury - Unknown return date,232
-Rashford,Marcus Rashford,Man United,MF,injured,0,Hip injury - Unknown return date,352
-Shaw,Luke Shaw,Man United,DF,injured,0,Unspecified injury - Unknown return date,425
+Leoni,Giovanni Leoni,Liverpool,DF,injured,0,Knee injury - Expected back 30 Dec,0
+Araujo,Ronald Araujo,Liverpool,DF,suspended,0,Suspended until 30 Dec,1109
+Kovačić,Mateo Kovačić,Man City,MF,injured,0,Unspecified injury - Unknown return date,173
+De Ligt,Matthijs de Ligt,Man United,DF,doubtful,75,Unspecified injury - 75% chance of playing,256
+Martinez,Lisandro Martínez,Man United,DF,doubtful,50,Unspecified injury - 50% chance of playing,791
+Baleba,Carlos Baleba,Man United,MF,injured,0,Hamstring injury - Expected back 1 Feb,232
 Ugarte,Manuel Ugarte Ribeiro,Man United,MF,injured,0,Knee injury - Unknown return date,0
+Yoro,Leny Yoro,Man United,DF,injured,0,Hamstring injury - Unknown return date,630
 Šeško,Benjamin Sesko,Man United,FW,injured,0,Shin injury - Unknown return date,76
+Botman,Sven Botman,Newcastle,DF,doubtful,75,Back injury - 75% chance of playing,664
+Burn,Dan Burn,Newcastle,DF,doubtful,75,Ankle injury - 75% chance of playing,777
+Dedić,Amar Dedic,Newcastle,DF,doubtful,75,Hamstring injury - 75% chance of playing,794
 Jaouen,Ewen Jaouen,Newcastle,GK,injured,0,Hamstring injury - Unknown return date,0
-Joelinton,Joelinton Cássio Apolinário de Lira,Newcastle,MF,injured,0,Unspecified injury - Unknown return date,278
+Livramento,Tino Livramento,Newcastle,DF,injured,0,Hamstring injury - Unknown return date,183
+Wissa,Yoane Wissa,Newcastle,FW,suspended,0,Suspended until 30 Dec,776
 Dominguez,Nicolás Domínguez,Nott'm Forest,MF,injured,0,Muscular injury - Expected back 30 Dec,74
+McAtee,James McAtee,Nott'm Forest,MF,injured,0,Hamstring injury - Expected back 2 Jan,995
 Savona,Nicolò Savona,Nott'm Forest,DF,injured,0,Knee injury - Unknown return date,0
-Brobbey,Brian Brobbey,Sunderland,FW,doubtful,75,Muscular injury - 75% chance of playing,619
-Xhaka,Granit Xhaka,Sunderland,MF,doubtful,75,Calf injury - 75% chance of playing,813
-Ballard,Daniel Ballard,Sunderland,DF,injured,0,Hamstring injury - Unknown return date,450
-Diarra,Habib Diarra,Sunderland,MF,injured,0,Muscular injury - Unknown return date,70
-Mundle,Romaine Mundle,Sunderland,MF,injured,0,Knee injury - Unknown return date,1
-Tel,Mathys Tel,Tottenham,MF,doubtful,75,Ankle injury - 75% chance of playing,477
-Bergvall,Lucas Bergvall,Tottenham,MF,injured,0,Knee injury - Unknown return date,143
+Wood,Chris Wood,Nott'm Forest,FW,injured,0,Hamstring injury - Expected back 5 Jan,204
+Alderete,Omar Alderete,Sunderland,DF,doubtful,75,Illness - 75% chance of playing,209
+Brobbey,Brian Brobbey,Sunderland,FW,doubtful,75,Hamstring injury - 75% chance of playing,664
+E.Le Fée,Enzo Le Fée,Sunderland,MF,doubtful,50,Knee injury - 50% chance of playing,1021
+Isidor,Wilson Isidor,Sunderland,FW,doubtful,75,Hamstring injury - 75% chance of playing,629
+Rigg,Chris Rigg,Sunderland,MF,doubtful,75,Unspecified injury - 75% chance of playing,520
+Ballard,Daniel Ballard,Sunderland,DF,injured,0,Hamstring injury - Expected back 2 Jan,450
+Browne,Alan Browne,Sunderland,MF,injured,0,Ankle injury - Unknown return date,0
+Mundle,Romaine Mundle,Sunderland,MF,injured,0,Knee injury - Expected back 2 Jan,1
+Talbi,Chemsdine Talbi,Sunderland,MF,injured,0,Hamstring injury - Expected back 16 Jan,501
+Xhaka,Granit Xhaka,Sunderland,MF,injured,0,Calf injury - Unknown return date,813
 Mudryk,Mykhailo Mudryk,Tottenham,MF,injured,0,Ankle injury - Unknown return date,16
 Odobert,Wilson Odobert,Tottenham,MF,injured,0,Knee injury - Unknown return date,0
-Sávio,Sávio Moreira de Oliveira,Tottenham,MF,injured,0,Muscular injury - Expected back 21 Nov,330
+Sávio,Sávio Moreira de Oliveira,Tottenham,MF,injured,0,Hamstring injury - Unknown return date,355
+Tosin,Tosin Adarabioyo,Tottenham,DF,injured,0,Calf injury - Unknown return date,120
+Williams-Barnett,Luca Williams-Barnett,Tottenham,MF,injured,0,Fatigue - Expected back 26 Dec,340
 Xavi,Xavi Simons,Tottenham,MF,injured,0,Knee injury - Unknown return date,0

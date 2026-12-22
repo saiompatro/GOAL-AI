@@ -1,173 +1,148 @@
 # GOAL AI
 
-GOAL AI is a local football-intelligence application for the 2026 FIFA World Cup and six European competition workspaces: Premier League, La Liga, UEFA Champions League, Serie A, Bundesliga, and Ligue 1.
+**Football analytics and machine learning platform** for European club football and international matches.
 
-Each competition workspace combines observed historical data with three separate tools: match-outcome prediction, player market-value estimation, and player-style scouting. The World Cup experience remains available separately at \`/world-cup\`.
+[![Tests](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB) ![Flask](https://img.shields.io/badge/Flask-3.1-000000) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-> **Scope.** GOAL AI is an analysis and research tool. Model output is not a guarantee of a match result, player value, or transfer fee.
+GOAL AI combines reproducible data pipelines, chronological model evaluation, and an interactive dashboard. Each competition has its own match predictor, player valuation model, and statistical scouting tools. The World Cup archive adds international team ratings, goal forecasts, scoreline distributions, and player analysis.
+
+| Club competitions | Historical club matches | International results | Player valuation records |
+| :---: | :---: | :---: | :---: |
+| 6 | 10,511 | 50,093 | 14,695 |
 
 ## Demo
 
-[![GOAL AI walkthrough — the Premier League match predictor showing Arsenal 68.0%, draw 17.2%, Chelsea 14.8%](docs/media/goal-ai-demo.jpg)](docs/media/goal-ai-demo.mp4)
+[![GOAL AI competition workspace walkthrough](docs/media/goal-ai-demo.jpg)](docs/media/goal-ai-demo.mp4)
 
-A 24-second walkthrough: the competition hub, the three workspace tools (match predictor,
-transfer values, player scouting), and the prediction audit. Every figure in the clip is
-real output from the committed models. GitHub does not play repository-hosted video inline,
-so the still above links to [the MP4](docs/media/goal-ai-demo.mp4) (1920x1080, 7.7 MB).
+[Watch the 24-second walkthrough](docs/media/goal-ai-demo.mp4). The recording shows an earlier model and data snapshot; the current application uses the refreshed metrics below.
 
-## Start here
+## Features
 
-The committed data snapshots and workspace artifacts let the application run without an API key or a data download.
+- **Match predictions** — home win, draw, and away win probabilities, an audit of held-out matches, feature importance and a downloadable confusion matrix.
+- **Player valuation** — named-player estimates and custom scenarios from season statistics, alongside dated reference market values and evaluation plots.
+- **Player scouting** — standardised per-90 profiles, nearest-neighbour similarity, K-means playing-style groups, position filters and CSV export.
+- **Competition workspaces** — Premier League, La Liga, Champions League, Serie A, Bundesliga and Ligue 1, with separate model and data snapshots, form tables and upcoming fixtures.
+- **International football** — the complete 104-match 2026 World Cup archive, international Elo ratings, Poisson expected-goal models and historical team/player analysis.
 
-\`\`\`powershell
-python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
-python src\\app.py
-\`\`\`
+## Run locally
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The home page is the competition hub; [http://127.0.0.1:5000/world-cup](http://127.0.0.1:5000/world-cup) opens the World Cup interface. Set \`PORT\` before starting the application to use another local port.
+Use **Python 3.13**. The bundled data and model artifacts require no API key for the competition workspaces.
 
-\`\`\`powershell
-$env:PORT=8080
-python src\\app.py
-\`\`\`
+```bash
+git clone https://github.com/saiompatro/GOAL-AI.git
+cd GOAL-AI
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/app.py
+```
 
-## Competition workspaces
+On Windows, create the environment with `py -3.13 -m venv .venv` and activate it with `.venv\Scripts\Activate.ps1` in PowerShell.
 
-Every workspace has an Overview, Match Predictor, Transfer Values, and Player Scouting page. Replace the slug in the paths below to open any competition.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Select a competition to explore its models, or visit [/world-cup](http://127.0.0.1:5000/world-cup). Set the `PORT` environment variable to change the server port.
 
-\`\`\`text
-/competitions/premier-league/overview
-/competitions/premier-league/matches
-/competitions/premier-league/transfers
-/competitions/premier-league/scouting
-\`\`\`
+## Model evaluation
 
-| Slug | Competition | Region |
-| --- | --- | --- |
-| \`premier-league\` | Premier League | England |
-| \`la-liga\` | La Liga | Spain |
-| \`champions-league\` | Champions League | Europe |
-| \`serie-a\` | Serie A | Italy |
-| \`bundesliga\` | Bundesliga | Germany |
-| \`ligue-1\` | Ligue 1 | France |
+The newest season is a held-out test set. Candidate selection uses an earlier validation season, and every match feature uses only information available before its fixture date. Serving models are refitted on the available history after evaluation.
 
-### What each tool does
+### Match prediction
 
-| Tool | Method | Data and output |
-| --- | --- | --- |
-| Match Predictor | Random forest classifier | Pre-match rolling form, goals for/against, home/neutral venue, and observed shots where supplied. Returns home/draw/away probabilities and held-out metrics. |
-| Transfer Values | Linear regression | Age, minutes, goals, assists, and position. Returns a market-value estimate, reference value when available, comparable history, and held-out error. |
-| Player Scouting | Standardised per-90 profiles, nearest neighbours, and K-means clusters | Finds similar outfield players and style groups. Domestic leagues use seven observed performance measures; UCL is an explicitly basic goals-and-assists comparison. |
+Four candidates compete using validation log loss: a rolling-form random forest, Elo-enhanced logistic regression, Elo-enhanced random forest, and histogram gradient boosting. Elo and rolling match statistics are updated chronologically, with date-level buffering to prevent same-day score leakage. The selected method was **Elo + logistic regression** in every competition in the December 2026 evaluation.
 
-The downloadable charts and scouting CSV are generated from the same filtered results shown in the interface. See [workspace reference](docs/workspaces.md) for API routes, validation behaviour, and model lifecycle details.
+| Competition | Test matches | Accuracy | Previous RF log loss | Selected log loss |
+| --- | ---: | ---: | ---: | ---: |
+| Premier League | 154 | 45.5% | 1.087 | **1.038** |
+| La Liga | 163 | 52.8% | 0.988 | **0.941** |
+| Champions League | 86 | 55.8% | 0.986 | **0.958** |
+| Serie A | 160 | 59.4% | 0.962 | **0.960** |
+| Bundesliga | 120 | 53.3% | 1.037 | **0.994** |
+| Ligue 1 | 123 | 52.0% | 1.042 | **0.996** |
 
-## Data and limitations
+2026–27 in-progress season, evaluated on 806 matches with sufficient previous form. Lower log loss indicates better probabilistic predictions. The original rolling-form random forest is refitted and evaluated on the same split for comparison. Accuracy, prior-frequency baseline, multiclass Brier score and confusion matrices are in the [training report](models/workspaces/training_report.json).
 
-The application deliberately keeps the three workspace datasets independent:
+### Player valuation
 
-- **Matches:** five recent seasons (2021-22 through 2025-26) from [football-data.co.uk](https://www.football-data.co.uk/data.php) for domestic leagues and [OpenFootball](https://github.com/openfootball/champions-league) for UCL. UCL targets are regulation-time scores; finals are neutral. The in-progress 2026-27 season is added league by league; where football-data.co.uk cannot be reached, completed fixtures come from [OpenFootball football.json](https://github.com/openfootball/football.json) with scores only (no shots). The Premier League instead falls back to [FPL-Elo-Insights](https://github.com/olbauday/FPL-Elo-Insights), which has scores and shots and also supplies the injury and suspension snapshot shown on the Premier League match page. The Bundesliga falls back to [open-matchday](https://github.com/oladeeayo/open-matchday) (scores, shots and upcoming fixtures for the current season; non-commercial use with attribution). Each dataset's `_matches.json` records the source per season and the latest match date, and [docs/update-log.md](docs/update-log.md) records what was refreshed and when.
-- **Valuations:** 14,695 observed player-season records from [dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets). The target is the first recorded market valuation one to 90 days after the season's final match. A market valuation is an estimate, not a completed transfer fee.
-- **Scouting:** observed 2024-25 FBref-derived Big Five snapshots for domestic leagues. The seven domestic per-90 features are goals, assists, shots, key passes, successful take-ons, tackles, and interceptions. UCL has only goals and assists per 90 and is labelled accordingly.
+Linear regression and regularized quadratic regression candidates are selected by MAE on an earlier season. The target is an observed market valuation recorded one to 90 days after the final match of a season. Named-player estimates use the holdout estimator; custom scenarios use the all-data refit.
 
-The newest complete valuation season is 2025-26 for Premier League, La Liga, Serie A, and Bundesliga. UCL and Ligue 1 valuation data end at 2024-25 because the available 2025-26 appearance coverage was incomplete. Workspace player directories show the most recent installed historical season, not a live squad.
+| Competition | Linear MAE (€m) | Selected MAE (€m) |
+| --- | ---: | ---: |
+| Premier League | 11.17 | **10.15** |
+| La Liga | 8.74 | **7.84** |
+| Champions League | 15.16 | **13.88** |
+| Serie A | 6.10 | **5.63** |
+| Bundesliga | 6.78 | **5.95** |
+| Ligue 1 | 5.84 | **5.23** |
 
-All prepared data carry source, season, and feature metadata in \`data/analytics/*_{players,scouting,matches}.json\`. The detailed audit, pinned input URLs, checksums, schemas, and provenance rules are in [docs/player-data-audit.md](docs/player-data-audit.md) and [docs/player-source-manifest.json](docs/player-source-manifest.json).
+Held-out player seasons differ by competition according to source coverage. Market valuations are inherently noisy estimates of value and the output should be interpreted in that context.
 
-## Evaluation and model lifecycle
+## Architecture
 
-Workspace evaluations are chronological. Transfer models hold out the most recent complete season; match models hold out the newest match season and train only on preceding results. Player-specific transfer estimates use the held-out model, so the displayed reference target was not used to estimate that player. Custom transfer scenarios use a model refitted on all observations.
+```mermaid
+flowchart LR
+    S[Football data sources] --> P[Validation and preparation]
+    P --> D[(Versioned CSV and JSON snapshots)]
+    D --> T[Temporal features and training]
+    T --> M[(Model artifacts and reports)]
+    D --> A[Flask workspace API]
+    M --> A
+    A --> W[Interactive dashboard]
+    A --> E[CSV and PNG exports]
+```
 
-Pre-trained workspace artifacts are stored in \`models/workspaces/\`. Before an artifact is loaded, its input-data signature, relevant implementation files, and dependency versions are checked. An outdated or incompatible artifact is ignored and rebuilt from the bundled observed CSVs. The current metrics, baselines, provenance, and feature coverage are recorded in \`models/workspaces/training_report.json\`.
-
-## Refresh and rebuild
-
-### Recreate the audited player datasets and workspace models
-
-Raw research inputs are intentionally not committed. After obtaining the audited downloads, rebuild the prepared observed snapshots and all workspace artifacts from the repository root:
-
-\`\`\`powershell
-python src/projects/prepare_player_data.py --download
-python src/projects/train_workspaces.py
-\`\`\`
-
-The preparation command verifies pinned checksums and refuses unexpected upstream snapshots. Do not replace a source file or silently change a checksum without updating the audit and manifest.
-
-### Refresh match history
-
-\`\`\`powershell
-python src/projects/refresh_data.py all
-python src/projects/refresh_data.py champions-league --years 2023 2024 2025
-\`\`\`
-
-The default seasons are 2021-22 through 2026-27. If football-data.co.uk is unreachable, installed seasons are kept untouched and only fixtures that are not installed yet are added from OpenFootball (currently mapped for La Liga, the Premier League, the Bundesliga and Serie A in `src/projects/openfootball.py`); a later run with football-data.co.uk reachable replaces those scores-only rows with the full records.
-
-Refreshing match data changes the corresponding input signature, so the next workspace request retrains that match model (or rerun `train_workspaces.py` to write an updated artifact immediately).
-
-### Import a valuation table
-
-Imports replace only one competition's valuation dataset; they never generate statistics or replace its independent scouting dataset. Provide attribution and at least two seasons of valid observed rows.
-
-\`\`\`text
-player,team,season,position,age,minutes,goals,assists,market_value_eur_m
-\`\`\`
-
-\`\`\`powershell
-python src/projects/refresh_data.py la-liga --players path/to/players.csv --source "Provider and retrieval date"
-\`\`\`
-
-The importer rejects missing, duplicate, non-finite, negative, or undersized datasets. It requires at least 30 player-seasons, eight players, two seasons, 20 training rows, five final-season holdout rows, and eight eligible outfield profiles in the most recent season.
-
-### Optional fixtures and roster snapshots
-
-An optional \`FOOTBALL_DATA_TOKEN\` enables fixture refreshes and roster/scorer downloads from football-data.org. Copy \`.env.example\` to \`.env\`, add the token, and keep \`.env\` uncommitted.
-
-\`\`\`powershell
-python src/projects/refresh_data.py premier-league --fixtures
-python src/projects/fetch_players.py premier-league --years 2022 2023 2024
-\`\`\`
-
-Fixtures are displayed only when fetched; they are never fabricated. Provider roster snapshots are saved separately and do not overwrite validated valuation or scouting inputs.
-
-## World Cup experience
-
-The World Cup portion has its own model and data pipeline. It combines international Elo, squad club-strength ratings, recent form, tournament experience, venue and climate effects, and optional live information. The committed \`models/fifa_model.joblib\` runs with the core requirements.
-
-\`\`\`powershell
-python src\\features.py
-python src\\train.py
-\`\`\`
-
-Live squad refresh, withdrawals, and in-tournament form require the optional football-data.org token. The GPU ensemble is optional; install its documented dependencies before running \`python src\\train_ensemble.py\`.
-
-## Standalone scouting dashboard
-
-\`\`\`powershell
-pip install -r requirements-scouting.txt
-streamlit run src/projects/streamlit_scouting.py
-\`\`\`
-
-## Test
-
-\`\`\`powershell
-python -m unittest discover -s tests -v
-\`\`\`
-
-The workspace suite checks competition isolation, chronological feature construction, observed-data provenance, imports, output probabilities, CSV and chart exports, UCL regulation-time parsing, and compatibility routes.
-
-## Repository map
-
-| Path | Purpose |
+| Directory | Purpose |
 | --- | --- |
-| \`src/app.py\` | Flask application, World Cup routes, and legacy compatibility routes |
-| \`src/projects/\` | Competition registry, data preparation, workspace API, models, refresh utilities, and Streamlit dashboard |
-| \`web/\` | Competition-hub and workspace interface assets |
-| \`data/analytics/\` | Prepared match, valuation, scouting, metadata, and optional fixture snapshots |
-| \`models/workspaces/\` | Versioned workspace artifacts and training report |
-| \`docs/\` | Data audit, source manifest, and workspace reference |
-| \`tests/test_workspaces.py\` | End-to-end and behavioural workspace tests |
+| `src/projects/` | Competition registry, match and valuation modeling, scouting, preparation and API blueprint |
+| `src/projects/match_modeling.py` | Date-safe feature engineering, model selection, evaluation and inference inputs |
+| `src/` | International and legacy club engines, scoring, API application and data refresh |
+| `web/` | HTML, CSS and JavaScript dashboard |
+| `data/analytics/` | Independently prepared match, valuation and scouting snapshots with provenance |
+| `data/club/` | Long-run domestic history and derived feature tables |
+| `models/` | Trained artifacts, validation reports and model metadata |
+| `tests/` | Leakage, refresh, model, export and route regression tests |
+
+## Data coverage and provenance
+
+Match and fixture snapshots were refreshed **December 2026** using the attributed [open-matchday](https://github.com/oladeeayo/open-matchday) compilation, with domestic fixtures and scores through December 13–20 and Champions League league-phase results through December 9. Earlier domestic seasons retain the installed [Football-Data](https://www.football-data.co.uk/data.php) observations and the [OpenFootball](https://github.com/openfootball/football.json) score-only additions. The Premier League availability snapshot comes from [FPL-Elo-Insights](https://github.com/olbauday/FPL-Elo-Insights).
+
+- **International:** [martj42/international_results](https://github.com/martj42/international_results) (CC0), through November 17, 2026, including extra time and excluding shootout goals. See the [pinned source manifest](data/international_source.json).
+- **Valuation:** [Transfermarkt-derived player data](https://github.com/dcaribou/transfermarkt-datasets), through the 2025–26 season for four domestic leagues and 2024–25 for Ligue 1 and Champions League.
+- **Scouting:** 2024–25 FBref-derived Big Five profiles with seven observed performance measures; Champions League has basic goals/assists comparisons. See the [player data audit](docs/player-data-audit.md) for schemas, checksums, and coverage.
+
+Every competition snapshot includes source information, retrieval date, and coverage metadata. Shots excluded by a provider stay missing, and scouting/valuation directories reflect historical seasons. The international squad and FIFA ranking files are archived snapshots. The dashboard's match predictions are analytical scenarios and should be interpreted as probabilities.
+
+## Rebuild and refresh
+
+```bash
+# Refresh current-season European match snapshots and fixtures
+python src/projects/refresh_data.py all --open-matchday --years 2026
+python src/projects/refresh_data.py all --fixtures --years 2026
+python src/projects/refresh_data.py premier-league --availability --years 2026
+
+# Retrain the 18 competition models
+python src/projects/train_workspaces.py
+
+# Sync score-only domestic history and rebuild legacy club models
+python src/fetch_club_results.py --installed
+python src/club_features.py
+python src/train_league.py
+
+# Recreate international archive, features and models
+python src/refresh_international.py
+python src/recent_stats.py
+python src/features.py
+python src/train.py
+```
+
+Snapshots are validated before replacement. Workspace model signatures include source contents, implementation hashes, dependency versions, and artifact hashes. Stale artifacts are rebuilt locally. For audited player data preparation, import formats, optional token setup, and API documentation, see [the workspace reference](docs/workspaces.md).
+
+## Quality checks
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite exercises all six competition workspaces, date-safe features, season holdouts, source validation, refresh preservation, named-player evaluation, probability totals, compatibility routes, scouting filters, and export endpoints. GitHub Actions runs the suite on pushes and pull requests.
 
 ## License
 
-This project is released under the [MIT License](LICENSE). Third-party source data remain subject to their respective licences and terms of use.
+The application code is licensed under the [MIT License](LICENSE). Data retains the terms of its respective publishers. The current-season [open-matchday compilation](https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md) is attributed for informational, non-commercial use; its upstream providers include [FixtureDownload](https://fixturedownload.com) and [OpenLigaDB](https://www.openligadb.de). GOAL AI is a research and portfolio project.

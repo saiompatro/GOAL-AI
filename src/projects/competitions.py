@@ -55,4 +55,12 @@ def matches(slug):
             raise ValueError("No match dataset installed for this competition. Run the data refresh command in README.md.")
         df = pd.read_csv(path)
         meta = {"source": "footballcsv / football-data.co.uk", "kind": "historical"}
+    if slug == "champions-league":
+        aliases = {"Atlético Madrid": "Club Atlético de Madrid", "Bayer Leverkusen": "Bayer 04 Leverkusen",
+                   "Dinamo Zagreb": "GNK Dinamo Zagreb", "Inter": "FC Internazionale Milano",
+                   "Juventus": "Juventus FC", "Olympique Marseille": "Olympique de Marseille",
+                   "RB Salzburg": "FC Red Bull Salzburg", "Shakhtar Donetsk": "FK Shakhtar Donetsk",
+                   "Sport Lisboa e Benfica": "SL Benfica", "Sporting CP": "Sporting Clube de Portugal",
+                   "Tottenham Hotspur": "Tottenham Hotspur FC"}
+        df[["home_team", "away_team"]] = df[["home_team", "away_team"]].replace(aliases)
     return df.sort_values("date", kind="stable").reset_index(drop=True), meta
