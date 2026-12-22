@@ -1,6 +1,8 @@
 # Data and model update log
 
-Scheduled refreshes work on one competition per day and never the same one two days running. The rotation is:
+The repository's automated workflow refreshes the seven active competition workspaces weekly and retrains stale models. See the [scheduled data collection and model training guide](../README.md#scheduled-data-collection-and-model-training) for details. Run results are recorded in GitHub Actions.
+
+Earlier maintainer-driven refreshes used a daily rotation:
 
 1. La Liga
 2. Champions League
@@ -8,7 +10,7 @@ Scheduled refreshes work on one competition per day and never the same one two d
 4. Bundesliga
 5. Serie A
 
-Each run reads the last entry below, takes the next competition in the list, and appends a new entry. Newest entry last. If the competition whose turn it is has no new data from any reachable source, the run records that and moves on to the next one the same day.
+Historical entries are listed in chronological order.
 
 ## What a refresh covers
 

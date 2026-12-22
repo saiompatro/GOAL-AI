@@ -48,5 +48,3 @@ data/squads_wikipedia_backup.csv
 .venv*/
 .pytest_cache/
 .DS_Store
-
-.vercel/

@@ -13,7 +13,7 @@ SRC = os.path.dirname(__file__)
 ROOT = os.path.join(SRC, "..")
 WEB = os.path.join(ROOT, "web")
 app = Flask(__name__, static_folder=None)
-app.config["HOSTED_DEMO"] = os.environ.get("VERCEL") == "1" or os.environ.get("GOAL_PUBLIC_DEMO") == "1"
+app.config["HOSTED_DEMO"] = os.environ.get("GOAL_PUBLIC_DEMO") == "1"
 from projects.workspace_api import workspace
 from projects import analytics as workspace_analytics
 app.register_blueprint(workspace)

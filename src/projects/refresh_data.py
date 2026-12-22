@@ -311,6 +311,8 @@ def refresh_open_matchday(slug, year):
     urls = list(dict.fromkeys([*metadata.get("urls", []), open_matchday.file_url(slug, year, "results")]))
     providers = sorted({part for label in sources.values() for part in label.split(" + ")})
     note = "Missing shots and possession remain empty."
+    if "european_enrichment" in metadata:
+        note = "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty."
     if slug == "champions-league":
         note += " Current Champions League results cover the league phase only."
     metadata.update(kind="historical", source=" + ".join(providers), season_sources=sources, urls=urls,

@@ -29,7 +29,7 @@ def page(slug, page="overview"):
 
 @workspace.route("/assets/<path:filename>")
 def asset(filename):
-    return send_from_directory(db.ROOT / "web", filename)
+    return send_from_directory(db.ROOT / "web", filename, max_age=3600)
 
 
 @workspace.route("/api/workspaces")

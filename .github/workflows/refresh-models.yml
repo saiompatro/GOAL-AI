@@ -1,0 +1,73 @@
+name: Refresh data and train models
+
+on:
+  schedule:
+    # Monday mornings (UTC), away from the top of the hour.
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      competition:
+        description: Competition to refresh
+        type: choice
+        default: all
+        options:
+          - all
+          - premier-league
+          - la-liga
+          - champions-league
+          - serie-a
+          - bundesliga
+          - ligue-1
+          - mls
+      train_only:
+        description: Skip collection and rebuild all 21 workspace models
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-workspace-snapshots
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Collect public match data and upcoming fixtures
+        if: inputs.train_only != true
+        env:
+          COMPETITION: ${{ inputs.competition || 'all' }}
+        run: python src/projects/scheduled_refresh.py --competition "$COMPETITION"
+      - name: Train and evaluate stale models
+        if: inputs.train_only != true
+        run: python src/projects/train_workspaces.py --incremental
+      - name: Rebuild all models on demand
+        if: inputs.train_only == true
+        run: python src/projects/train_workspaces.py
+      - name: Verify the updated snapshots and API
+        run: python -m unittest discover -s tests -v
+      - name: Publish data and matching model artifacts
+        run: |
+          git add data/analytics/ models/workspaces/
+          if git diff --cached --quiet; then
+            echo 'Snapshots and models are unchanged; no deployment needed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh football data and workspace models'
+          git push origin HEAD:main

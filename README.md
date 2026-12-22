@@ -2,7 +2,7 @@
 
 **Football analytics and machine learning platform** for European and North American club football and international matches.
 
-**[Launch the live demo →](https://goal-ai-alpha.vercel.app)** · [Try match prediction](https://goal-ai-alpha.vercel.app/competitions/premier-league/matches)
+**[Launch the live demo →](https://goal-ai-lvfu.onrender.com)** · [Try match prediction](https://goal-ai-lvfu.onrender.com/competitions/premier-league/matches)
 
 [![Tests](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/saiompatro/GOAL-AI/actions/workflows/tests.yml) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB) ![Flask](https://img.shields.io/badge/Flask-3.1-000000) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -16,7 +16,7 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 
 [![GOAL AI competition workspace walkthrough](docs/media/goal-ai-demo.jpg)](docs/media/goal-ai-demo.mp4)
 
-[Watch the 24-second walkthrough](docs/media/goal-ai-demo.mp4). The recording shows an earlier design and data snapshot. The [live demo](https://goal-ai-alpha.vercel.app) features the current dashboard and models.
+[Watch the 24-second walkthrough](docs/media/goal-ai-demo.mp4). The recording shows an earlier design and data snapshot.
 
 ## Features
 
@@ -26,9 +26,9 @@ GOAL AI combines reproducible data pipelines, chronological model evaluation, an
 - **Competition workspaces** — Premier League, La Liga, Champions League, Serie A, Bundesliga, Ligue 1 and Major League Soccer (MLS), with separate model and data snapshots, form tables and upcoming fixtures.
 - **International football** — the complete 104-match 2026 World Cup archive, international Elo ratings, Poisson expected-goal models and historical team/player analysis.
 
-## Live demo
+## Hosting
 
-The application is hosted on Vercel and automatically redeploys from `main`. Recruiters can explore every competition and the World Cup archive without cloning the repository or entering an API key. The public deployment uses versioned data snapshots for international predictions and exposes the same match, valuation, scouting and chart endpoints as the local workspace. Tournament data updates are run by the maintainer and published with the repository.
+The application is configured for [Render's free web service](https://goal-ai-lvfu.onrender.com) and automatic deployments from `main`. The public deployment uses versioned data snapshots for international predictions and exposes the same match, valuation, scouting and chart endpoints as the local workspace. Tournament data updates are run by the maintainer and published with the repository. See [Render free hosting](#render-free-hosting) for deployment settings.
 
 ## Run locally
 
@@ -152,6 +152,37 @@ python src/train.py
 ```
 
 Snapshots are validated before replacement. Workspace model signatures include source contents, implementation hashes, dependency versions, and artifact hashes. Stale artifacts are rebuilt locally. For audited player data preparation, import formats, optional token setup, and API documentation, see [the workspace reference](docs/workspaces.md).
+
+## Scheduled data collection and model training
+
+[Refresh data and train models](.github/workflows/refresh-models.yml) runs every Monday at 06:37 UTC on a standard GitHub Actions runner. The repository is public, so standard runner compute is free. Each run:
+
+1. Collects current-season match results, upcoming fixtures across the seven competition workspaces, and Premier League player availability using the existing attributed sources. Unavailable or conflicting feeds preserve the previous snapshot.
+2. Trains and evaluates only missing or stale workspace models. Unchanged data and model artifacts retain their existing versions.
+3. Runs the regression suite and publishes changed snapshots and their model artifacts together on `main`, triggering deployments configured to follow commits to that branch.
+
+Run the workflow manually from the [Actions tab](https://github.com/saiompatro/GOAL-AI/actions/workflows/refresh-models.yml) to refresh a specific competition or rebuild all 21 workspace models in training-only mode. The job has a 30-minute limit. Its logs report which sources changed, which failed, and which models were rebuilt. Provider failures are retried on subsequent runs. The archived World Cup, valuation and scouting datasets retain their audited snapshots. MLS collection supports calendar-year seasons through the 2027 Sprint Season, and new European seasons may require source team-name mappings.
+
+The equivalent local commands are:
+
+```bash
+python src/projects/scheduled_refresh.py
+python src/projects/train_workspaces.py --incremental
+```
+
+### Render free hosting
+
+The included [Render Blueprint](render.yaml) creates a single Free Python web service with one Gunicorn worker, pinned Python and model dependencies, and public snapshot mode. For an existing Render service, use these settings on the connected `main` branch:
+
+| Setting | Value |
+| --- | --- |
+| Instance type | Free |
+| Build command | `pip install -r requirements.txt gunicorn==23.0.0` |
+| Start command | `gunicorn --workers 1 --threads 2 --timeout 90 --bind 0.0.0.0:$PORT app:app` |
+| Environment | `PYTHON_VERSION=3.13.18`, `GOAL_PUBLIC_DEMO=1`, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MPLCONFIGDIR=/tmp/goal-ai-matplotlib` |
+| Auto-deploy | On Commit |
+
+The GitHub workflow performs downloads and training even while Render is asleep. Render serves the committed data and models, including after a restart or cold start. Weekly publication and unchanged-data checks limit rebuilds to approximately four or five scheduled deployments per month, when data changes. Enable Actions and merge the workflow into `main` to activate the schedule. See [Render's free instance limits](https://render.com/docs/free) and [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
 
 ## Quality checks
 
