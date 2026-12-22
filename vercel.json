@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{docs/**,tests/**,data/raw/**,.venv*/**,**/__pycache__/**}",
+      "maxDuration": 60
+    }
+  },
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}] }
+  ]
+}

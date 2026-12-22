@@ -13,6 +13,7 @@ SRC = os.path.dirname(__file__)
 ROOT = os.path.join(SRC, "..")
 WEB = os.path.join(ROOT, "web")
 app = Flask(__name__, static_folder=None)
+app.config["HOSTED_DEMO"] = os.environ.get("VERCEL") == "1" or os.environ.get("GOAL_PUBLIC_DEMO") == "1"
 from projects.workspace_api import workspace
 from projects import analytics as workspace_analytics
 app.register_blueprint(workspace)
@@ -242,6 +243,8 @@ def pl_scouting_clusters():
 
 @app.route("/api/sentiment/<team>")
 def sentiment(team):
+    if app.config["HOSTED_DEMO"]:
+        return jsonify(team=team, sentiment=0.0, headlines=[], snapshot_mode=True)
     from sentiment import team_sentiment
     s, heads = team_sentiment(team)
     return jsonify({"team": team, "sentiment": s, "headlines": heads[:8]})
@@ -249,13 +252,23 @@ def sentiment(team):
 
 @app.route("/api/predict", methods=["POST"])
 def api_predict():
-    q = request.get_json(force=True)
+    q = request.get_json(silent=True)
+    if not isinstance(q, dict) or not all(isinstance(q.get(key), str) and q[key] for key in ("home", "away")):
+        return jsonify(error="Choose two international teams"), 400
     home, away, venue = q["home"], q["away"], q.get("venue") or None
+    if home == away or home not in eng()._state["elo"] or away not in eng()._state["elo"]:
+        return jsonify(error="Choose two different teams from the international dataset"), 400
+    if venue is not None and (not isinstance(venue, str) or venue not in VENUES):
+        return jsonify(error="Choose a listed venue"), 400
 
     # live data, fetched fresh on every click (manual overrides win if given)
     from live import gather
     lat, lon = (VENUES[venue][1], VENUES[venue][2]) if venue in VENUES else (None, None)
-    lv = gather(home, away, venue, lat, lon)
+    if app.config["HOSTED_DEMO"]:
+        lv = {"weather": None, "sentiment": {"home": 0.0, "away": 0.0},
+              "breakdown": {}, "injuries": [], "headlines": {}}
+    else:
+        lv = gather(home, away, venue, lat, lon)
     w = lv["weather"]
     temp = q.get("temp") or (w["temp_c"] if w else None)
     humidity = q.get("humidity") or (w["humidity_class"] if w else None)
@@ -267,9 +280,10 @@ def api_predict():
         temp=temp, humidity=humidity,
         sentiment_home=lv["sentiment"]["home"],
         sentiment_away=lv["sentiment"]["away"],
-        sentiment_mode=q.get("sentiment_mode", "high"),
+        sentiment_mode="off" if app.config["HOSTED_DEMO"] else q.get("sentiment_mode", "high"),
     )
     res["live"] = {
+        "snapshot_mode": app.config["HOSTED_DEMO"],
         "weather_live": w is not None,
         "weather": w,
         "sentiment": lv["sentiment"],
@@ -306,7 +320,7 @@ def _artifact_status():
 
 @app.route("/api/status")
 def status():
-    return jsonify({**_artifact_status(), "refresh": _refresh})
+    return jsonify({**_artifact_status(), "refresh": _refresh, "refresh_enabled": not app.config["HOSTED_DEMO"]})
 
 
 def _run_refresh():
@@ -339,6 +353,8 @@ def _run_refresh():
 
 @app.route("/api/refresh", methods=["POST"])
 def refresh():
+    if app.config["HOSTED_DEMO"]:
+        return jsonify(error="The public demo uses versioned data snapshots", started=False), 403
     with _refresh_lock:
         if _refresh["running"]:
             return jsonify({"started": False, "reason": "already running"}), 409

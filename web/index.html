@@ -7,33 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* shadcn-inspired design tokens (slate dark). Pure CSS — no build step, works offline. */
   :root {
-    --bg: hsl(222 47% 5%); --bg2: hsl(222 47% 8%);
-    --card: hsl(222 44% 9%); --card2: hsl(217 33% 13%);
-    --line: hsl(217 33% 18%); --line2: hsl(217 33% 24%);
-    --text: hsl(210 40% 98%); --muted: hsl(215 20% 65%);
-    --primary: hsl(142 71% 45%); --primary-fg: hsl(144 80% 6%);
-    --blue: hsl(217 91% 60%); --red: hsl(0 84% 68%); --gold: hsl(43 96% 56%);
-    --radius: 14px;
-    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px -8px rgba(0,0,0,.5);
+    color-scheme: light;
+    --bg: #f5f7fa; --bg2: #f5f7fa;
+    --card: #ffffff; --card2: #f8fafb;
+    --line: #e0e5ea; --line2: #d0d8e1;
+    --text: #182331; --muted: #5d6c7e;
+    --primary: #17684d; --primary-fg: #ffffff;
+    --blue: #41698f; --red: #a62c35; --gold: #84601b;
+    --radius: 12px; --shadow: none;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background:
-           radial-gradient(1200px 600px at 80% -10%, hsl(217 60% 14% / .5), transparent),
-           radial-gradient(900px 500px at 0% 0%, hsl(142 50% 12% / .35), transparent),
-           var(--bg);
+  body { background: var(--bg);
          color: var(--text); min-height: 100vh; padding: 36px 16px 60px;
          font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
          -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1000px; margin: 0 auto; }
-  h1 { font-size: 28px; font-weight: 800; letter-spacing: -.5px; }
-  h1 span { background: linear-gradient(90deg, var(--primary), var(--blue));
-            -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+  h1 span { color: var(--primary); }
   .sub { color: var(--muted); margin: 8px 0 22px; font-size: 14px; line-height: 1.5; max-width: 760px; }
 
   /* tabs (segmented control) */
-  .tabs { display: inline-flex; gap: 4px; background: var(--card2); border: 1px solid var(--line);
+  .tabs { display: flex; width: fit-content; flex-wrap: wrap; gap: 4px; background: var(--card2); border: 1px solid var(--line);
           border-radius: 12px; padding: 4px; margin-bottom: 22px; }
   .tab { border: 0; background: transparent; color: var(--muted); font-family: inherit;
          font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 9px; cursor: pointer;
@@ -43,7 +38,7 @@
 
   /* league bar + project sub-tabs (League -> Projects) */
   .leaguebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-          background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line);
+          background: var(--card); border: 1px solid var(--line);
           border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
   .leaguebar .lb-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.3px;
           font-weight: 700; color: var(--muted); }
@@ -54,7 +49,7 @@
           font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
           cursor: pointer; transition: all .15s; }
   .subtab:hover { color: var(--text); border-color: var(--blue); }
-  .subtab.active { background: linear-gradient(90deg, hsl(142 71% 42%), hsl(142 71% 50%));
+  .subtab.active { background: var(--primary);
           color: var(--primary-fg); border-color: transparent; }
   .subtab.hidden { display: none; }
   .proj { display: none; } .proj.active { display: block; }
@@ -67,7 +62,7 @@
   .simrow .nm { flex: 1; font-size: 13.5px; } .simrow .nm b { color: var(--text); }
   .simrow .nm small { color: var(--muted); }
   .simtrack { flex: 0 0 120px; height: 8px; background: var(--card2); border-radius: 999px; overflow: hidden; }
-  .simfill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--primary)); }
+  .simfill { height: 100%; background: var(--primary); }
   .simpct { flex: 0 0 46px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); }
   .cl-chip { display: inline-block; font-size: 11px; font-weight: 700; color: var(--gold);
           background: hsl(43 96% 56% / .12); border: 1px solid hsl(43 96% 56% / .28);
@@ -78,9 +73,9 @@
   .cluster-card .cc-h { font-weight: 700; margin-bottom: 5px; }
   .cluster-card .cc-p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line);
+  .card { background: var(--card); border: 1px solid var(--line);
           border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
   .panel { display: none; }
   .panel.active { display: block; }
@@ -98,7 +93,7 @@
   .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
   .check input { accent-color: var(--primary); width: 16px; height: 16px; }
   button.go { width: 100%; margin-top: 20px; padding: 13px; font-size: 15px; font-weight: 700;
-           font-family: inherit; background: linear-gradient(90deg, hsl(142 71% 42%), hsl(142 71% 50%));
+           font-family: inherit; background: var(--primary);
            color: var(--primary-fg); border: 0; border-radius: 10px; cursor: pointer; transition: filter .15s; }
   button.go:hover { filter: brightness(1.08); }
   button.secondary { width: 100%; background: var(--card2); color: var(--blue); border: 1px solid var(--line2);
@@ -115,10 +110,10 @@
            letter-spacing: 1.5px; margin-bottom: 18px; }
   .probbar { display: flex; height: 42px; border-radius: 10px; overflow: hidden; margin: 0 0 7px;
              font-size: 13px; font-weight: 700; }
-  .probbar div { display: flex; align-items: center; justify-content: center; min-width: 30px;
+  .probbar div { display: flex; align-items: center; justify-content: center; min-width: 0;
              transition: width .6s cubic-bezier(.2,.8,.2,1); white-space: nowrap; }
-  .ph { background: hsl(142 71% 42%); color: var(--primary-fg); } .pd { background: hsl(215 16% 40%); }
-  .pa { background: hsl(217 91% 55%); color: var(--text); }
+  .ph { background: var(--primary); color: var(--primary-fg); } .pd { background: #a8b5c2; }
+  .pa { background: #557697; color: #fff; }
   .legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
 
   /* sections */
@@ -156,7 +151,7 @@
   .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .tbl .pos { display: inline-block; min-width: 26px; text-align: center; font-size: 10.5px; font-weight: 700;
            border-radius: 5px; padding: 1px 5px; background: var(--card2); border: 1px solid var(--line2); color: var(--muted); }
-  .tbl tr:hover td { background: hsl(217 33% 13% / .5); }
+  .tbl tr:hover td { background: #f5f7fa; }
 
   /* scoreline rows */
   .sl-row { display: grid; grid-template-columns: 1fr 70px 38px; align-items: center; gap: 10px;
@@ -209,7 +204,7 @@
           padding: 7px 11px; font-size: 12px; color: var(--muted); line-height: 1.35; }
   .pill b { color: var(--text); }
 
-  .tform-on { background: linear-gradient(90deg, hsl(43 96% 56% / .16), hsl(43 96% 56% / .04));
+  .tform-on { background: #fff8e8;
            border: 1px solid hsl(43 96% 56% / .4); border-radius: 11px; padding: 12px 14px; }
   .tform-on .big { font-size: 14px; color: var(--gold); font-weight: 700; }
   .tform-off { font-size: 13px; color: var(--muted); line-height: 1.5; }
@@ -248,9 +243,9 @@
 </head>
 <body>
 <div class="wrap">
-  <a href="/" style="display:inline-block;color:#b7f66b;margin-bottom:20px;text-decoration:none">← GOAL AI · Competition hub</a>
-  <h1>⚽ World Cup 2026 <span>Archive &amp; Match Predictor</span></h1>
-  <div class="sub">Real-results model: 150 years of internationals · player club strength · stadium altitude, heat, humidity &amp; travel · morale from form and live news. Predict a match, or dive into a single team or player.</div>
+  <a href="/" style="display:inline-block;color:#17684d;font-weight:600;margin-bottom:20px;text-decoration:none">← GOAL AI · Competition hub</a>
+  <h1>World Cup 2026 <span>Archive &amp; Predictor</span></h1>
+  <div class="sub">International Elo ratings, historical match results, squad strength, venue conditions and tournament form. Explore match predictions, teams and player profiles.</div>
 
   <div class="tabs">
     <button class="tab active" data-tab="match">Match</button>
@@ -275,16 +270,16 @@
       </div>
       <div class="check"><input type="checkbox" id="neutral" checked> <span>Neutral venue (untick if first team is the true host)</span></div>
       <div class="check"><input type="checkbox" id="iswc" checked> <span>World Cup match</span></div>
-      <label>Sentiment influence on result</label>
+      <label id="sentiment-label">Sentiment influence on result</label>
       <select id="smode">
         <option value="high" selected>High — outweighs a typical Elo edge</option>
         <option value="normal">Normal — secondary to Elo</option>
         <option value="off">Off — stats only</option>
       </select>
       <button class="go" id="go">Predict match</button>
-      <div class="check" style="margin-top:10px"><span>⚡ Each prediction fetches <b>live</b> venue weather and fresh news for both teams &amp; the venue.</span></div>
+      <div class="check" id="prediction-source" style="margin-top:10px"><span>Predictions combine the stored football data and available venue and news inputs.</span></div>
       <div class="err hidden" id="err"></div>
-      <button class="secondary" id="statusBtn">⚙ Data status &amp; refresh</button>
+      <button class="secondary" id="statusBtn">Data status</button>
       <div id="statusPanel" class="hidden"></div>
     </div>
 
@@ -775,7 +770,7 @@ $('go').onclick = async () => {
   $('err').classList.add('hidden');
   $('placeholder').classList.remove('hidden');
   $('out').classList.add('hidden');
-  $('placeholder').textContent = 'Fetching live weather & news, then crunching…';
+  $('placeholder').textContent = 'Calculating match probabilities…';
   try {
     const body = {
       home: $('home').value, away: $('away').value, venue: $('venue').value || null,
@@ -849,7 +844,7 @@ function render(d) {
 
   const lv = d.live || {};
   let sent = '';
-  if (lv.sentiment) {
+  if (lv.sentiment && !lv.snapshot_mode) {
     sent += `<div class="cmp"><span class="hv">${sentBadge(lv.sentiment.home)}</span>` +
             `<span class="lbl">composite</span><span class="av">${sentBadge(lv.sentiment.away)}</span></div>` +
             `<div class="cmp"><span class="hv"><b>${esc(d.home)}</b></span>` +
@@ -936,7 +931,7 @@ function render(d) {
     news += `<span class="live-tag">⚡ LIVE</span><div class="cond">Venue now: <b>${lv.weather.temp_c}°C</b>, ` +
             `relative humidity <b>${lv.weather.rh_pct}%</b> — used in this prediction.</div>`;
   } else {
-    news += `<div class="cond">Live weather unavailable — long-term June averages used.</div>`;
+    news += `<div class="cond">Venue climate averages or your manual overrides are used.</div>`;
   }
   const group = (label, items) => (items && items.length)
     ? `<div class="col-head" style="margin-top:14px">${esc(label)}</div>` +
@@ -1121,6 +1116,15 @@ function renderPlayer(d) {
      </div></div>`;
 }
 
+fetch('/api/status').then(r => r.json()).then(status => {
+  if (!status.refresh_enabled) {
+    $('smode').value = 'off';
+    $('smode').disabled = true;
+    $('sentiment-label').textContent = 'Sentiment (archived demo)';
+    $('prediction-source').textContent = 'Public demo uses the archived results and squad snapshots. Use manual overrides for venue conditions.';
+  }
+}).catch(() => {});
+
 // ---- data status & refresh (Match tab) ----
 $('statusBtn').onclick = () => {
   const panel = $('statusPanel');
@@ -1141,7 +1145,7 @@ function ageText(a) {
 }
 function renderStatus(s) {
   const dot = st => st === 'ok' ? '🟢' : (st === 'stale' ? '🟡' : '🔴');
-  const verdict = s.any_missing ? '🔴 Required data missing — run the pipeline.'
+  const verdict = !s.refresh_enabled ? "Versioned archive snapshot" : s.any_missing ? '🔴 Required data missing — run the pipeline.'
     : (s.any_stale ? '🟡 Some data is stale — refresh recommended.' : '🟢 All data fresh.');
   const rows = s.artifacts.map(a => {
     const note = a.state === 'stale' ? ` · refresh ≤${a.max_age_h}h`
@@ -1151,9 +1155,9 @@ function renderStatus(s) {
   }).join('');
   $('statusPanel').innerHTML =
     `<div class="stat-verdict">${verdict}</div>${rows}` +
-    `<button class="secondary" id="refreshBtn">🔄 Refresh tournament data</button>` +
+    (s.refresh_enabled ? `<button class="secondary" id="refreshBtn">Refresh tournament data</button>` : "") +
     `<div id="refreshLog"></div>`;
-  $('refreshBtn').onclick = runRefresh;
+  if ($('refreshBtn')) $('refreshBtn').onclick = runRefresh;
   if (s.refresh && s.refresh.running) pollRefresh();
 }
 async function runRefresh() {
