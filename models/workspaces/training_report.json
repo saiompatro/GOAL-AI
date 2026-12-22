@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-22T02:24:40.415757+00:00",
+  "trained_at": "2026-12-22T22:13:14.174356+00:00",
   "competitions": {
     "premier-league": {
       "valuation": {
@@ -83,22 +83,22 @@
         }
       },
       "match": {
-        "accuracy": 0.468,
-        "baseline": 0.429,
-        "log_loss": 1.03,
-        "brier": 0.62,
+        "accuracy": 0.471,
+        "baseline": 0.426,
+        "log_loss": 1.028,
+        "brier": 0.619,
         "prior_log_loss": 1.091,
-        "previous_model_log_loss": 1.059,
-        "previous_model_accuracy": 0.429,
+        "previous_model_log_loss": 1.06,
+        "previous_model_accuracy": 0.426,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0522,
+          "Rolling-form random forest": 1.0521,
           "Elo + logistic regression": 1.025,
-          "Elo + random forest": 1.0385,
+          "Elo + random forest": 1.0383,
           "Elo + histogram boosting": 1.0616
         },
         "n_train": 2224,
-        "n_test": 154,
+        "n_test": 155,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-22",
@@ -117,7 +117,7 @@
           [
             19,
             0,
-            23
+            24
           ]
         ]
       }
@@ -204,22 +204,22 @@
         }
       },
       "match": {
-        "accuracy": 0.552,
-        "baseline": 0.405,
+        "accuracy": 0.549,
+        "baseline": 0.409,
         "log_loss": 0.957,
         "brier": 0.564,
-        "prior_log_loss": 1.088,
-        "previous_model_log_loss": 0.969,
-        "previous_model_accuracy": 0.528,
+        "prior_log_loss": 1.087,
+        "previous_model_log_loss": 0.966,
+        "previous_model_accuracy": 0.53,
         "validation_season": "2025-26",
         "validation_log_loss": {
-          "Rolling-form random forest": 1.0033,
+          "Rolling-form random forest": 1.0034,
           "Elo + logistic regression": 0.9989,
           "Elo + random forest": 0.9859,
           "Elo + histogram boosting": 1.0094
         },
         "n_train": 2223,
-        "n_test": 163,
+        "n_test": 164,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-15",
@@ -228,7 +228,7 @@
           [
             55,
             3,
-            8
+            9
           ],
           [
             24,

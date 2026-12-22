@@ -1,8 +1,8 @@
 {
   "signature": {
     "inputs": {
-      "data/analytics/la_liga_matches.csv": "00bc80d1b54b3cae493edf6da42893bcfe623d50c6a321db1fed525263377f38",
-      "data/analytics/la_liga_matches.json": "33b882b90358b8df9eec053248bc8de6a651787515531fe3071520f6336e5cc0",
+      "data/analytics/la_liga_matches.csv": "0dd5d7e4e65e5d19516d5ace0ec9b94d9527ee1a2f9b52d52b03c7dcd3c852c4",
+      "data/analytics/la_liga_matches.json": "0e289789c60a91e80f29b04c0188cc7fe9e9fef8db5703668b0d29801bf949bd",
       "src/projects/analytics.py": "abbdb87a4000748eb368afef8c9c8b87b4d577050f295d9d9dc33bca6bfbcc15",
       "src/projects/competitions.py": "f606ac4bc18944c40e3f61d23d87993fd6095eccc8bf6d45acf813d2b1baaa7d",
       "src/projects/common.py": "b1af1556f364db0ac3d456d789eb7342e06add894e78c371891439578f606b48",
@@ -17,5 +17,5 @@
       "pandas": "3.1.2"
     }
   },
-  "sha256": "4ed6b93f7d28de1ca53191b3c474159f51237fec0b8b0ffb95e3076d3104d20e"
+  "sha256": "7347dc1b3869214abac7cc065e7156d2d1241481672e815db249621abae85401"
 }

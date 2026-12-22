@@ -22,9 +22,9 @@
     "2026-27": "OpenFootball (scores only) + open-matchday + 11footy",
     "2020-21": "11footy"
   },
-  "latest_match": "2026-12-20",
-  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty. Current Champions League results cover the league phase only.",
-  "retrieved_at": "2026-12-22T02:21:38.270598+00:00",
+  "latest_match": "2026-12-21",
+  "note": "11footy data adapted under CC BY-NC 4.0; missing shot counts and possession remain empty.",
+  "retrieved_at": "2026-12-22T22:13:06.842435+00:00",
   "terms": "open-matchday data is free for non-commercial use with attribution and comes without warranty.",
   "upstream_credit": [
     "https://fixturedownload.com",
@@ -80,5 +80,5 @@
     "notes": "Existing populated scores and statistics are retained. All added 2020-21 results agree by fixture, date and regulation score with the reference. Existing match statistics are joined on exact fixture, date and score. Extra-time statistics and unrecorded/suspect fields remain empty.",
     "license_url": "https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/LICENSE"
   },
-  "csv_sha256": "00bc80d1b54b3cae493edf6da42893bcfe623d50c6a321db1fed525263377f38"
+  "csv_sha256": "0dd5d7e4e65e5d19516d5ace0ec9b94d9527ee1a2f9b52d52b03c7dcd3c852c4"
 }
