@@ -203,7 +203,7 @@ function matchPage() {
   return `${leagueShell("matches")}<div class="workspace-layout"><section class="panel control-panel"><div class="panel-head"><h2>The match-up</h2>${tag("90 MIN")}</div><form id="match-form"><div class="field"><label for="home-team">Home team</label><select id="home-team">${options(context.teams, home)}</select></div><div class="field"><label for="away-team">Away team</label><select id="away-team">${options(context.teams, away)}</select></div>${context.competition.slug === "champions-league" ? '<label class="check-field"><input id="neutral" type="checkbox">Neutral venue / final</label>' : ""}<button class="button full" type="submit">Predict match <span>↗</span></button></form><div class="divider"></div><div class="eyebrow">BEHIND THE PREDICTION</div><p class="desc">Random forest trained on this competition’s history. Inputs use the six previous matches: goals scored, goals conceded, form, and observed shooting statistics where available.</p><p class="caption-note">${esc(context.match_source.source)}<br>Through ${context.summary.through}<br>Unseen ${context.summary.latest_season} matches are used for evaluation.</p><p class="caption-note">This is a hypothetical fixture using the latest recorded form. A knockout prediction covers 90 minutes, not qualification.</p></section><div id="tool-result" class="result-stack" aria-live="polite">${empty("Every match starts with a question.", "Choose two teams to see their probabilities, recent form, and the model’s track record.")}</div></div>
   <section class="panel spaced"><div class="panel-head"><h2>Upcoming fixtures</h2>${tag(context.fixtures ? "CACHED FEED" : "NOT CONNECTED")}</div>${
     context.fixtures?.matches?.length
-      ? `<p class="desc">football-data.org · refreshed ${esc(context.fixtures.retrieved_at.slice(0, 10))}. Select matching teams above to analyse a fixture.</p><div class="fixture-list">${context.fixtures.matches
+      ? `<p class="desc">${esc(context.fixtures.source || "football-data.org")} · refreshed ${esc(context.fixtures.retrieved_at.slice(0, 10))}. Select matching teams above to analyse a fixture.</p><div class="fixture-list">${context.fixtures.matches
           .slice(0, 6)
           .map(
             (m) =>
@@ -211,7 +211,18 @@ function matchPage() {
           )
           .join("")}</div>`
       : '<p class="desc">No upcoming fixture feed is loaded. You can still explore any match-up above. Connect football-data.org and refresh fixtures using the setup instructions in README.md.</p>'
-  }</section>`;
+  }</section>${availabilityPanel()}`;
+}
+
+function availabilityPanel() {
+  const a = context.availability;
+  if (!a?.players?.length) return "";
+  return `<section class="panel spaced"><div class="panel-head"><h2>Injuries and suspensions</h2>${tag(`GAMEWEEK ${a.gameweek}`)}</div><p class="desc">${a.players.length} players flagged injured, doubtful or suspended · ${esc(a.source)} · retrieved ${esc(a.retrieved_at.slice(0, 10))}. Shown for context; predictions do not use it.</p><div class="table-wrap availability"><table><thead><tr><th>Club</th><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${a.players
+    .map(
+      (p) =>
+        `<tr><td>${esc(p.team)}</td><td>${esc(p.player)}</td><td>${esc(p.position)}</td><td>${esc(p.status)}</td><td>${esc(p.news)}</td></tr>`,
+    )
+    .join("")}</tbody></table></div></section>`;
 }
 
 async function runTask(label, work, render) {

@@ -1,4 +1,5 @@
 """Run: python -m unittest discover -s tests -v"""
+import json
 import sys
 import tempfile
 import unittest
@@ -9,6 +10,8 @@ import numpy as np
 import pandas as pd
 from app import app
 from projects import analytics, competitions as db
+import requests
+from projects import fpl_insights, open_matchday, openfootball, refresh_data
 from projects.refresh_data import parse_ucl, import_players
 
 
@@ -75,6 +78,209 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual((rows[1]["home_score"], rows[1]["away_score"]), (0, 0))
         self.assertEqual(rows[1]["neutral"], 1)
         self.assertEqual(rows[1]["date"], "2022-05-28")
+
+    def test_openfootball_rows_keep_only_played_matches_with_known_clubs(self):
+        payload = {"matches": [
+            dict(date="2026-08-15", team1="FC Barcelona", team2="Real Madrid CF", score={"ft": [2, 1], "ht": [1, 0]}),
+            dict(date="2026-08-16", team1="Valencia CF", team2="RC Celta de Vigo", score=[0, 0]),
+            dict(date="2026-08-17", team1="Getafe CF", team2="Sevilla FC", score=None),
+            dict(date="2026-08-18", team1="Elche CF", team2="Levante UD", score={})]}
+        rows = openfootball.parse_season("la-liga", 2026, payload)
+        self.assertEqual([(r["home_team"], r["away_team"], r["home_score"], r["away_score"]) for r in rows],
+                         [("Barcelona", "Real Madrid", 2, 1), ("Valencia", "Celta", 0, 0)])
+        self.assertTrue(all(r["season"] == "2026-27" and r["neutral"] == 0 for r in rows))
+        payload["matches"].append(dict(date="2026-08-19", team1="Unknown FC", team2="Sevilla FC", score=[1, 0]))
+        with self.assertRaises(ValueError):
+            openfootball.parse_season("la-liga", 2026, payload)
+
+    def test_openfootball_maps_premier_league_clubs_to_dataset_names(self):
+        payload = {"matches": [
+            dict(date="2026-08-22", team1="Hull City AFC", team2="Nottingham Forest FC", score={"ft": [1, 2]}),
+            dict(date="2026-08-23", team1="Coventry City FC", team2="Manchester United FC", score={"ft": [0, 0]})]}
+        rows = openfootball.parse_season("premier-league", 2026, payload)
+        self.assertEqual([(r["home_team"], r["away_team"]) for r in rows],
+                         [("Hull", "Nott'm Forest"), ("Coventry", "Man United")])
+        installed = set(pd.read_csv(db.DATA / "premier_league_matches.csv").home_team)
+        self.assertLessEqual(installed, set(openfootball.LEAGUES["premier-league"][1].values()))
+
+    def test_openfootball_maps_bundesliga_clubs_to_dataset_names(self):
+        payload = {"matches": [
+            dict(date="2026-08-29", team1="SV 07 Elversberg", team2="Borussia Mönchengladbach", score={"ft": [2, 1]}),
+            dict(date="2026-08-30", team1="SC Paderborn 07", team2="FC Bayern München", score={"ft": [0, 3]})]}
+        rows = openfootball.parse_season("bundesliga", 2026, payload)
+        self.assertEqual([(r["home_team"], r["away_team"]) for r in rows],
+                         [("Elversberg", "M'gladbach"), ("Paderborn", "Bayern Munich")])
+        installed = set(pd.read_csv(db.DATA / "bundesliga_matches.csv").home_team)
+        self.assertLessEqual(installed, set(openfootball.LEAGUES["bundesliga"][1].values()))
+
+    def test_openfootball_maps_serie_a_clubs_to_dataset_names(self):
+        payload = {"matches": [
+            dict(date="2026-08-22", team1="FC Internazionale Milano", team2="Frosinone Calcio", score={"ft": [3, 0]}),
+            dict(date="2026-08-23", team1="AC Monza", team2="Hellas Verona FC", score={"ft": [1, 1]})]}
+        rows = openfootball.parse_season("serie-a", 2026, payload)
+        self.assertEqual([(r["home_team"], r["away_team"]) for r in rows],
+                         [("Inter", "Frosinone"), ("Monza", "Verona")])
+        installed = set(pd.read_csv(db.DATA / "serie_a_matches.csv").home_team)
+        self.assertLessEqual(installed, set(openfootball.LEAGUES["serie-a"][1].values()))
+
+    def test_blocked_source_keeps_installed_rows_and_adds_only_new_scores(self):
+        installed = pd.DataFrame([dict(date=f"2025-09-{day:02}", season="2025-26", home_team="Barcelona", away_team=away,
+                                       home_score=1, away_score=0, neutral=0, home_shots=12, away_shots=7)
+                                  for day, away in enumerate(["Sevilla", "Valencia"], 1)])
+        installed = pd.concat([installed, pd.DataFrame([dict(date="2025-10-01", season="2025-26", home_team=f"H{i}", away_team=f"A{i}",
+                               home_score=0, away_score=0, neutral=0, home_shots=9, away_shots=9) for i in range(100)])])
+        feed = {2025: [dict(date="2025-09-01", season="2025-26", home_team="Barcelona", away_team="Sevilla", home_score=9, away_score=9, neutral=0)],
+                2026: [dict(date="2026-08-15", season="2026-27", home_team="Malaga", away_team="Barcelona", home_score=0, away_score=3, neutral=0)]}
+        with tempfile.TemporaryDirectory() as temp:
+            installed.to_csv(Path(temp) / "la_liga_matches.csv", index=False)
+            (Path(temp) / "la_liga_matches.json").write_text('{"source": "football-data.co.uk"}', encoding="utf-8")
+            with patch("projects.refresh_data.DATA", Path(temp)), \
+                 patch("projects.refresh_data.requests.get", side_effect=requests.ConnectionError("blocked")), \
+                 patch.object(openfootball, "fetch_season", side_effect=lambda slug, year: feed[year]):
+                refresh_data.fetch_matches("la-liga", [2025, 2026])
+            out = pd.read_csv(Path(temp) / "la_liga_matches.csv")
+            meta = json.loads((Path(temp) / "la_liga_matches.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(out), len(installed) + 1)
+        kept = out[(out.home_team == "Barcelona") & (out.away_team == "Sevilla")].iloc[0]
+        self.assertEqual((kept.home_score, kept.home_shots), (1, 12))  # installed row is never overwritten
+        new = out[out.season == "2026-27"].iloc[0]
+        self.assertEqual((new.home_team, new.away_score), ("Malaga", 3))
+        self.assertTrue(pd.isna(new.home_shots))  # no shots are invented for scores-only rows
+        self.assertEqual(meta["season_sources"], {"2025-26": "football-data.co.uk", "2026-27": "OpenFootball (scores only)"})
+        self.assertEqual(meta["latest_match"], "2026-08-15")
+
+    def test_fpl_insights_rows_keep_finished_matches_with_uk_dates_and_shots(self):
+        frame = pd.DataFrame([
+            dict(kickoff_time="2026-08-21T19:00:00", home_team=3.0, away_team=9.0, home_score=3.0, away_score=0.0,
+                 finished=True, match_id="a", home_total_shots=20.0, away_total_shots=4.0),
+            # 23:30 UTC in August is 00:30 the next day in the UK, the date football-data.co.uk records.
+            dict(kickoff_time="2026-08-22T23:30:00", home_team=88.0, away_team=1.0, home_score=2.0, away_score=0.0,
+                 finished=True, match_id="b", home_total_shots=None, away_total_shots=None),
+            dict(kickoff_time="2026-11-21T15:00:00", home_team=43.0, away_team=14.0, home_score=None, away_score=None,
+                 finished=False, match_id="c", home_total_shots=None, away_total_shots=None)])
+        rows = fpl_insights.parse_matches("premier-league", 2026, frame)
+        self.assertEqual([(r["date"], r["home_team"], r["away_team"], r["home_score"], r["away_score"], r["home_shots"], r["away_shots"])
+                          for r in rows],
+                         [("2026-08-21", "Arsenal", "Coventry", 3, 0, 20, 4), ("2026-08-23", "Hull", "Man United", 2, 0, None, None)])
+        self.assertTrue(all(r["season"] == "2026-27" and r["neutral"] == 0 for r in rows))
+        installed = set(pd.read_csv(db.DATA / "premier_league_matches.csv").query("season >= '2025-26'").home_team)
+        self.assertLessEqual(installed, set(fpl_insights.LEAGUES["premier-league"][1].values()))
+        frame.loc[0, "home_team"] = 999.0
+        with self.assertRaises(ValueError):
+            fpl_insights.parse_matches("premier-league", 2026, frame)
+
+    def _refresh_premier_league(self, installed, feed):
+        with tempfile.TemporaryDirectory() as temp:
+            installed.to_csv(Path(temp) / "premier_league_matches.csv", index=False)
+            (Path(temp) / "premier_league_matches.json").write_text(json.dumps({"season_sources": {
+                "2025-26": "football-data.co.uk", "2026-27": "OpenFootball (scores only)"}}), encoding="utf-8")
+            with patch("projects.refresh_data.DATA", Path(temp)), \
+                 patch("projects.refresh_data.requests.get", side_effect=requests.ConnectionError("blocked")), \
+                 patch.object(openfootball, "fetch_season", return_value=[]), \
+                 patch.object(fpl_insights, "fetch_season", side_effect=lambda slug, year: feed[year]):
+                refresh_data.fetch_matches("premier-league", [2025, 2026])
+            return (pd.read_csv(Path(temp) / "premier_league_matches.csv"),
+                    json.loads((Path(temp) / "premier_league_matches.json").read_text(encoding="utf-8")))
+
+    def test_feed_with_shots_replaces_scores_only_rows_but_not_downloaded_seasons(self):
+        row = lambda date, season, home, away, hs, as_, shots: dict(
+            date=date, season=season, home_team=home, away_team=away, home_score=hs, away_score=as_, neutral=0,
+            home_shots=shots, away_shots=shots)
+        installed = pd.DataFrame([row("2025-10-01", "2025-26", f"H{i}", f"A{i}", 1, 0, 9) for i in range(100)]
+                                 + [row("2026-08-21", "2026-27", "Arsenal", "Coventry", 3, 0, None)])
+        feed = {2026: [row("2026-08-21", "2026-27", "Arsenal", "Coventry", 3, 0, 20),
+                       row("2026-11-07", "2026-27", "Leeds", "Tottenham", 1, 0, 16)]}
+        out, meta = self._refresh_premier_league(installed, feed)
+        self.assertEqual(len(out), 102)
+        self.assertEqual(out[out.season == "2025-26"].home_shots.tolist(), [9] * 100)  # the complete season is not refetched
+        current = out[out.season == "2026-27"]
+        self.assertEqual(current.home_shots.tolist(), [20, 16])
+        self.assertEqual(meta["season_sources"], {"2025-26": "football-data.co.uk", "2026-27": "FPL-Elo-Insights"})
+        self.assertEqual(meta["latest_match"], "2026-11-07")
+        self.assertNotIn("note", meta)
+        feed[2026][0]["home_score"] = 1  # two sources that disagree on a result stop the refresh
+        with self.assertRaises(ValueError):
+            self._refresh_premier_league(installed, feed)
+
+    def test_open_matchday_rows_map_clubs_and_keep_shots_only_when_observed(self):
+        frame = pd.DataFrame([
+            dict(gw=1, date="2026-08-28", time="19:30", home="FC Bayern München", away="VfB Stuttgart",
+                 ft_home=5, ft_away=1, home_shots=21.0, away_shots=11.0, source="openligadb"),
+            # A row supplied by football-data.co.uk already carries the dataset spelling; shots may be missing.
+            dict(gw=9, date="2026-11-08", time="18:30", home="Hoffenheim", away="FC Schalke 04",
+                 ft_home=2, ft_away=1, home_shots=None, away_shots=None, source="fd.co.uk")])
+        rows = open_matchday.parse_results("bundesliga", 2026, frame)
+        self.assertEqual([(r["date"], r["home_team"], r["away_team"], r["home_score"], r["away_score"], r["home_shots"], r["away_shots"])
+                          for r in rows],
+                         [("2026-08-28", "Bayern Munich", "Stuttgart", 5, 1, 21, 11), ("2026-11-08", "Hoffenheim", "Schalke 04", 2, 1, None, None)])
+        self.assertTrue(all(r["season"] == "2026-27" and r["neutral"] == 0 for r in rows))
+        current = pd.read_csv(db.DATA / "bundesliga_matches.csv").query("season == '2026-27'")
+        self.assertEqual(set(current.home_team), set(open_matchday.LEAGUES["bundesliga"][1].values()))
+        with self.assertRaises(ValueError):  # the same fixture twice
+            open_matchday.parse_results("bundesliga", 2026, pd.concat([frame, frame]))
+        frame.loc[0, "home"] = "FC Hollywood"
+        with self.assertRaises(ValueError):
+            open_matchday.parse_results("bundesliga", 2026, frame)
+
+    def test_open_matchday_fixtures_use_dataset_names_and_utc_kickoffs(self):
+        frame = pd.DataFrame([dict(gw=11, date="2026-11-28", time=None, home="SC Freiburg", away="RB Leipzig"),
+                              dict(gw=10, date="2026-11-20", time="20:30", home="FC Bayern München", away="1. FC Köln")])
+        self.assertEqual(open_matchday.parse_fixtures("bundesliga", frame), [
+            dict(utcDate="2026-11-20T19:30:00Z", matchday=10, homeTeam={"name": "Bayern Munich"}, awayTeam={"name": "FC Koln"}),
+            dict(utcDate="2026-11-28T23:59:00Z", matchday=11, homeTeam={"name": "Freiburg"}, awayTeam={"name": "RB Leipzig"})])
+
+    def test_blocked_source_takes_a_shots_feed_for_a_league_without_fpl_data(self):
+        row = lambda date, season, home, away, hs, as_, shots: dict(
+            date=date, season=season, home_team=home, away_team=away, home_score=hs, away_score=as_, neutral=0,
+            home_shots=shots, away_shots=shots)
+        installed = pd.DataFrame([row("2025-10-01", "2025-26", f"H{i}", f"A{i}", 1, 0, 9) for i in range(100)]
+                                 + [row("2026-08-28", "2026-27", "Bayern Munich", "Stuttgart", 5, 1, None)])
+        feed = [row("2026-08-28", "2026-27", "Bayern Munich", "Stuttgart", 5, 1, 21),
+                row("2026-11-08", "2026-27", "Hoffenheim", "Schalke 04", 2, 1, 15)]
+        with tempfile.TemporaryDirectory() as temp:
+            installed.to_csv(Path(temp) / "bundesliga_matches.csv", index=False)
+            (Path(temp) / "bundesliga_matches.json").write_text(json.dumps({"season_sources": {
+                "2025-26": "football-data.co.uk", "2026-27": "OpenFootball (scores only)"}}), encoding="utf-8")
+            with patch("projects.refresh_data.DATA", Path(temp)), \
+                 patch("projects.refresh_data.requests.get", side_effect=requests.ConnectionError("blocked")), \
+                 patch.object(openfootball, "fetch_season", return_value=[]), \
+                 patch.object(open_matchday, "fetch_season", side_effect=lambda slug, year: feed if year == 2026 else []):
+                refresh_data.fetch_matches("bundesliga", [2025, 2026])
+            out = pd.read_csv(Path(temp) / "bundesliga_matches.csv")
+            meta = json.loads((Path(temp) / "bundesliga_matches.json").read_text(encoding="utf-8"))
+        self.assertEqual(out[out.season == "2025-26"].home_shots.tolist(), [9] * 100)
+        self.assertEqual(out[out.season == "2026-27"].home_shots.tolist(), [21, 15])
+        self.assertEqual(meta["season_sources"], {"2025-26": "football-data.co.uk", "2026-27": "open-matchday"})
+        self.assertEqual((meta["latest_match"], meta["terms"]), ("2026-11-08", open_matchday.TERMS))
+
+    def test_overview_serves_upcoming_fixtures_between_current_teams(self):
+        data = self.client.get("/api/workspaces/bundesliga").get_json()
+        self.assertEqual(data["fixtures"]["source"], "open-matchday")
+        teams = {m[side]["name"] for m in data["fixtures"]["matches"] for side in ("homeTeam", "awayTeam")}
+        self.assertLessEqual(teams, set(data["teams"]))
+
+    def test_availability_lists_injured_doubtful_and_suspended_players_only(self):
+        stats = pd.DataFrame([
+            dict(id=1, gw=9, status="i", chance_of_playing_next_round=0, news="Old flag", minutes=10),
+            dict(id=1, gw=10, status="a", chance_of_playing_next_round=None, news=None, minutes=100),
+            dict(id=2, gw=10, status="d", chance_of_playing_next_round=75.0, news="Calf injury - 75% chance of playing", minutes=461),
+            dict(id=3, gw=10, status="u", chance_of_playing_next_round=0, news="Has joined Al Hilal permanently", minutes=0),
+            dict(id=4, gw=10, status="s", chance_of_playing_next_round=0, news="Suspended until 29 Nov", minutes=19)])
+        players = pd.DataFrame([dict(player_id=i, first_name="First", second_name=f"Last{i}", web_name=f"P{i}", team_code=code, position=pos)
+                                for i, code, pos in [(1, 3, "Forward"), (2, 7, "Midfielder"), (3, 3, "Midfielder"), (4, 3, "Defender")]])
+        rows, gameweek = fpl_insights.parse_availability("premier-league", stats, players)
+        self.assertEqual(gameweek, 10)
+        self.assertEqual([(r["player"], r["team"], r["position"], r["status"], r["chance_of_playing"]) for r in rows],
+                         [("P4", "Arsenal", "DF", "suspended", 0), ("P2", "Aston Villa", "MF", "doubtful", 75)])
+
+    def test_overview_serves_the_availability_snapshot_for_current_teams(self):
+        data = self.client.get("/api/workspaces/premier-league").get_json()
+        snapshot = data["availability"]
+        self.assertEqual(snapshot["source"], "FPL-Elo-Insights")
+        self.assertTrue(snapshot["players"])
+        self.assertLessEqual({p["team"] for p in snapshot["players"]}, set(data["teams"]))
+        self.assertLessEqual({p["status"] for p in snapshot["players"]}, {"injured", "doubtful", "suspended"})
+        self.assertIsNone(self.client.get("/api/workspaces/la-liga").get_json()["availability"])
 
     def test_similarity_does_not_depend_on_result_count(self):
         a = analytics.scouting("premier-league", "Bukayo Saka", 3)
