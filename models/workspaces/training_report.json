@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-22T22:13:14.174356+00:00",
+  "trained_at": "2026-12-28T17:10:31.351927+00:00",
   "competitions": {
     "premier-league": {
       "valuation": {
@@ -83,13 +83,13 @@
         }
       },
       "match": {
-        "accuracy": 0.471,
-        "baseline": 0.426,
-        "log_loss": 1.028,
-        "brier": 0.619,
-        "prior_log_loss": 1.091,
-        "previous_model_log_loss": 1.06,
-        "previous_model_accuracy": 0.426,
+        "accuracy": 0.473,
+        "baseline": 0.418,
+        "log_loss": 1.03,
+        "brier": 0.621,
+        "prior_log_loss": 1.093,
+        "previous_model_log_loss": 1.061,
+        "previous_model_accuracy": 0.424,
         "validation_season": "2025-26",
         "validation_log_loss": {
           "Rolling-form random forest": 1.0521,
@@ -98,26 +98,26 @@
           "Elo + histogram boosting": 1.0616
         },
         "n_train": 2224,
-        "n_test": 155,
+        "n_test": 165,
         "test_season": "2026-27",
         "train_end": "2026-05-24",
         "test_start": "2026-08-22",
         "method": "Elo + logistic regression",
         "confusion": [
           [
-            49,
+            51,
             2,
-            15
+            16
           ],
           [
             28,
             0,
-            18
+            21
           ],
           [
-            19,
+            20,
             0,
-            24
+            27
           ]
         ]
       }
